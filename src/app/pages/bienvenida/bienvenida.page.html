@@ -43,6 +43,10 @@
         </svg>
       </span>
       <span class="marca-nombre">Elige<em>Tu</em>Futuro</span>
+
+      <!-- Al otro extremo de la fila: ver la app clara u oscura no
+           necesita cuenta, así que el botón está desde la entrada. -->
+      <app-boton-tema class="tema-esquina"></app-boton-tema>
     </div>
 
     <!--
@@ -84,6 +88,16 @@
         <ion-button expand="block" class="btn-ruta" (click)="soyInstitucion()">
           <ion-icon slot="start" name="business-outline" aria-hidden="true"></ion-icon>
           Institución / Sostenedor
+          <ion-icon slot="end" name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+        </ion-button>
+
+        <!--
+          Atajo para quien ya sabe qué es la app y solo viene a mirar
+          cuánto cuesta.
+        -->
+        <ion-button expand="block" class="btn-ruta" (click)="verPlanes()">
+          <ion-icon slot="start" name="pricetags-outline" aria-hidden="true"></ion-icon>
+          Ver planes
           <ion-icon slot="end" name="arrow-forward-outline" aria-hidden="true"></ion-icon>
         </ion-button>
 

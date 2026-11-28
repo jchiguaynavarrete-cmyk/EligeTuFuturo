@@ -1,7 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
+import { Component, ViewChild, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
-import { IonContent, IonIcon, IonSpinner } from '@ionic/angular/standalone';
+import { ActivatedRoute, Router } from '@angular/router';
+import { IonContent, IonIcon, IonSpinner
+} from '@ionic/angular/standalone';
 
 import { addIcons } from 'ionicons';
 import {
@@ -38,11 +40,51 @@ type EstadoPlanes = {
   standalone: true,
   templateUrl: './landing-institucional.page.html',
   styleUrls: ['./landing-institucional.page.scss'],
-  imports: [CommonModule, IonContent, IonIcon, IonSpinner],
+  imports: [CommonModule, IonContent, IonIcon, IonSpinner, BotonTemaComponent],
 })
 export class LandingInstitucionalPage {
   private planesService = inject(PlanesService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
+
+  /** El contenedor que desplaza la página; lo usa verPlanes(). */
+  @ViewChild(IonContent) contenido?: IonContent;
+
+  /**
+   * Quien llega desde el botón «Ver planes» de la bienvenida entra con
+   * ?ver=planes y la página baja sola hasta ahí.
+   *
+   * Quien llega normalmente ve la propuesta desde arriba, que es como
+   * tiene que ser: los precios se entienden después de saber qué es.
+   */
+  ionViewDidEnter(): void {
+    if (this.route.snapshot.queryParamMap.get('ver') !== 'planes') return;
+    this.bajarAPlanesCuandoCargue();
+  }
+
+  /**
+   * Las tarjetas de plan vienen de la base de datos. Si se desplaza
+   * antes de que lleguen, la sección mide apenas el título y el salto
+   * queda corto, con los planes abajo de la pantalla. Por eso espera a
+   * que la sección tenga altura real.
+   */
+  private bajarAPlanesCuandoCargue(intento = 0): void {
+    const seccion = document.getElementById('planes');
+
+    if (seccion && seccion.offsetHeight > 240) {
+      this.verPlanes();
+      return;
+    }
+
+    // Unos tres segundos de margen. Si la base no responde en ese plazo,
+    // baja igual: mejor mostrar el aviso de error que no moverse.
+    if (intento >= 25) {
+      if (seccion) this.verPlanes();
+      return;
+    }
+
+    setTimeout(() => this.bajarAPlanesCuandoCargue(intento + 1), 120);
+  }
 
   estado$: Observable<EstadoPlanes>;
 
@@ -106,6 +148,30 @@ export class LandingInstitucionalPage {
 
   verDemo(): void {
     this.router.navigateByUrl('/demo');
+  }
+
+  /**
+   * Baja hasta la sección de planes, que está en esta misma página.
+   *
+   * No sirve el ancla `#planes` del navegador: la página vive dentro de
+   * un `ion-content`, que desplaza su propio contenedor interno, así que
+   * cambiar la dirección no movería nada.
+   *
+   * Se pide el desplazamiento al propio ion-content, que es quien sabe
+   * dónde está su barra. El scrollIntoView de abajo queda como respaldo
+   * por si la referencia todavía no está lista.
+   */
+  verPlanes(): void {
+    const seccion = document.getElementById('planes');
+    if (!seccion) return;
+
+    if (this.contenido) {
+      // Unos píxeles de aire arriba para que el título no quede pegado.
+      this.contenido.scrollToPoint(0, Math.max(seccion.offsetTop - 16, 0), 450);
+      return;
+    }
+
+    seccion.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /** Cada plan abre el formulario corto de contacto, no un pago. */

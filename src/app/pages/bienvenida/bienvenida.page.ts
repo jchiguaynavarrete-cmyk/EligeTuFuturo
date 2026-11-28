@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonButton, IonContent, IonIcon } from '@ionic/angular/standalone';
+import { IonButton, IonContent, IonIcon
+} from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 import { Subscription, filter, take } from 'rxjs';
 
@@ -11,11 +12,13 @@ import {
   heartOutline,
   locationOutline,
   personOutline,
+  pricetagsOutline,
   schoolOutline,
   statsChartOutline,
 } from 'ionicons/icons';
 
 import { AuthService } from 'src/app/services/auth.service';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 
 /** Una línea de "qué puedes hacer aquí", con su icono. */
 type Ventaja = { icono: string; texto: string };
@@ -23,7 +26,7 @@ type Ventaja = { icono: string; texto: string };
 @Component({
   selector: 'app-bienvenida',
   standalone: true,
-  imports: [CommonModule, IonButton, IonContent, IonIcon],
+  imports: [CommonModule, IonButton, IonContent, IonIcon, BotonTemaComponent],
   templateUrl: './bienvenida.page.html',
   styleUrls: ['./bienvenida.page.scss'],
 })
@@ -47,6 +50,7 @@ export class BienvenidaPage implements OnInit, OnDestroy {
       heartOutline,
       locationOutline,
       personOutline,
+      pricetagsOutline,
       schoolOutline,
       statsChartOutline,
     });
@@ -94,5 +98,17 @@ export class BienvenidaPage implements OnInit, OnDestroy {
    */
   soyInstitucion(): void {
     this.router.navigateByUrl('/institucional');
+  }
+
+  /**
+   * Lleva a la misma zona institucional, pero avisándole que baje
+   * directo a los planes. Es la misma página de siempre: no hay una
+   * pantalla de precios aparte que después haya que mantener en dos
+   * lugares.
+   */
+  verPlanes(): void {
+    this.router.navigate(['/institucional'], {
+      queryParams: { ver: 'planes' },
+    });
   }
 }
