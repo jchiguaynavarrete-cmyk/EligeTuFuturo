@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -24,7 +25,7 @@ type CampoSolicitud =
   standalone: true,
   templateUrl: './solicitud-plan.page.html',
   styleUrls: ['./solicitud-plan.page.scss'],
-  imports: [CommonModule, FormsModule, IonicModule],
+  imports: [CommonModule, FormsModule, IonicModule, BotonTemaComponent],
 })
 export class SolicitudPlanPage {
   private planesService = inject(PlanesService);

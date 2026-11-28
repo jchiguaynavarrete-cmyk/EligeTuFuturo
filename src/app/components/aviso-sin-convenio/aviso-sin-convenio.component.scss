@@ -7,7 +7,7 @@
   border-radius: 18px;
   background: var(--app-surface);
   border: 1px solid var(--app-border);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 14px 30px rgba(var(--app-sombra), 0.38);
 }
 
 .icono {
@@ -67,7 +67,7 @@
 }
 
 .boton.whatsapp {
-  color: #ffffff;
+  color: var(--app-text-sobre-color);
   background: #25d366;
   border: none;
 }

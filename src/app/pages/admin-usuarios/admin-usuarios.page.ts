@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -38,7 +39,8 @@ type EstadoLista = {
     IonButtons,
     IonBackButton,
     IonSearchbar,
-    ],
+    BotonTemaComponent,
+  ],
 })
 export class AdminUsuariosPage {
   private usuarioService = inject(UsuarioService);

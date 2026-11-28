@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonicModule, AlertController, ToastController } from '@ionic/angular';
@@ -41,7 +42,7 @@ const SALTO = String.fromCharCode(10);
   standalone: true,
   templateUrl: './admin-solicitudes.page.html',
   styleUrls: ['./admin-solicitudes.page.scss'],
-  imports: [CommonModule, FormsModule, IonicModule],
+  imports: [CommonModule, FormsModule, IonicModule, BotonTemaComponent],
 })
 export class AdminSolicitudesPage {
   private solicitudesService = inject(SolicitudesService);

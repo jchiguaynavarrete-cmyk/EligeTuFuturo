@@ -1,4 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import { addIcons } from 'ionicons';
 import { arrowBackOutline } from 'ionicons/icons';
@@ -30,6 +31,7 @@ import { CarrerasService, CarreraDoc } from '../../services/carreras.service';
     IonSearchbar,
     IonButtons,
     IonIcon,
+    BotonTemaComponent,
   ],
   templateUrl: './admin-carreras.page.html',
   styleUrls: ['./admin-carreras.page.scss'],

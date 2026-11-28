@@ -33,22 +33,35 @@
  */
 
 /*
- * La app está diseñada en oscuro (las páginas usan capas blancas
- * translúcidas sobre fondos negros). Con dark.system la paleta solo
- * se aplicaba si el SO estaba en oscuro, y en modo claro el texto
- * salía negro sobre fondo negro. Por eso se fija siempre en oscuro.
+ * La app nació en oscuro: cada página pone una foto de fondo, un velo
+ * encima y paneles de vidrio translúcido. Durante mucho tiempo el tema
+ * estuvo fijo con dark.always, porque con la paleta del sistema el
+ * texto blanco caía sobre fondos claros y no se leía nada.
+ *
+ * Ahora conviven los dos modos. La pieza que lo hace posible está más
+ * abajo: --app-ink.
+ *
+ * dark.class aplica la paleta oscura de Ionic solo cuando <html> lleva
+ * la clase `ion-palette-dark`, que es lo que pone TemaService.
  */
-@import '@ionic/angular/css/palettes/dark.always.css';
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+@import '@ionic/angular/css/palettes/dark.class.css';
 
 /**
- * Tokens de superficie
+ * Tokens de color
  * -----------------------------------------------------
- * Las páginas oscuras usaban rgba(255,255,255,0.03) sobre un fondo
- * casi negro: daba #131313, indistinguible del fondo. Estos tonos son
- * colores sólidos con un salto real respecto al fondo, siguiendo la
- * escala de elevación de Material para tema oscuro (#121212 base).
+ * El truco de todo el tema doble es `--app-ink`: el canal RGB de la
+ * "tinta" con la que se pintan las capas translúcidas.
+ *
+ * Las páginas estaban llenas de rgba(var(--app-ink), 0.05) — un velo
+ * blanco sobre fondo oscuro. Escritas como rgba(var(--app-ink), 0.05),
+ * esas mismas líneas pintan un velo oscuro sobre fondo claro al cambiar
+ * de modo, sin tocar ninguna página. La transparencia de cada capa se
+ * respeta tal cual quedó en el diseño original.
+ *
+ * Lo mismo hace --app-velo-rgb con el velo que va sobre las fotos, y
+ * --app-sombra con las sombras.
+ *
+ * Los valores de :root son el MODO CLARO. El oscuro los pisa abajo.
  */
 :root {
   /*
@@ -59,6 +72,46 @@
   --ion-font-family: 'Plus Jakarta Sans', system-ui, -apple-system,
     'Segoe UI', Roboto, sans-serif;
 
+  /* Canales RGB sueltos: van sin paréntesis porque se usan dentro de rgba(). */
+  --app-ink: 17, 20, 26;
+  --app-velo-rgb: 243, 245, 250;
+  --app-sombra: 15, 23, 42;
+
+  --app-bg-top: #f3f5fa;
+  --app-bg-bottom: #e7ecf4;
+
+  --app-surface: #ffffff;
+  --app-surface-elevated: #ffffff;
+  --app-surface-hover: #eef2f8;
+
+  --app-border: rgba(var(--app-ink), 0.16);
+  --app-border-strong: rgba(var(--app-ink), 0.28);
+
+  --app-text: #11141a;
+  --app-text-muted: rgba(var(--app-ink), 0.68);
+
+  /*
+   * Texto que va ENCIMA de un color fuerte: botones primarios, chips de
+   * estado, insignias. Es blanco en los dos modos, porque el fondo que
+   * tiene debajo no cambia con el tema.
+   */
+  --app-text-sobre-color: #ffffff;
+
+  --app-link: #1f5fd0;
+}
+
+/**
+ * Modo oscuro
+ * -----------------------------------------------------
+ * Son los valores con los que se diseñó la app. La clase la pone
+ * TemaService en <html>, nunca el CSS por su cuenta: así la elección de
+ * la persona manda por sobre la configuración del sistema.
+ */
+.ion-palette-dark {
+  --app-ink: 255, 255, 255;
+  --app-velo-rgb: 6, 6, 14;
+  --app-sombra: 0, 0, 0;
+
   --app-bg-top: #16161a;
   --app-bg-bottom: #101012;
 
@@ -66,11 +119,11 @@
   --app-surface-elevated: #2d2d2d;
   --app-surface-hover: #333333;
 
-  --app-border: rgba(255, 255, 255, 0.18);
-  --app-border-strong: rgba(255, 255, 255, 0.28);
+  --app-border: rgba(var(--app-ink), 0.18);
+  --app-border-strong: rgba(var(--app-ink), 0.28);
 
   --app-text: #ffffff;
-  --app-text-muted: rgba(255, 255, 255, 0.72);
+  --app-text-muted: rgba(var(--app-ink), 0.72);
 
   /* El azul primario queda apagado sobre negro; este tiene mejor contraste. */
   --app-link: #7eb3ff;
@@ -85,7 +138,7 @@
  */
 ion-item.campo-invalido {
   border-color: var(--ion-color-danger);
-  box-shadow: 0 0 0 1px var(--ion-color-danger), 0 8px 18px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 0 1px var(--ion-color-danger), 0 8px 18px rgba(var(--app-sombra), 0.35);
 }
 
 ion-item.campo-valido {

@@ -1,4 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 import { FormsModule } from '@angular/forms';
@@ -16,6 +17,7 @@ import {
   IonSelectOption,
   IonSearchbar,
   IonButton,
+  IonButtons,
 } from '@ionic/angular/standalone';
 
 import { CarrerasService, CarreraDoc } from '../../services/carreras.service';
@@ -40,6 +42,8 @@ import { FavoritosService } from '../../services/favoritos.service';
     IonSelectOption,
     IonSearchbar,
     IonButton,
+    BotonTemaComponent,
+    IonButtons,
   ],
 })
 export class CarrerasPage implements OnInit {

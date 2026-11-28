@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
@@ -14,7 +15,7 @@ import { Pago, Solicitud } from 'src/app/models/planes.model';
   standalone: true,
   templateUrl: './pago-confirmado.page.html',
   styleUrls: ['./pago-confirmado.page.scss'],
-  imports: [CommonModule, IonicModule],
+  imports: [CommonModule, IonicModule, BotonTemaComponent],
 })
 export class PagoConfirmadoPage {
   private pagosService = inject(PagosService);

@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { AlertController, ToastController } from '@ionic/angular';
@@ -7,10 +8,12 @@ import {
   IonContent,
   IonHeader,
   IonToolbar,
+  IonButtons,
 } from '@ionic/angular/standalone';
 
 import { AuthService } from 'src/app/services/auth.service';
 import { UsuarioService, UsuarioPerfil } from 'src/app/services/usuario.service';
+import { TemaService, Tema } from 'src/app/services/tema.service';
 import { Observable, of } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 
@@ -27,6 +30,8 @@ const SALTO = String.fromCharCode(10);
     IonContent,
     IonHeader,
     IonToolbar,
+    BotonTemaComponent,
+    IonButtons,
   ],
 })
 export class CuentaPage {
@@ -35,13 +40,26 @@ export class CuentaPage {
   private router = inject(Router);
   private alertCtrl = inject(AlertController);
   private toastCtrl = inject(ToastController);
+  private temaService = inject(TemaService);
 
   perfil$: Observable<UsuarioPerfil | null>;
+
+  /** Lo que la persona eligió: claro, oscuro o automático. */
+  temaElegido = this.temaService.preferencia;
 
   constructor() {
     this.perfil$ = this.authService.user$.pipe(
       switchMap((u) => (u?.id ? this.usuarioService.getUsuario(u.id) : of(null)))
     );
+  }
+
+  elegirTema(tema: Tema): void {
+    this.temaService.cambiar(tema);
+  }
+
+  /** Para la nota de abajo, cuando el tema lo decide el dispositivo. */
+  temaVisible(): string {
+    return this.temaService.oscuroActivo() ? 'oscura' : 'clara';
   }
 
   getIniciales(nombre?: string | null): string {

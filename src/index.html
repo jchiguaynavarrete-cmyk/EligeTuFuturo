@@ -16,6 +16,41 @@
     rel="stylesheet" />
 
   <meta name="color-scheme" content="light dark" />
+
+  <!--
+    El tema se aplica ANTES de que cargue la aplicación.
+
+    TemaService hace exactamente lo mismo, pero recién cuando Angular
+    terminó de arrancar. En ese intervalo la página ya se pintó, así que
+    quien eligió el modo oscuro alcanzaba a ver un destello blanco en
+    cada recarga. Son dos líneas repetidas a propósito: la copia de acá
+    existe solo para ese primer instante.
+
+    Si el navegador no deja leer el almacenamiento, se cae al tema del
+    sistema sin romper nada.
+  -->
+  <script>
+    (function () {
+      try {
+        var elegido = null;
+        try { elegido = localStorage.getItem('etf-tema'); } catch (e) {}
+
+        var oscuro =
+          elegido === 'oscuro' ||
+          (elegido !== 'claro' &&
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+        if (oscuro) {
+          document.documentElement.classList.add('ion-palette-dark');
+          document.documentElement.style.colorScheme = 'dark';
+        } else {
+          document.documentElement.style.colorScheme = 'light';
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="msapplication-tap-highlight" content="no" />

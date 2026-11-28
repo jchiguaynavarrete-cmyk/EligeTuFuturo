@@ -9,7 +9,7 @@
 .cabecera-limpia ion-toolbar {
   --background: transparent;
   --border-width: 0;
-  --color: #fff;
+  --color: var(--app-text);
   --min-height: 44px;
 }
 
@@ -38,22 +38,22 @@
   background:
     radial-gradient(
       72% 62% at 50% 48%,
-      rgba(6, 6, 14, 0.93) 0%,
-      rgba(6, 6, 14, 0.8) 44%,
-      rgba(6, 6, 14, 0.42) 78%,
-      rgba(6, 6, 14, 0.28) 100%
+      rgba(var(--app-velo-rgb), 0.93) 0%,
+      rgba(var(--app-velo-rgb), 0.8) 44%,
+      rgba(var(--app-velo-rgb), 0.42) 78%,
+      rgba(var(--app-velo-rgb), 0.28) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(8, 8, 18, 0.74) 0%,
-      rgba(8, 8, 18, 0.64) 38%,
-      rgba(8, 8, 18, 0.84) 100%
+      rgba(var(--app-velo-rgb), 0.74) 0%,
+      rgba(var(--app-velo-rgb), 0.64) 38%,
+      rgba(var(--app-velo-rgb), 0.84) 100%
     ),
     radial-gradient(
       90% 55% at 50% -10%,
       rgba(139, 92, 246, 0.28) 0%,
       rgba(79, 124, 255, 0.14) 46%,
-      rgba(8, 8, 18, 0) 76%
+      rgba(var(--app-velo-rgb), 0) 76%
     );
 }
 
@@ -93,8 +93,8 @@
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.3px;
-  color: #fff;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+  color: var(--app-text);
+  text-shadow: 0 2px 14px rgba(var(--app-sombra), 0.8);
 
   em {
     font-style: normal;
@@ -108,8 +108,8 @@
   font-weight: 800;
   letter-spacing: -1.1px;
   line-height: 1.12;
-  color: #fff;
-  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.75);
+  color: var(--app-text);
+  text-shadow: 0 3px 22px rgba(var(--app-sombra), 0.75);
 }
 
 .bajada {
@@ -117,12 +117,12 @@
   max-width: 52ch;
   font-size: 16px;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.84);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+  color: rgba(var(--app-ink), 0.84);
+  text-shadow: 0 2px 14px rgba(var(--app-sombra), 0.7);
 
   b {
     font-weight: 800;
-    color: #fff;
+    color: var(--app-text);
   }
 }
 
@@ -137,7 +137,7 @@
   p {
     margin: 0;
     font-size: 15px;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(var(--app-ink), 0.72);
   }
 }
 
@@ -145,7 +145,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.16);
+  border: 3px solid rgba(var(--app-ink), 0.16);
   border-top-color: #7eb3ff;
   animation: girar 0.8s linear infinite;
 }
@@ -173,20 +173,20 @@
   padding: 0 18px;
 
   border-radius: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(var(--app-ink), 0.2);
+  background: rgba(var(--app-ink), 0.06);
   cursor: pointer;
 
   font: inherit;
   font-size: 14.5px;
   font-weight: 700;
-  color: #fff;
+  color: var(--app-text);
 
   transition: background 170ms ease, border-color 170ms ease, transform 170ms ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.13);
-    border-color: rgba(255, 255, 255, 0.34);
+    background: rgba(var(--app-ink), 0.13);
+    border-color: rgba(var(--app-ink), 0.34);
     transform: translateY(-1px);
   }
 
@@ -205,8 +205,8 @@ ion-accordion-group {
 
 .carrera {
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(16, 16, 24, 0.8);
+  border: 1px solid rgba(var(--app-ink), 0.16);
+  background: rgba(var(--app-velo-rgb), 0.8);
   backdrop-filter: blur(10px);
   overflow: hidden;
 
@@ -215,14 +215,14 @@ ion-accordion-group {
   &:hover {
     border-color: rgba(126, 179, 255, 0.5);
     transform: translateY(-2px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 18px 40px rgba(var(--app-sombra), 0.42);
   }
 }
 
 ion-accordion ion-item[slot='header'] {
   --background: transparent;
   --background-hover: transparent;
-  --color: #fff;
+  --color: var(--app-text);
   --padding-start: 18px;
   --inner-padding-end: 14px;
   --min-height: 76px;
@@ -235,7 +235,7 @@ ion-accordion ion-label {
     font-weight: 800;
     letter-spacing: -0.3px;
     text-transform: capitalize;
-    color: #fff;
+    color: var(--app-text);
   }
 
   p {
@@ -243,7 +243,7 @@ ion-accordion ion-label {
     font-size: 13.5px;
     line-height: 1.45;
     text-transform: capitalize;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(var(--app-ink), 0.72);
   }
 }
 
@@ -312,7 +312,7 @@ ion-accordion ion-label {
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--app-ink), 0.6);
 
   &:first-child {
     margin-top: 6px;
@@ -332,8 +332,8 @@ ion-accordion ion-label {
   padding: 7px 12px;
 
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--app-ink), 0.05);
+  border: 1px solid rgba(var(--app-ink), 0.1);
   font-size: 13px;
 
   span {
@@ -341,12 +341,12 @@ ion-accordion ion-label {
     font-weight: 800;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--app-ink), 0.5);
   }
 
   b {
     font-weight: 700;
-    color: #fff;
+    color: var(--app-text);
     text-transform: capitalize;
   }
 }
@@ -367,8 +367,8 @@ ion-accordion ion-label {
 .pond {
   padding: 11px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--app-ink), 0.05);
+  border: 1px solid rgba(var(--app-ink), 0.1);
 }
 
 .pond-top {
@@ -381,19 +381,19 @@ ion-accordion ion-label {
   font-weight: 700;
 
   span {
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(var(--app-ink), 0.78);
   }
 
   b {
     font-weight: 800;
-    color: #fff;
+    color: var(--app-text);
   }
 }
 
 .bar {
   height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(var(--app-ink), 0.14);
   overflow: hidden;
 }
 
@@ -411,8 +411,8 @@ ion-accordion ion-label {
   text-align: center;
 
   border-radius: 24px;
-  border: 1px dashed rgba(255, 255, 255, 0.22);
-  background: rgba(16, 16, 24, 0.66);
+  border: 1px dashed rgba(var(--app-ink), 0.22);
+  background: rgba(var(--app-velo-rgb), 0.66);
   backdrop-filter: blur(12px);
 }
 
@@ -425,8 +425,8 @@ ion-accordion ion-label {
   justify-content: center;
 
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(var(--app-ink), 0.16);
+  background: rgba(var(--app-ink), 0.05);
   color: rgba(255, 122, 154, 0.85);
 }
 
@@ -435,7 +435,7 @@ ion-accordion ion-label {
   font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.4px;
-  color: #fff;
+  color: var(--app-text);
 }
 
 .vacio-texto {
@@ -443,7 +443,7 @@ ion-accordion ion-label {
   max-width: 44ch;
   font-size: 15px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.74);
+  color: rgba(var(--app-ink), 0.74);
 }
 
 .btn-ir {
@@ -456,7 +456,7 @@ ion-accordion ion-label {
   font: inherit;
   font-size: 16px;
   font-weight: 800;
-  color: #fff;
+  color: var(--app-text-sobre-color);
   background: linear-gradient(100deg, #8b5cf6, #4f7cff 55%, #22d3ee);
   box-shadow: 0 14px 32px rgba(79, 124, 255, 0.42);
 
@@ -478,11 +478,11 @@ ion-accordion ion-label {
     background:
       linear-gradient(
         180deg,
-        rgba(8, 8, 18, 0.8) 0%,
-        rgba(8, 8, 18, 0.93) 45%,
-        rgba(8, 8, 18, 0.96) 100%
+        rgba(var(--app-velo-rgb), 0.8) 0%,
+        rgba(var(--app-velo-rgb), 0.93) 45%,
+        rgba(var(--app-velo-rgb), 0.96) 100%
       ),
-      radial-gradient(90% 40% at 50% -10%, rgba(139, 92, 246, 0.22) 0%, rgba(8, 8, 18, 0) 70%);
+      radial-gradient(90% 40% at 50% -10%, rgba(139, 92, 246, 0.22) 0%, rgba(var(--app-velo-rgb), 0) 70%);
   }
 
   .lienzo {

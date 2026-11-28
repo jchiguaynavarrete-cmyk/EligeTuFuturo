@@ -1,0 +1,68 @@
+/*
+ * Botón redondo y discreto. Va en la esquina de las pantallas públicas,
+ * así que no debe competir con la marca ni con la acción principal.
+ *
+ * Usa los mismos tokens que el resto: en claro queda un círculo oscuro
+ * translúcido, en oscuro uno claro, sin escribir dos veces los estilos.
+ */
+.btn-tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+
+  border-radius: 50%;
+  border: 1px solid rgba(var(--app-ink), 0.18);
+  background: rgba(var(--app-ink), 0.08);
+
+  color: var(--app-text);
+  cursor: pointer;
+  padding: 0;
+
+  /* El fondo de atrás puede ser una foto: el desenfoque lo despega. */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  transition: background 0.18s ease, border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.btn-tema:hover {
+  background: rgba(var(--app-ink), 0.16);
+  border-color: rgba(var(--app-ink), 0.3);
+}
+
+.btn-tema:active {
+  transform: scale(0.93);
+}
+
+.btn-tema:focus-visible {
+  outline: 2px solid var(--app-link);
+  outline-offset: 2px;
+}
+
+/* El ícono entra con un giro corto: deja claro que algo cambió. */
+.btn-tema svg {
+  animation: gira-tema 0.28s ease;
+}
+
+@keyframes gira-tema {
+  from {
+    opacity: 0;
+    transform: rotate(-70deg) scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+/* Quien pidió menos movimiento en su sistema no recibe el giro. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-tema svg {
+    animation: none;
+  }
+}

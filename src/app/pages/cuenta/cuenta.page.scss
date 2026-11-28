@@ -9,7 +9,7 @@
 .cabecera-limpia ion-toolbar {
   --background: transparent;
   --border-width: 0;
-  --color: #fff;
+  --color: var(--app-text);
   --min-height: 44px;
 }
 
@@ -38,22 +38,22 @@
   background:
     radial-gradient(
       72% 62% at 50% 44%,
-      rgba(6, 6, 14, 0.93) 0%,
-      rgba(6, 6, 14, 0.8) 44%,
-      rgba(6, 6, 14, 0.42) 78%,
-      rgba(6, 6, 14, 0.28) 100%
+      rgba(var(--app-velo-rgb), 0.93) 0%,
+      rgba(var(--app-velo-rgb), 0.8) 44%,
+      rgba(var(--app-velo-rgb), 0.42) 78%,
+      rgba(var(--app-velo-rgb), 0.28) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(8, 8, 18, 0.74) 0%,
-      rgba(8, 8, 18, 0.64) 38%,
-      rgba(8, 8, 18, 0.84) 100%
+      rgba(var(--app-velo-rgb), 0.74) 0%,
+      rgba(var(--app-velo-rgb), 0.64) 38%,
+      rgba(var(--app-velo-rgb), 0.84) 100%
     ),
     radial-gradient(
       90% 55% at 50% -10%,
       rgba(139, 92, 246, 0.28) 0%,
       rgba(79, 124, 255, 0.14) 46%,
-      rgba(8, 8, 18, 0) 76%
+      rgba(var(--app-velo-rgb), 0) 76%
     );
 }
 
@@ -84,7 +84,7 @@
   font-size: 30px;
   font-weight: 800;
   letter-spacing: 0.5px;
-  color: #fff;
+  color: var(--app-text-sobre-color);
 
   background: linear-gradient(135deg, #8b5cf6, #4f7cff 55%, #22d3ee);
   box-shadow: 0 16px 36px rgba(79, 124, 255, 0.4);
@@ -96,16 +96,16 @@
   font-weight: 800;
   letter-spacing: -0.9px;
   line-height: 1.15;
-  color: #fff;
-  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.75);
+  color: var(--app-text);
+  text-shadow: 0 3px 22px rgba(var(--app-sombra), 0.75);
 }
 
 .correo {
   margin: 0 0 14px;
   font-size: 15px;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(var(--app-ink), 0.76);
   overflow-wrap: anywhere;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 2px 14px rgba(var(--app-sombra), 0.7);
 }
 
 /* El rol se ve de inmediato: es lo que explica qué puede hacer cada uno */
@@ -142,10 +142,10 @@
   padding: 22px 24px;
 
   border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(16, 16, 24, 0.78);
+  border: 1px solid rgba(var(--app-ink), 0.16);
+  background: rgba(var(--app-velo-rgb), 0.78);
   backdrop-filter: blur(16px);
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 26px 60px rgba(var(--app-sombra), 0.45);
 }
 
 .titulo-panel {
@@ -154,7 +154,7 @@
   font-weight: 800;
   letter-spacing: 0.9px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--app-ink), 0.6);
 }
 
 /* ---------------------------- Datos ---------------------------- */
@@ -173,8 +173,8 @@
 .dato {
   padding: 13px 15px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--app-ink), 0.05);
+  border: 1px solid rgba(var(--app-ink), 0.1);
 }
 
 .etiqueta {
@@ -184,21 +184,21 @@
   font-weight: 800;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--app-ink), 0.5);
 }
 
 .valor {
   display: block;
   font-size: 16px;
   font-weight: 700;
-  color: #fff;
+  color: var(--app-text);
 }
 
 .nota-datos {
   margin: 14px 0 0;
   font-size: 13px;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(var(--app-ink), 0.56);
 }
 
 /* ----------------------------- Acciones ----------------------------- */
@@ -217,8 +217,8 @@
   text-align: left;
 
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(var(--app-ink), 0.14);
+  background: rgba(var(--app-ink), 0.04);
   cursor: pointer;
   font: inherit;
   color: inherit;
@@ -226,7 +226,7 @@
   transition: background 170ms ease, border-color 170ms ease, transform 170ms ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(var(--app-ink), 0.1);
     border-color: rgba(126, 179, 255, 0.5);
     transform: translateX(3px);
 
@@ -263,7 +263,7 @@
     display: block;
     font-size: 15.5px;
     font-weight: 700;
-    color: #fff;
+    color: var(--app-text);
   }
 
   small {
@@ -271,13 +271,13 @@
     margin-top: 3px;
     font-size: 13px;
     line-height: 1.45;
-    color: rgba(255, 255, 255, 0.64);
+    color: rgba(var(--app-ink), 0.64);
   }
 }
 
 .accion-flecha {
   flex-shrink: 0;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(var(--app-ink), 0.45);
   opacity: 0.8;
   transition: transform 170ms ease, opacity 170ms ease;
 }
@@ -327,9 +327,9 @@
   border-radius: 14px;
   background: linear-gradient(
     100deg,
-    rgba(255, 255, 255, 0.06) 30%,
-    rgba(255, 255, 255, 0.13) 50%,
-    rgba(255, 255, 255, 0.06) 70%
+    rgba(var(--app-ink), 0.06) 30%,
+    rgba(var(--app-ink), 0.13) 50%,
+    rgba(var(--app-ink), 0.06) 70%
   );
   background-size: 220% 100%;
   animation: brillo 1.4s ease-in-out infinite;
@@ -376,11 +376,11 @@
     background:
       linear-gradient(
         180deg,
-        rgba(8, 8, 18, 0.8) 0%,
-        rgba(8, 8, 18, 0.93) 45%,
-        rgba(8, 8, 18, 0.96) 100%
+        rgba(var(--app-velo-rgb), 0.8) 0%,
+        rgba(var(--app-velo-rgb), 0.93) 45%,
+        rgba(var(--app-velo-rgb), 0.96) 100%
       ),
-      radial-gradient(90% 40% at 50% -10%, rgba(139, 92, 246, 0.22) 0%, rgba(8, 8, 18, 0) 70%);
+      radial-gradient(90% 40% at 50% -10%, rgba(139, 92, 246, 0.22) 0%, rgba(var(--app-velo-rgb), 0) 70%);
   }
 
   .lienzo {
@@ -416,4 +416,67 @@
   font-size: 13.5px;
   overflow-wrap: anywhere;
   line-height: 1.35;
+}
+
+/* ---------------------------------------------------------------
+   Selector de tema
+
+   Tres botones en fila, con el elegido marcado. No es un ion-segment
+   porque el resto del panel ya usa botones propios y se veria pegado
+   un control con otro lenguaje visual.
+   --------------------------------------------------------------- */
+.tema-opciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.tema-opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 8px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(var(--app-ink), 0.14);
+  background: rgba(var(--app-ink), 0.04);
+
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--app-text-muted);
+  cursor: pointer;
+
+  transition: background 0.18s ease, border-color 0.18s ease,
+    color 0.18s ease, transform 0.18s ease;
+}
+
+.tema-opcion:hover {
+  background: rgba(var(--app-ink), 0.08);
+  color: var(--app-text);
+}
+
+.tema-opcion:active {
+  transform: scale(0.97);
+}
+
+.tema-opcion.activa {
+  border-color: rgba(79, 124, 255, 0.6);
+  background: rgba(79, 124, 255, 0.16);
+  color: var(--app-text);
+}
+
+/* El foco del teclado tiene que verse en los dos modos. */
+.tema-opcion:focus-visible {
+  outline: 2px solid var(--app-link);
+  outline-offset: 2px;
+}
+
+.tema-nota {
+  margin: 12px 2px 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
 }

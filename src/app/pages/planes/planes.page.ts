@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import {
@@ -50,6 +51,7 @@ const VACIO: Omit<EstadoVitrina, 'cargando' | 'error'> = { pagados: [], compleme
     IonButtons,
     IonBackButton,
     IonSpinner,
+    BotonTemaComponent,
   ],
 })
 export class PlanesPage {

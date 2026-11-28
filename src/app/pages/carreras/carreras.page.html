@@ -8,7 +8,12 @@
   Los datos llegan paginados de a 20 desde la base; aquí no se filtra nada.
 -->
 <ion-header class="cabecera-limpia">
-  <ion-toolbar></ion-toolbar>
+  <ion-toolbar>
+    <!-- El modo claro/oscuro se cambia desde cualquier pantalla. -->
+    <ion-buttons slot="end">
+      <app-boton-tema></app-boton-tema>
+    </ion-buttons>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content fullscreen="true" class="pantalla-carreras">

@@ -1,3 +1,4 @@
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,7 +31,7 @@ type Campo =
   standalone: true,
   templateUrl: './contacto-institucional.page.html',
   styleUrls: ['./contacto-institucional.page.scss'],
-  imports: [CommonModule, FormsModule, IonContent, IonSpinner],
+  imports: [CommonModule, FormsModule, IonContent, IonSpinner, BotonTemaComponent],
 })
 export class ContactoInstitucionalPage {
   private planesService = inject(PlanesService);

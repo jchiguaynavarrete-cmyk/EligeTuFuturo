@@ -58,12 +58,12 @@ ion-content {
 
   background: var(--app-surface);
   border: 1px solid var(--app-border);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 26px rgba(var(--app-sombra), 0.35);
 }
 
 .tarjeta-plan.destacado {
   border-color: var(--ion-color-primary);
-  box-shadow: 0 0 0 1px var(--ion-color-primary), 0 16px 32px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 1px var(--ion-color-primary), 0 16px 32px rgba(var(--app-sombra), 0.45);
 }
 
 .cinta {
@@ -81,7 +81,7 @@ ion-content {
   text-transform: uppercase;
   letter-spacing: 0.5px;
 
-  color: #ffffff;
+  color: var(--app-text-sobre-color);
   background: var(--ion-color-primary);
 }
 
@@ -208,7 +208,7 @@ ion-content {
 }
 
 .tarjeta-plan.destacado .boton-plan {
-  color: #ffffff;
+  color: var(--app-text-sobre-color);
   background: var(--ion-color-primary);
   border-color: var(--ion-color-primary);
 }

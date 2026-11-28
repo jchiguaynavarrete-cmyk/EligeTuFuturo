@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 import { AlertController, ToastController } from '@ionic/angular';
@@ -6,6 +7,7 @@ import {
   IonContent,
   IonHeader,
   IonToolbar,
+  IonButtons,
 } from '@ionic/angular/standalone';
 
 import { FechasPaesService, FechaPaes } from 'src/app/services/fechas-paes.service';
@@ -26,7 +28,7 @@ const SALTO = String.fromCharCode(10);
   templateUrl: './calendario.page.html',
   styleUrls: ['./calendario.page.scss'],
   standalone: true,
-  imports: [CommonModule, IonContent, IonHeader, IonToolbar],
+  imports: [CommonModule, IonContent, IonHeader, IonToolbar, BotonTemaComponent, IonButtons],
 })
 export class CalendarioPage {
   private fechasService = inject(FechasPaesService);

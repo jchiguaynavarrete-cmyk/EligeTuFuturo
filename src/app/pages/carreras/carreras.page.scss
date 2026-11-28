@@ -9,7 +9,7 @@
 .cabecera-limpia ion-toolbar {
   --background: transparent;
   --border-width: 0;
-  --color: #fff;
+  --color: var(--app-text);
   --min-height: 44px;
 }
 
@@ -39,24 +39,24 @@
     /* 1. Oscurece la franja central, detrás del contenido */
     radial-gradient(
       72% 62% at 50% 48%,
-      rgba(6, 6, 14, 0.93) 0%,
-      rgba(6, 6, 14, 0.8) 44%,
-      rgba(6, 6, 14, 0.42) 78%,
-      rgba(6, 6, 14, 0.28) 100%
+      rgba(var(--app-velo-rgb), 0.93) 0%,
+      rgba(var(--app-velo-rgb), 0.8) 44%,
+      rgba(var(--app-velo-rgb), 0.42) 78%,
+      rgba(var(--app-velo-rgb), 0.28) 100%
     ),
     /* 2. Apaga la foto entera */
     linear-gradient(
       180deg,
-      rgba(8, 8, 18, 0.74) 0%,
-      rgba(8, 8, 18, 0.64) 38%,
-      rgba(8, 8, 18, 0.84) 100%
+      rgba(var(--app-velo-rgb), 0.74) 0%,
+      rgba(var(--app-velo-rgb), 0.64) 38%,
+      rgba(var(--app-velo-rgb), 0.84) 100%
     ),
     /* 3. Devuelve el tinte de la marca por arriba */
     radial-gradient(
       90% 55% at 50% -10%,
       rgba(139, 92, 246, 0.28) 0%,
       rgba(79, 124, 255, 0.14) 46%,
-      rgba(8, 8, 18, 0) 76%
+      rgba(var(--app-velo-rgb), 0) 76%
     );
 }
 
@@ -96,8 +96,8 @@
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.3px;
-  color: #fff;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+  color: var(--app-text);
+  text-shadow: 0 2px 14px rgba(var(--app-sombra), 0.8);
 
   em {
     font-style: normal;
@@ -111,8 +111,8 @@
   font-weight: 800;
   letter-spacing: -1.1px;
   line-height: 1.12;
-  color: #fff;
-  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.75);
+  color: var(--app-text);
+  text-shadow: 0 3px 22px rgba(var(--app-sombra), 0.75);
 }
 
 .bajada {
@@ -120,8 +120,8 @@
   max-width: 50ch;
   font-size: 16px;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.84);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+  color: rgba(var(--app-ink), 0.84);
+  text-shadow: 0 2px 14px rgba(var(--app-sombra), 0.7);
 }
 
 /* ---------------------------- Simulador ----------------------------
@@ -143,7 +143,7 @@
       rgba(79, 124, 255, 0.16) 55%,
       rgba(34, 211, 238, 0.12)
     ),
-    rgba(16, 16, 24, 0.62);
+    rgba(var(--app-velo-rgb), 0.62);
   backdrop-filter: blur(14px);
 
   transition: border-color 180ms ease, transform 180ms ease;
@@ -162,7 +162,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: var(--app-text-sobre-color);
   background: linear-gradient(100deg, #8b5cf6, #4f7cff 55%, #22d3ee);
   box-shadow: 0 10px 24px rgba(79, 124, 255, 0.38);
 }
@@ -176,14 +176,14 @@
     font-size: 17.5px;
     font-weight: 800;
     letter-spacing: -0.3px;
-    color: #fff;
+    color: var(--app-text);
   }
 
   p {
     margin: 0;
     font-size: 14px;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(var(--app-ink), 0.78);
   }
 }
 
@@ -202,7 +202,7 @@
   --background-activated: linear-gradient(100deg, #7c4ef0, #3f6cf5 55%, #15c4e0);
   --background-focused: var(--background-activated);
   --box-shadow: 0 12px 28px rgba(79, 124, 255, 0.4);
-  --color: #fff;
+  --color: var(--app-text-sobre-color);
   --padding-start: 20px;
   --padding-end: 20px;
 }
@@ -211,19 +211,19 @@
 .panel {
   padding: 18px 20px;
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(16, 16, 24, 0.76);
+  border: 1px solid rgba(var(--app-ink), 0.16);
+  background: rgba(var(--app-velo-rgb), 0.76);
   backdrop-filter: blur(16px);
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 26px 60px rgba(var(--app-sombra), 0.5);
 }
 
 .buscador {
-  --background: rgba(255, 255, 255, 0.07);
-  --color: #fff;
-  --placeholder-color: rgba(255, 255, 255, 0.45);
+  --background: rgba(var(--app-ink), 0.07);
+  --color: var(--app-text);
+  --placeholder-color: rgba(var(--app-ink), 0.45);
   --placeholder-opacity: 1;
-  --icon-color: rgba(255, 255, 255, 0.55);
-  --clear-button-color: rgba(255, 255, 255, 0.6);
+  --icon-color: rgba(var(--app-ink), 0.55);
+  --clear-button-color: rgba(var(--app-ink), 0.6);
   --border-radius: 15px;
   --box-shadow: none;
 
@@ -251,14 +251,14 @@
   padding: 0 6px 0 13px;
 
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(var(--app-ink), 0.18);
+  background: rgba(var(--app-ink), 0.05);
 
   transition: border-color 160ms ease, background 160ms ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(var(--app-ink), 0.1);
+    border-color: rgba(var(--app-ink), 0.3);
   }
 
   /* El filtro aplicado se nota de un vistazo */
@@ -274,13 +274,13 @@
   ion-select {
     --padding-start: 6px;
     --padding-end: 4px;
-    --placeholder-color: #fff;
+    --placeholder-color: var(--app-text);
     --placeholder-opacity: 1;
 
     max-width: 180px;
     font-size: 14px;
     font-weight: 700;
-    color: #fff;
+    color: var(--app-text);
   }
 }
 
@@ -290,7 +290,7 @@
   font-weight: 800;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--app-ink), 0.5);
 }
 
 /* Salida de emergencia: visible, pero sin invitar a usarla */
@@ -302,33 +302,33 @@
   padding: 0 14px;
 
   border-radius: 12px;
-  border: 1px dashed rgba(255, 255, 255, 0.28);
+  border: 1px dashed rgba(var(--app-ink), 0.28);
   background: none;
   cursor: pointer;
 
   font: inherit;
   font-size: 13.5px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(var(--app-ink), 0.7);
 
   transition: color 160ms ease, border-color 160ms ease;
 
   &:hover {
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.5);
+    color: var(--app-text);
+    border-color: rgba(var(--app-ink), 0.5);
   }
 }
 
 .conteo {
   margin: 16px 0 0;
   padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(var(--app-ink), 0.1);
 
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(var(--app-ink), 0.72);
 
   b {
-    color: #fff;
+    color: var(--app-text);
     font-weight: 800;
   }
 }
@@ -347,8 +347,8 @@ ion-accordion-group {
 
 .carrera {
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(16, 16, 24, 0.8);
+  border: 1px solid rgba(var(--app-ink), 0.16);
+  background: rgba(var(--app-velo-rgb), 0.8);
   backdrop-filter: blur(10px);
   overflow: hidden;
 
@@ -357,14 +357,14 @@ ion-accordion-group {
   &:hover {
     border-color: rgba(126, 179, 255, 0.5);
     transform: translateY(-2px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 18px 40px rgba(var(--app-sombra), 0.42);
   }
 }
 
 ion-accordion ion-item[slot='header'] {
   --background: transparent;
   --background-hover: transparent;
-  --color: #fff;
+  --color: var(--app-text);
   --padding-start: 18px;
   --inner-padding-end: 14px;
   --min-height: 68px;
@@ -377,7 +377,7 @@ ion-accordion ion-label {
     font-weight: 800;
     letter-spacing: -0.3px;
     text-transform: capitalize;
-    color: #fff;
+    color: var(--app-text);
   }
 
   p {
@@ -385,7 +385,7 @@ ion-accordion ion-label {
     font-size: 13.5px;
     line-height: 1.45;
     text-transform: capitalize;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(var(--app-ink), 0.72);
   }
 }
 
@@ -407,9 +407,9 @@ ion-accordion ion-label {
   justify-content: center;
 
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(var(--app-ink), 0.18);
+  background: rgba(var(--app-ink), 0.05);
+  color: rgba(var(--app-ink), 0.6);
   cursor: pointer;
 
   transition: color 160ms ease, border-color 160ms ease, transform 160ms ease;
@@ -445,8 +445,8 @@ ion-accordion ion-label {
   padding: 7px 12px;
 
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--app-ink), 0.05);
+  border: 1px solid rgba(var(--app-ink), 0.1);
   font-size: 13px;
 
   span {
@@ -454,12 +454,12 @@ ion-accordion ion-label {
     font-weight: 800;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--app-ink), 0.5);
   }
 
   b {
     font-weight: 700;
-    color: #fff;
+    color: var(--app-text);
   }
 }
 
@@ -469,7 +469,7 @@ ion-accordion ion-label {
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--app-ink), 0.6);
 }
 
 .ponderaciones {
@@ -488,8 +488,8 @@ ion-accordion ion-label {
 .pond {
   padding: 11px 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--app-ink), 0.05);
+  border: 1px solid rgba(var(--app-ink), 0.1);
 }
 
 .pond-top {
@@ -502,19 +502,19 @@ ion-accordion ion-label {
   font-weight: 700;
 
   span {
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(var(--app-ink), 0.78);
   }
 
   b {
     font-weight: 800;
-    color: #fff;
+    color: var(--app-text);
   }
 }
 
 .bar {
   height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(var(--app-ink), 0.14);
   overflow: hidden;
 }
 
@@ -532,21 +532,21 @@ ion-accordion ion-label {
   text-align: center;
 
   border-radius: 20px;
-  border: 1px dashed rgba(255, 255, 255, 0.22);
-  background: rgba(16, 16, 24, 0.6);
+  border: 1px dashed rgba(var(--app-ink), 0.22);
+  background: rgba(var(--app-velo-rgb), 0.6);
 }
 
 .vacio-titulo {
   margin: 0 0 6px;
   font-size: 17px;
   font-weight: 800;
-  color: #fff;
+  color: var(--app-text);
 }
 
 .vacio-texto {
   margin: 0 0 18px;
   font-size: 14.5px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(var(--app-ink), 0.72);
 }
 
 /* ---------------------------- Paginación ---------------------------- */
@@ -568,23 +568,23 @@ ion-accordion ion-label {
   letter-spacing: 0.2px;
 
   --border-radius: 13px;
-  --background: rgba(255, 255, 255, 0.07);
-  --background-activated: rgba(255, 255, 255, 0.16);
+  --background: rgba(var(--app-ink), 0.07);
+  --background-activated: rgba(var(--app-ink), 0.16);
   --background-focused: var(--background-activated);
-  --background-hover: rgba(255, 255, 255, 0.14);
+  --background-hover: rgba(var(--app-ink), 0.14);
   --box-shadow: none;
-  --color: #fff;
+  --color: var(--app-text);
   --border-width: 1px;
   --border-style: solid;
-  --border-color: rgba(255, 255, 255, 0.18);
+  --border-color: rgba(var(--app-ink), 0.18);
 }
 
 .pag-texto {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(var(--app-ink), 0.72);
 
   b {
-    color: #fff;
+    color: var(--app-text);
     font-weight: 800;
   }
 }
@@ -596,11 +596,11 @@ ion-accordion ion-label {
     background:
       linear-gradient(
         180deg,
-        rgba(8, 8, 18, 0.80) 0%,
-        rgba(8, 8, 18, 0.93) 45%,
-        rgba(8, 8, 18, 0.96) 100%
+        rgba(var(--app-velo-rgb), 0.80) 0%,
+        rgba(var(--app-velo-rgb), 0.93) 45%,
+        rgba(var(--app-velo-rgb), 0.96) 100%
       ),
-      radial-gradient(90% 40% at 50% -10%, rgba(139, 92, 246, 0.22) 0%, rgba(8, 8, 18, 0) 70%);
+      radial-gradient(90% 40% at 50% -10%, rgba(139, 92, 246, 0.22) 0%, rgba(var(--app-velo-rgb), 0) 70%);
   }
 
   .lienzo {

@@ -6,7 +6,12 @@
   sueltos obliga a entrar para averiguarlo.
 -->
 <ion-header class="cabecera-limpia">
-  <ion-toolbar></ion-toolbar>
+  <ion-toolbar>
+    <!-- El modo claro/oscuro se cambia desde cualquier pantalla. -->
+    <ion-buttons slot="end">
+      <app-boton-tema></app-boton-tema>
+    </ion-buttons>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content fullscreen="true" class="pantalla-admin">

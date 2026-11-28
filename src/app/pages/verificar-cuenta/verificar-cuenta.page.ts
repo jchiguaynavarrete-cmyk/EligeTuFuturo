@@ -1,4 +1,5 @@
 import { Component, OnDestroy, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import {
   ToastController,
@@ -7,6 +8,7 @@ import {
   IonHeader,
   IonIcon,
   IonToolbar,
+  IonButtons,
 } from '@ionic/angular/standalone';
 import { Router } from '@angular/router';
 
@@ -39,6 +41,8 @@ const SEGUNDOS_ESPERA = 60;
     IonHeader,
     IonIcon,
     IonToolbar,
+    BotonTemaComponent,
+    IonButtons,
   ],
   templateUrl: './verificar-cuenta.page.html',
   styleUrls: ['./verificar-cuenta.page.scss'],

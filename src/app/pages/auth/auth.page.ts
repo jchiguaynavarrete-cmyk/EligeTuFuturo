@@ -1,3 +1,4 @@
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 /*
@@ -71,6 +72,7 @@ type CampoNombre = 'nombres' | 'apellidoPaterno' | 'apellidoMaterno';
     IonLabel,
     IonText,
     IonToolbar,
+    BotonTemaComponent,
   ],
   templateUrl: './auth.page.html',
   styleUrls: ['./auth.page.scss'],

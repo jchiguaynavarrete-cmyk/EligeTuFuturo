@@ -1,5 +1,5 @@
 ion-content.contacto {
-  --background: linear-gradient(180deg, #0f1021, #0a0b16 60%, var(--app-bg-bottom));
+  --background: linear-gradient(180deg, var(--app-bg-top), var(--app-bg-bottom));
 }
 
 .barra {
@@ -188,7 +188,7 @@ ion-content.contacto {
 }
 
 .boton.principal {
-  color: #ffffff;
+  color: var(--app-text-sobre-color);
   background: linear-gradient(135deg, #7c5cff, #4f7cff);
   border: none;
 }
@@ -285,4 +285,12 @@ ion-content.contacto {
   padding: 30px 0;
   text-align: center;
   color: var(--app-text-muted);
+}
+
+/* La barra pasa a tener dos cosas: la marca y el botón de tema. */
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }

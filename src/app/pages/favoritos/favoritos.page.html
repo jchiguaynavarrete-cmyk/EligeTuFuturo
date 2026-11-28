@@ -6,7 +6,12 @@
   para profesionales, que es como se distinguen de un vistazo.
 -->
 <ion-header class="cabecera-limpia">
-  <ion-toolbar></ion-toolbar>
+  <ion-toolbar>
+    <!-- El modo claro/oscuro se cambia desde cualquier pantalla. -->
+    <ion-buttons slot="end">
+      <app-boton-tema></app-boton-tema>
+    </ion-buttons>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content fullscreen="true" class="pantalla-favoritos">

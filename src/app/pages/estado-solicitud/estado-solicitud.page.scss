@@ -9,7 +9,7 @@
 .cabecera-limpia ion-toolbar {
   --background: transparent;
   --border-width: 0;
-  --color: #fff;
+  --color: var(--app-text);
   --min-height: 44px;
 }
 
@@ -38,22 +38,22 @@
   background:
     radial-gradient(
       72% 62% at 50% 46%,
-      rgba(6, 6, 14, 0.93) 0%,
-      rgba(6, 6, 14, 0.8) 44%,
-      rgba(6, 6, 14, 0.42) 78%,
-      rgba(6, 6, 14, 0.28) 100%
+      rgba(var(--app-velo-rgb), 0.93) 0%,
+      rgba(var(--app-velo-rgb), 0.8) 44%,
+      rgba(var(--app-velo-rgb), 0.42) 78%,
+      rgba(var(--app-velo-rgb), 0.28) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(8, 8, 18, 0.74) 0%,
-      rgba(8, 8, 18, 0.64) 38%,
-      rgba(8, 8, 18, 0.84) 100%
+      rgba(var(--app-velo-rgb), 0.74) 0%,
+      rgba(var(--app-velo-rgb), 0.64) 38%,
+      rgba(var(--app-velo-rgb), 0.84) 100%
     ),
     radial-gradient(
       90% 55% at 50% -10%,
       rgba(139, 92, 246, 0.28) 0%,
       rgba(79, 124, 255, 0.14) 46%,
-      rgba(8, 8, 18, 0) 76%
+      rgba(var(--app-velo-rgb), 0) 76%
     );
 }
 
@@ -77,8 +77,8 @@
   font-weight: 800;
   letter-spacing: -1px;
   line-height: 1.12;
-  color: #fff;
-  text-shadow: 0 3px 24px rgba(0, 0, 0, 0.78);
+  color: var(--app-text);
+  text-shadow: 0 3px 24px rgba(var(--app-sombra), 0.78);
 }
 
 .bajada {
@@ -86,8 +86,8 @@
   max-width: 470px;
   font-size: 14.5px;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.74);
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
+  color: rgba(var(--app-ink), 0.74);
+  text-shadow: 0 2px 16px rgba(var(--app-sombra), 0.72);
 }
 
 /* ------------------------- Estados de carga ------------------------- */
@@ -97,7 +97,7 @@
   align-items: center;
   gap: 14px;
   padding: 70px 20px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(var(--app-ink), 0.72);
   font-size: 14.5px;
 }
 
@@ -105,7 +105,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 2.6px solid rgba(255, 255, 255, 0.16);
+  border: 2.6px solid rgba(var(--app-ink), 0.16);
   border-top-color: #8b5cf6;
   animation: girar 0.85s linear infinite;
 }
@@ -137,7 +137,7 @@
   margin: 0;
   font-size: 14px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(var(--app-ink), 0.72);
 }
 
 /* --------------------------- Plan vigente --------------------------- */
@@ -156,9 +156,9 @@
       rgba(79, 124, 255, 0.18) 55%,
       rgba(34, 211, 238, 0.14)
     ),
-    rgba(14, 14, 26, 0.56);
+    rgba(var(--app-velo-rgb), 0.56);
   backdrop-filter: blur(18px);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 18px 44px rgba(var(--app-sombra), 0.42);
 }
 
 .plan-vigente .etiqueta {
@@ -182,14 +182,14 @@
   font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.5px;
-  color: #fff;
+  color: var(--app-text);
 }
 
 .plan-vigente p {
   margin: 0;
   font-size: 14px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(var(--app-ink), 0.78);
 }
 
 /* ------------------------- Sin solicitudes ------------------------- */
@@ -197,8 +197,8 @@
   text-align: center;
   padding: 44px 24px;
   border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(14, 14, 26, 0.5);
+  border: 1px solid rgba(var(--app-ink), 0.1);
+  background: rgba(var(--app-velo-rgb), 0.5);
   backdrop-filter: blur(18px);
 }
 
@@ -206,7 +206,7 @@
   margin: 0 0 8px;
   font-size: 17px;
   font-weight: 800;
-  color: #fff;
+  color: var(--app-text);
 }
 
 .vacio-texto {
@@ -214,7 +214,7 @@
   max-width: 380px;
   font-size: 14px;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(var(--app-ink), 0.68);
 }
 
 .btn-planes {
@@ -226,7 +226,7 @@
   font-family: inherit;
   font-size: 14.5px;
   font-weight: 800;
-  color: #fff;
+  color: var(--app-text-sobre-color);
 
   background: linear-gradient(100deg, #8b5cf6, #4f7cff 55%, #22d3ee);
   box-shadow: 0 12px 28px rgba(79, 124, 255, 0.36);
@@ -248,10 +248,10 @@
   padding: 20px 22px 22px;
   border-radius: 22px;
 
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(14, 14, 26, 0.5);
+  border: 1px solid rgba(var(--app-ink), 0.1);
+  background: rgba(var(--app-velo-rgb), 0.5);
   backdrop-filter: blur(18px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 40px rgba(var(--app-sombra), 0.4);
 
   transition: transform 0.18s ease, border-color 0.18s ease,
     box-shadow 0.18s ease;
@@ -260,7 +260,7 @@
 .solicitud:hover {
   transform: translateY(-2px);
   border-color: rgba(139, 92, 246, 0.34);
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 22px 50px rgba(var(--app-sombra), 0.5);
 }
 
 /* Un filo de color a la izquierda según el estado: se lee antes que
@@ -282,13 +282,13 @@
   font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.5px;
-  color: #fff;
+  color: var(--app-text);
 }
 
 .institucion {
   margin: 0;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(var(--app-ink), 0.68);
   overflow-wrap: anywhere;
 }
 
@@ -303,9 +303,9 @@
   text-transform: uppercase;
   white-space: nowrap;
 
-  color: rgba(255, 255, 255, 0.78);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(var(--app-ink), 0.78);
+  background: rgba(var(--app-ink), 0.08);
+  border: 1px solid rgba(var(--app-ink), 0.14);
 }
 
 .chip-estado[data-estado='aprobada'] {
@@ -333,7 +333,7 @@
   gap: 8px;
   padding-bottom: 18px;
   margin-bottom: 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: 1px solid rgba(var(--app-ink), 0.09);
 }
 
 .dato {
@@ -342,8 +342,8 @@
   gap: 3px;
   padding: 8px 14px;
   border-radius: 13px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(var(--app-ink), 0.05);
+  border: 1px solid rgba(var(--app-ink), 0.07);
 }
 
 .dato > span {
@@ -351,13 +351,13 @@
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--app-ink), 0.5);
 }
 
 .dato > b {
   font-size: 15px;
   font-weight: 800;
-  color: #fff;
+  color: var(--app-text);
 }
 
 /* --------------------------- Rechazo --------------------------- */
@@ -380,7 +380,7 @@
   margin: 0;
   font-size: 13.5px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(var(--app-ink), 0.72);
 }
 
 /* ------------------------- Línea de tiempo ------------------------- */
@@ -410,7 +410,7 @@
   bottom: 4px;
   width: 2px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(var(--app-ink), 0.12);
 }
 
 .paso[data-estado='completado']:not(:last-child)::before {
@@ -430,9 +430,9 @@
   font-size: 12.5px;
   font-weight: 800;
 
-  color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(var(--app-ink), 0.45);
+  background: rgba(var(--app-ink), 0.07);
+  border: 1px solid rgba(var(--app-ink), 0.14);
 
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -447,7 +447,7 @@
 /* El paso actual late suave: es lo único que la institución tiene que
    mirar al entrar. */
 .paso[data-estado='actual'] .marca {
-  color: #fff;
+  color: var(--app-text-sobre-color);
   background: linear-gradient(135deg, #8b5cf6, #4f7cff);
   border-color: transparent;
   box-shadow: 0 0 0 4px rgba(79, 124, 255, 0.18);
@@ -468,18 +468,18 @@
   margin-bottom: 2px;
   font-size: 15px;
   font-weight: 800;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(var(--app-ink), 0.9);
 }
 
 .paso-texto p {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--app-ink), 0.6);
 }
 
 .paso[data-estado='actual'] .paso-texto strong {
-  color: #fff;
+  color: var(--app-text);
 }
 
 /* Los pasos que todavía no tocan se atenúan para no competir */
@@ -507,7 +507,7 @@
   font-size: 15.5px;
   font-weight: 800;
   letter-spacing: -0.2px;
-  color: #fff;
+  color: var(--app-text-sobre-color);
 
   background: linear-gradient(100deg, #8b5cf6, #4f7cff 55%, #22d3ee);
   box-shadow: 0 14px 32px rgba(79, 124, 255, 0.38);
@@ -539,10 +539,10 @@
 
   font-size: 13.5px;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(var(--app-ink), 0.72);
 
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(var(--app-ink), 0.05);
+  border: 1px solid rgba(var(--app-ink), 0.09);
 }
 
 .nota.exito {
@@ -557,14 +557,14 @@
 .oferta {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(var(--app-ink), 0.16);
 }
 
 .oferta-texto {
   margin: 0 0 14px;
   font-size: 13.5px;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(var(--app-ink), 0.82);
 }
 
 /* --------------------------- Plan vencido --------------------------- */
@@ -577,9 +577,9 @@
   border: 1px solid rgba(251, 191, 36, 0.36);
   background:
     linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(234, 88, 12, 0.1)),
-    rgba(14, 14, 26, 0.56);
+    rgba(var(--app-velo-rgb), 0.56);
   backdrop-filter: blur(18px);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 18px 44px rgba(var(--app-sombra), 0.42);
 }
 
 .plan-vencido .etiqueta {
@@ -603,14 +603,14 @@
   font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.5px;
-  color: #fff;
+  color: var(--app-text);
 }
 
 .plan-vencido p {
   margin: 0 0 16px;
   font-size: 14px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(var(--app-ink), 0.78);
 }
 
 /* ------------------------- Botón de contratar ------------------------- */
@@ -627,7 +627,7 @@
   font-family: inherit;
   font-size: 14.5px;
   font-weight: 800;
-  color: #fff;
+  color: var(--app-text-sobre-color);
 
   background: linear-gradient(100deg, #8b5cf6, #4f7cff 55%, #22d3ee);
   box-shadow: 0 12px 28px rgba(79, 124, 255, 0.36);
@@ -658,15 +658,15 @@
   border-radius: 20px;
   text-align: center;
 
-  border: 1px dashed rgba(255, 255, 255, 0.16);
-  background: rgba(14, 14, 26, 0.38);
+  border: 1px dashed rgba(var(--app-ink), 0.16);
+  background: rgba(var(--app-velo-rgb), 0.38);
   backdrop-filter: blur(14px);
 }
 
 .pie-planes p {
   margin: 0 0 14px;
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(var(--app-ink), 0.68);
 }
 
 .btn-ver-planes {
@@ -677,17 +677,17 @@
   font-family: inherit;
   font-size: 14px;
   font-weight: 800;
-  color: #fff;
+  color: var(--app-text);
 
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(var(--app-ink), 0.08);
+  border: 1px solid rgba(var(--app-ink), 0.18);
   transition: background 0.16s ease, transform 0.16s ease,
     border-color 0.16s ease;
 }
 
 .btn-ver-planes:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(var(--app-ink), 0.14);
   border-color: rgba(139, 92, 246, 0.4);
 }
 

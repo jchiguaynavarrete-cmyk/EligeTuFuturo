@@ -1,9 +1,11 @@
 import { Component, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import {
   IonContent,
   IonHeader,
   IonToolbar,
+  IonButtons,
 } from '@ionic/angular/standalone';
 import { AlertController, ToastController, LoadingController } from '@ionic/angular';
 import { RouterModule } from '@angular/router';
@@ -19,6 +21,8 @@ import { PlanesService } from 'src/app/services/planes.service';
     IonContent,
     IonHeader,
     IonToolbar,
+    BotonTemaComponent,
+    IonButtons,
   ],
   templateUrl: './admin.page.html',
   styleUrls: ['./admin.page.scss'],

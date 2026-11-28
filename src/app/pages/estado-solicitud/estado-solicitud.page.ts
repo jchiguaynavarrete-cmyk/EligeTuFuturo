@@ -1,10 +1,12 @@
 import { Component, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import {
   IonContent,
   IonHeader,
   IonToolbar,
+  IonButtons,
 } from '@ionic/angular/standalone';
 
 import { Observable, of, combineLatest, BehaviorSubject } from 'rxjs';
@@ -45,6 +47,8 @@ type EstadoPanel = {
     IonContent,
     IonHeader,
     IonToolbar,
+    BotonTemaComponent,
+    IonButtons,
   ],
 })
 export class EstadoSolicitudPage {

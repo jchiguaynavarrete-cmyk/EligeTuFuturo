@@ -1,4 +1,5 @@
 import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 
@@ -10,6 +11,7 @@ import {
   IonAccordion,
   IonItem,
   IonLabel,
+  IonButtons,
 } from '@ionic/angular/standalone';
 
 import { CarreraDoc } from '../../services/carreras.service';
@@ -29,6 +31,8 @@ import { FavoritosService } from '../../services/favoritos.service';
     IonAccordion,
     IonItem,
     IonLabel,
+    BotonTemaComponent,
+    IonButtons,
   ],
 })
 export class FavoritosPage implements OnInit {
