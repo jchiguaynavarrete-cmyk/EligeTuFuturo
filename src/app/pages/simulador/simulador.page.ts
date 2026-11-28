@@ -1,4 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 import {
@@ -14,6 +15,7 @@ import {
   IonSearchbar,
   IonAccordion,
   IonAccordionGroup,
+  IonButtons,
 } from '@ionic/angular/standalone';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -51,6 +53,44 @@ interface CarreraSimulada {
   detalleCalculo: DetalleCalculoLinea[];
   /** Pruebas que la carrera pondera pero el estudiante dejó en blanco. */
   pruebasFaltantes: string[];
+
+  /**
+   * Promedio PAES de quienes se matricularon en primer año.
+   *
+   * OJO: no es el puntaje de corte. El corte es el del último que entró
+   * y siempre es más bajo que el promedio, porque el promedio lo suben
+   * los que entraron con puntajes altos. Por eso la pantalla dice
+   * "promedio de quienes entraron" y nunca "puntaje para entrar".
+   *
+   * null cuando la base no trae el dato (lo marca como "s/i").
+   */
+  referencia: number | null;
+
+  /**
+   * La institución selecciona por puntaje.
+   *
+   * Sale de la cobertura PAES de primer año: si la base informa un rango
+   * ("80% <= X <= 100%"), es porque sus matriculados rindieron la prueba.
+   * Los IP y CFT que no la piden traen un guion.
+   */
+  exigePuntaje: boolean;
+}
+
+/**
+ * Cuánto mueve la aguja cada prueba para una carrera concreta.
+ *
+ * Decirle a alguien "te faltan 43 puntos" sin más no le sirve de nada:
+ * lo que necesita saber es dónde conviene poner el esfuerzo.
+ */
+interface AporteDePrueba {
+  nombre: string;
+  /** Peso ya normalizado a 100%, igual que en el cálculo del ponderado. */
+  peso: number;
+  puntajeActual: number | null;
+  /** Cuánto sube el ponderado si mejora PASO_MEJORA puntos en esta prueba. */
+  aporte: number;
+  /** Si esa mejora cabe dentro del máximo de la PAES. */
+  alcanzable: boolean;
 }
 
 @Component({
@@ -74,6 +114,8 @@ interface CarreraSimulada {
     IonSearchbar,
     IonAccordion,
     IonAccordionGroup,
+    BotonTemaComponent,
+    IonButtons,
   ],
 })
 export class SimuladorPage implements OnInit {
@@ -92,6 +134,15 @@ export class SimuladorPage implements OnInit {
 
   readonly PAES_MIN = 100;
   readonly PAES_MAX = 1000;
+
+  /**
+   * Mejora de referencia para comparar pruebas entre sí.
+   *
+   * Cincuenta puntos es una meta que un estudiante puede plantearse en
+   * un año de preparación. Con un número irreal la comparación seguiría
+   * siendo válida, pero dejaría de leerse como algo alcanzable.
+   */
+  readonly PASO_MEJORA = 50;
 
   cargando = false;
   error?: string;
@@ -126,6 +177,27 @@ export class SimuladorPage implements OnInit {
   };
 
   mensajesRango: Partial<Record<PuntajeKey, string>> = {};
+
+  /**
+   * Carrera que el estudiante dice querer estudiar.
+   *
+   * Se guarda el id y no el objeto: al volver a simular los resultados
+   * se arman de nuevo, y por id la selección sobrevive con el puntaje
+   * recalculado. Con el objeto quedaría apuntando a datos viejos.
+   */
+  objetivoId: string | null = null;
+  busquedaObjetivo = '';
+
+  /**
+   * De dónde salen los datos de referencia.
+   *
+   * Se muestra en pantalla a propósito. El año de matrícula no viaja con
+   * los datos —se queda en la página de origen—, así que se informa la
+   * fecha de descarga, que sí es verificable, en vez de arriesgar un año
+   * equivocado.
+   */
+  readonly FUENTE_REFERENCIA =
+    'mifuturo.cl (Mineduc) · datos de matrícula descargados en diciembre de 2025';
 
   ngOnInit() {
     this.cargando = true;
@@ -241,11 +313,161 @@ export class SimuladorPage implements OnInit {
         ponderacionesTexto: this.ponderacionesTexto(c),
         detalleCalculo: [],
         pruebasFaltantes: this.pruebasFaltantes(c),
+        referencia: this.referenciaDe(c),
+        exigePuntaje: this.exigePuntaje(c),
       });
     }
 
     this.carrerasSimuladas = resultados.sort((a, b) => b.puntajePonderado - a.puntajePonderado);
     this.aplicarFiltrosResultados();
+
+    // Si ya había una carrera objetivo elegida, se recalcula sola porque
+    // `objetivo` la busca por id dentro de los resultados nuevos.
+  }
+
+  // =========================
+  // CARRERA OBJETIVO
+  // =========================
+
+  /** Promedio PAES de primer año que trae la base, o null si dice "s/i". */
+  private referenciaDe(c: CarreraDoc): number | null {
+    const n = parseFloat(String((c as any).promedio_psu_1er_anyo ?? '').trim());
+    if (!isFinite(n) || n < this.PAES_MIN || n > this.PAES_MAX) return null;
+    return Math.round(n);
+  }
+
+  private exigePuntaje(c: CarreraDoc): boolean {
+    return String((c as any).cobertura_psu_1er_anyo ?? '').includes('%');
+  }
+
+  /**
+   * Las carreras donde la comparación tiene sentido: seleccionan por
+   * puntaje y la base trae con qué comparar. En el catálogo actual son
+   * 263, todas de universidades.
+   */
+  get carrerasComparables(): CarreraSimulada[] {
+    return this.carrerasSimuladas.filter((cs) => cs.referencia != null && cs.exigePuntaje);
+  }
+
+  /** Promedio simple de las pruebas rendidas. No incluye NEM ni Ranking. */
+  get promedioPaes(): number | null {
+    const p = this.puntajes;
+    const rendidas = [p.lenguaje, p.matematicas, p.ciencias, p.historia].filter(
+      (v): v is number => v != null
+    );
+
+    if (!rendidas.length) return null;
+    return Math.round(rendidas.reduce((a, b) => a + b, 0) / rendidas.length);
+  }
+
+  /** Cuántas de las comparables quedan en o sobre su promedio de ingreso. */
+  get cuantasAlcanza(): number {
+    return this.carrerasComparables.filter(
+      (cs) => cs.puntajePonderado >= (cs.referencia as number)
+    ).length;
+  }
+
+  get objetivo(): CarreraSimulada | null {
+    if (!this.objetivoId) return null;
+    return this.carrerasComparables.find((cs) => cs.carrera.id === this.objetivoId) ?? null;
+  }
+
+  /** Sugerencias del buscador de carrera objetivo. */
+  get sugerenciasObjetivo(): CarreraSimulada[] {
+    const termino = this.normalizar(this.busquedaObjetivo);
+    if (termino.length < 2) return [];
+
+    return this.carrerasComparables
+      .filter((cs) =>
+        this.normalizar(
+          `${cs.carrera.carrera} ${cs.carrera.nombre_institucion} ${cs.carrera.sede ?? ''}`
+        ).includes(termino)
+      )
+      .slice(0, 8);
+  }
+
+  elegirObjetivo(cs: CarreraSimulada): void {
+    this.objetivoId = cs.carrera.id;
+    this.busquedaObjetivo = '';
+  }
+
+  quitarObjetivo(): void {
+    this.objetivoId = null;
+    this.busquedaObjetivo = '';
+  }
+
+  /** Positivo: le faltan puntos. Negativo o cero: le sobran. */
+  get diferenciaObjetivo(): number | null {
+    const o = this.objetivo;
+    if (!o || o.referencia == null) return null;
+    return o.referencia - o.puntajePonderado;
+  }
+
+  /** Para la barra de avance. Se corta en 100 para que no se desborde. */
+  get avanceObjetivo(): number {
+    const o = this.objetivo;
+    if (!o || !o.referencia) return 0;
+    return Math.min(100, Math.round((o.puntajePonderado / o.referencia) * 100));
+  }
+
+  /**
+   * Dónde conviene esforzarse.
+   *
+   * Muestra cuánto sube el ponderado al mejorar una cantidad fija y
+   * realista en cada prueba. Antes calculaba lo contrario —cuánto subir
+   * para cerrar la brecha completa con una sola prueba— y daba cifras
+   * como "+214 puntos en Lectora": cierto, pero nadie mejora así, y
+   * leerlo desanima en vez de orientar.
+   *
+   * Con un paso fijo las pruebas quedan comparables entre sí, que es la
+   * pregunta real: en cuál rinde más el esfuerzo.
+   */
+  get aportesObjetivo(): AporteDePrueba[] {
+    const o = this.objetivo;
+    const falta = this.diferenciaObjetivo;
+    if (!o || falta == null || falta <= 0) return [];
+
+    const w = this.pesos(o.carrera);
+    if (w.suma <= 0) return [];
+
+    const f = 100 / w.suma;
+    const p = this.puntajes;
+
+    const electivaRendida = [p.ciencias, p.historia].filter((v): v is number => v != null);
+
+    const candidatos: Array<{ nombre: string; peso: number; actual: number | null }> = [
+      { nombre: 'Competencia Lectora', peso: w.leng * f, actual: p.lenguaje },
+      { nombre: 'Competencia Matemática M1', peso: w.mat * f, actual: p.matematicas },
+      { nombre: 'Ranking de notas', peso: w.rank * f, actual: p.ranking ?? p.notasEm },
+      { nombre: 'Notas de enseñanza media', peso: w.nem * f, actual: p.notasEm },
+    ];
+
+    if (w.electivaLibre) {
+      candidatos.push({
+        nombre: 'Prueba electiva (Ciencias o Historia)',
+        peso: w.electiva * f,
+        actual: electivaRendida.length ? Math.max(...electivaRendida) : null,
+      });
+    } else {
+      candidatos.push({ nombre: 'Ciencias', peso: w.cie * f, actual: p.ciencias });
+      candidatos.push({ nombre: 'Historia', peso: w.his * f, actual: p.historia });
+    }
+
+    return candidatos
+      .filter((c) => c.peso > 0)
+      .map((c) => ({
+        nombre: c.nombre,
+        peso: Math.round(c.peso),
+        puntajeActual: c.actual,
+        aporte: Math.round(this.PASO_MEJORA * (c.peso / 100)),
+        alcanzable: (c.actual ?? this.PAES_MIN) + this.PASO_MEJORA <= this.PAES_MAX,
+      }))
+      .sort((a, b) => b.aporte - a.aporte);
+  }
+
+  /** La prueba que más rinde, para la frase de cierre. */
+  get mejorPrueba(): AporteDePrueba | null {
+    return this.aportesObjetivo.find((a) => a.alcanzable) ?? null;
   }
 
   limpiar() {
@@ -259,6 +481,8 @@ export class SimuladorPage implements OnInit {
     };
     this.carrerasSimuladas = [];
     this.filtradas = [];
+    this.objetivoId = null;
+    this.busquedaObjetivo = '';
   }
 
   volverACarreras() {

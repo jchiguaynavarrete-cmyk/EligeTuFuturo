@@ -6,7 +6,12 @@
   completo cabe en pantalla y se ve de una vez qué falta por llenar.
 -->
 <ion-header class="cabecera-limpia">
-  <ion-toolbar></ion-toolbar>
+  <ion-toolbar>
+    <!-- El modo claro/oscuro se cambia desde cualquier pantalla. -->
+    <ion-buttons slot="end">
+      <app-boton-tema></app-boton-tema>
+    </ion-buttons>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content fullscreen="true" class="pantalla-simulador">
@@ -171,6 +176,174 @@
         <span class="giro" aria-hidden="true"></span>
         <p>Calculando con todas las carreras…</p>
       </div>
+
+      <!-- ========================= Tu puntaje ========================= -->
+      <!--
+        Va antes de los resultados porque es el resumen: primero cuánto
+        sacaste, después contra qué se compara.
+      -->
+      <section class="panel resumen" *ngIf="!cargando && carrerasSimuladas.length > 0">
+        <h2 class="titulo-panel">Tu puntaje</h2>
+
+        <div class="resumen-cifras">
+          <div class="cifra-bloque">
+            <span class="cifra-valor">{{ promedioPaes }}</span>
+            <span class="cifra-nombre">Promedio PAES</span>
+          </div>
+
+          <div class="cifra-bloque">
+            <span class="cifra-valor">{{ cuantasAlcanza }}</span>
+            <span class="cifra-nombre">
+              de {{ carrerasComparables.length }} carreras universitarias alcanzadas
+            </span>
+          </div>
+        </div>
+
+        <!--
+          Hay que decirlo: no existe "un" puntaje ponderado. Cada carrera
+          pondera distinto, así que el mismo estudiante saca números
+          diferentes en cada una.
+        -->
+        <p class="resumen-nota">
+          El promedio es solo una referencia. Tu <b>puntaje ponderado</b>
+          cambia en cada carrera, porque cada una le da un peso distinto a
+          cada prueba.
+        </p>
+      </section>
+
+      <!-- ====================== Carrera objetivo ====================== -->
+      <section class="panel objetivo" *ngIf="!cargando && carrerasComparables.length > 0">
+        <h2 class="titulo-panel">¿Qué quieres estudiar?</h2>
+        <p class="ayuda-panel">
+          Elige la carrera que te gustaría seguir y te muestro cuánto te
+          falta. Solo aparecen universidades que seleccionan por puntaje.
+        </p>
+
+        <!-- ---------- Buscador, mientras no hay elegida ---------- -->
+        <div class="buscador-objetivo" *ngIf="!objetivo">
+          <input
+            type="text"
+            class="campo-objetivo"
+            placeholder="Escribe una carrera: enfermería, derecho, ingeniería…"
+            [(ngModel)]="busquedaObjetivo" />
+
+          <ul class="sugerencias" *ngIf="sugerenciasObjetivo.length">
+            <li *ngFor="let cs of sugerenciasObjetivo; trackBy: trackById">
+              <button type="button" class="sugerencia" (click)="elegirObjetivo(cs)">
+                <span class="sugerencia-carrera">{{ cs.carrera.carrera }}</span>
+                <span class="sugerencia-institucion">
+                  {{ cs.carrera.nombre_institucion }}
+                  <ng-container *ngIf="cs.carrera.sede"> · {{ cs.carrera.sede }}</ng-container>
+                </span>
+              </button>
+            </li>
+          </ul>
+
+          <p class="sin-resultados"
+             *ngIf="busquedaObjetivo.length >= 2 && !sugerenciasObjetivo.length">
+            No encontré esa carrera entre las que seleccionan por puntaje.
+            Puede ser técnica, o la base no trae su puntaje de referencia.
+          </p>
+        </div>
+
+        <!-- ---------- Comparación, con una elegida ---------- -->
+        <div class="comparacion" *ngIf="objetivo as o">
+          <div class="comparacion-top">
+            <div>
+              <h3 class="comparacion-carrera">{{ o.carrera.carrera }}</h3>
+              <p class="comparacion-institucion">
+                {{ o.carrera.nombre_institucion }}
+                <ng-container *ngIf="o.carrera.sede"> · {{ o.carrera.sede }}</ng-container>
+              </p>
+            </div>
+
+            <button type="button" class="btn-cambiar" (click)="quitarObjetivo()">
+              Cambiar
+            </button>
+          </div>
+
+          <dl class="comparacion-cifras">
+            <div class="fila-cifra">
+              <dt>Tu puntaje ponderado</dt>
+              <dd>{{ o.puntajePonderado }} pts</dd>
+            </div>
+            <div class="fila-cifra">
+              <dt>Promedio de quienes entraron</dt>
+              <dd>{{ o.referencia }} pts</dd>
+            </div>
+          </dl>
+
+          <!-- El resultado, que es lo que vino a ver -->
+          <div
+            class="veredicto"
+            [class.falta]="(diferenciaObjetivo ?? 0) > 0"
+            [class.sobra]="(diferenciaObjetivo ?? 0) <= 0">
+            <ng-container *ngIf="(diferenciaObjetivo ?? 0) > 0">
+              Estás <b>{{ diferenciaObjetivo }} puntos</b> bajo el promedio
+            </ng-container>
+            <ng-container *ngIf="(diferenciaObjetivo ?? 0) <= 0">
+              Estás <b>{{ -(diferenciaObjetivo ?? 0) }} puntos</b> sobre el promedio
+            </ng-container>
+          </div>
+
+          <div class="barra" role="img"
+               [attr.aria-label]="'Vas en el ' + avanceObjetivo + ' por ciento del promedio de ingreso'">
+            <span class="barra-relleno" [style.width.%]="avanceObjetivo"></span>
+          </div>
+          <p class="barra-nota">{{ avanceObjetivo }}% del promedio de ingreso</p>
+
+          <!-- ---------- De dónde sacar los puntos ---------- -->
+          <div class="aportes" *ngIf="aportesObjetivo.length">
+            <h4 class="aportes-titulo">Dónde conviene esforzarse</h4>
+            <p class="aportes-ayuda">
+              Si mejoras {{ PASO_MEJORA }} puntos en cada prueba, esto es
+              lo que sube tu puntaje ponderado para esta carrera.
+            </p>
+
+            <ul class="lista-aportes">
+              <li *ngFor="let a of aportesObjetivo" [class.lejos]="!a.alcanzable">
+                <div class="aporte-nombre">
+                  {{ a.nombre }}
+                  <span class="aporte-peso">
+                    pondera {{ a.peso }}%
+                    <ng-container *ngIf="a.puntajeActual != null">
+                      · vas en {{ a.puntajeActual }}
+                    </ng-container>
+                  </span>
+                </div>
+
+                <div class="aporte-valor" *ngIf="a.alcanzable">
+                  +{{ a.aporte }} pts
+                </div>
+                <!-- Ya está tan arriba que no le quedan 50 puntos por ganar. -->
+                <div class="aporte-valor" *ngIf="!a.alcanzable">
+                  casi al tope
+                </div>
+              </li>
+            </ul>
+
+            <p class="aportes-nota" *ngIf="mejorPrueba as mejor">
+              Lo que más te rinde es <b>{{ mejor.nombre }}</b>: pondera
+              {{ mejor.peso }}%, así que cada punto ahí vale más que en
+              las otras pruebas.
+            </p>
+          </div>
+
+          <!--
+            La advertencia es obligatoria: la base trae el PROMEDIO de los
+            matriculados, no el puntaje de corte. El corte siempre es más
+            bajo, así que alguien por debajo del promedio igual puede
+            entrar. Decirle "no te alcanza" sería falso.
+          -->
+          <p class="advertencia">
+            Este número es el <b>promedio</b> de quienes entraron, no el
+            puntaje de corte. El corte es más bajo, así que aunque estés
+            algo por debajo todavía puedes quedar.
+          </p>
+
+          <p class="fuente">{{ FUENTE_REFERENCIA }}</p>
+        </div>
+      </section>
 
       <!-- ====================== Filtrar resultados ====================== -->
       <section class="panel" *ngIf="!cargando && carrerasSimuladas.length > 0">

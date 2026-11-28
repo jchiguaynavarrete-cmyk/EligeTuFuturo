@@ -9,7 +9,7 @@
 .cabecera-limpia ion-toolbar {
   --background: transparent;
   --border-width: 0;
-  --color: #fff;
+  --color: var(--app-text);
   --min-height: 44px;
 }
 
@@ -38,22 +38,22 @@
   background:
     radial-gradient(
       72% 62% at 50% 48%,
-      rgba(6, 6, 14, 0.93) 0%,
-      rgba(6, 6, 14, 0.8) 44%,
-      rgba(6, 6, 14, 0.42) 78%,
-      rgba(6, 6, 14, 0.28) 100%
+      rgba(var(--app-velo-rgb), 0.93) 0%,
+      rgba(var(--app-velo-rgb), 0.8) 44%,
+      rgba(var(--app-velo-rgb), 0.42) 78%,
+      rgba(var(--app-velo-rgb), 0.28) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(8, 8, 18, 0.74) 0%,
-      rgba(8, 8, 18, 0.64) 38%,
-      rgba(8, 8, 18, 0.84) 100%
+      rgba(var(--app-velo-rgb), 0.74) 0%,
+      rgba(var(--app-velo-rgb), 0.64) 38%,
+      rgba(var(--app-velo-rgb), 0.84) 100%
     ),
     radial-gradient(
       90% 55% at 50% -10%,
       rgba(139, 92, 246, 0.28) 0%,
       rgba(79, 124, 255, 0.14) 46%,
-      rgba(8, 8, 18, 0) 76%
+      rgba(var(--app-velo-rgb), 0) 76%
     );
 }
 
@@ -93,8 +93,8 @@
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.3px;
-  color: #fff;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+  color: var(--app-text);
+  text-shadow: 0 2px 14px rgba(var(--app-sombra), 0.8);
 
   em {
     font-style: normal;
@@ -108,8 +108,8 @@
   font-weight: 800;
   letter-spacing: -1.1px;
   line-height: 1.12;
-  color: #fff;
-  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.75);
+  color: var(--app-text);
+  text-shadow: 0 3px 22px rgba(var(--app-sombra), 0.75);
 }
 
 .bajada {
@@ -117,8 +117,8 @@
   max-width: 54ch;
   font-size: 16px;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.84);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+  color: rgba(var(--app-ink), 0.84);
+  text-shadow: 0 2px 14px rgba(var(--app-sombra), 0.7);
 }
 
 /* ------------------------------ Paneles ------------------------------ */
@@ -127,10 +127,10 @@
   padding: 22px 24px;
 
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(16, 16, 24, 0.78);
+  border: 1px solid rgba(var(--app-ink), 0.16);
+  background: rgba(var(--app-velo-rgb), 0.78);
   backdrop-filter: blur(16px);
-  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.48);
+  box-shadow: 0 26px 60px rgba(var(--app-sombra), 0.48);
 }
 
 .titulo-panel {
@@ -139,17 +139,17 @@
   font-weight: 800;
   letter-spacing: 0.9px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--app-ink), 0.6);
 }
 
 .ayuda-panel {
   margin: 0 0 18px;
   font-size: 14px;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(var(--app-ink), 0.68);
 
   b {
-    color: #fff;
+    color: var(--app-text);
     font-weight: 700;
   }
 }
@@ -178,8 +178,8 @@
   padding: 13px 15px;
 
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(var(--app-ink), 0.2);
+  background: rgba(var(--app-ink), 0.05);
 
   transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
 
@@ -198,8 +198,8 @@
   ion-input {
     --padding-start: 0;
     --padding-end: 0;
-    --color: #fff;
-    --placeholder-color: rgba(255, 255, 255, 0.34);
+    --color: var(--app-text);
+    --placeholder-color: rgba(var(--app-ink), 0.34);
     --placeholder-opacity: 1;
 
     min-height: 32px;
@@ -216,7 +216,7 @@
   font-weight: 800;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(var(--app-ink), 0.58);
 }
 
 .campo-error {
@@ -250,7 +250,7 @@
   --background-activated: linear-gradient(100deg, #7c4ef0, #3f6cf5 55%, #15c4e0);
   --background-focused: var(--background-activated);
   --box-shadow: 0 14px 32px rgba(79, 124, 255, 0.44);
-  --color: #fff;
+  --color: var(--app-text-sobre-color);
 }
 
 .btn-limpiar {
@@ -259,20 +259,20 @@
   padding: 0 22px;
 
   border-radius: 16px;
-  border: 1px dashed rgba(255, 255, 255, 0.28);
+  border: 1px dashed rgba(var(--app-ink), 0.28);
   background: none;
   cursor: pointer;
 
   font: inherit;
   font-size: 15px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(var(--app-ink), 0.7);
 
   transition: color 160ms ease, border-color 160ms ease;
 
   &:hover {
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.5);
+    color: var(--app-text);
+    border-color: rgba(var(--app-ink), 0.5);
   }
 }
 
@@ -297,7 +297,7 @@
   p {
     margin: 0;
     font-size: 15px;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(var(--app-ink), 0.72);
   }
 }
 
@@ -305,7 +305,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.16);
+  border: 3px solid rgba(var(--app-ink), 0.16);
   border-top-color: #7eb3ff;
   animation: girar 0.8s linear infinite;
 }
@@ -318,12 +318,12 @@
 
 /* ------------------------- Buscador y filtros ------------------------- */
 .buscador {
-  --background: rgba(255, 255, 255, 0.07);
-  --color: #fff;
-  --placeholder-color: rgba(255, 255, 255, 0.45);
+  --background: rgba(var(--app-ink), 0.07);
+  --color: var(--app-text);
+  --placeholder-color: rgba(var(--app-ink), 0.45);
   --placeholder-opacity: 1;
-  --icon-color: rgba(255, 255, 255, 0.55);
-  --clear-button-color: rgba(255, 255, 255, 0.6);
+  --icon-color: rgba(var(--app-ink), 0.55);
+  --clear-button-color: rgba(var(--app-ink), 0.6);
   --border-radius: 15px;
   --box-shadow: none;
 
@@ -347,14 +347,14 @@
   padding: 0 6px 0 13px;
 
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(var(--app-ink), 0.18);
+  background: rgba(var(--app-ink), 0.05);
 
   transition: border-color 160ms ease, background 160ms ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(var(--app-ink), 0.1);
+    border-color: rgba(var(--app-ink), 0.3);
   }
 
   ion-select {
@@ -363,7 +363,7 @@
     max-width: 170px;
     font-size: 14px;
     font-weight: 700;
-    color: #fff;
+    color: var(--app-text);
   }
 }
 
@@ -373,18 +373,18 @@
   font-weight: 800;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(var(--app-ink), 0.5);
 }
 
 .conteo {
   margin: 16px 0 0;
   padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(var(--app-ink), 0.1);
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(var(--app-ink), 0.72);
 
   b {
-    color: #fff;
+    color: var(--app-text);
     font-weight: 800;
   }
 }
@@ -403,8 +403,8 @@ ion-accordion-group {
 
 .resultado {
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(16, 16, 24, 0.8);
+  border: 1px solid rgba(var(--app-ink), 0.16);
+  background: rgba(var(--app-velo-rgb), 0.8);
   backdrop-filter: blur(10px);
   overflow: hidden;
 
@@ -413,14 +413,14 @@ ion-accordion-group {
   &:hover {
     border-color: rgba(126, 179, 255, 0.5);
     transform: translateY(-2px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 18px 40px rgba(var(--app-sombra), 0.42);
   }
 }
 
 ion-accordion ion-item[slot='header'] {
   --background: transparent;
   --background-hover: transparent;
-  --color: #fff;
+  --color: var(--app-text);
   --padding-start: 18px;
   --inner-padding-end: 14px;
   --min-height: 84px;
@@ -433,7 +433,7 @@ ion-accordion ion-label {
     font-weight: 800;
     letter-spacing: -0.3px;
     text-transform: capitalize;
-    color: #fff;
+    color: var(--app-text);
   }
 }
 
@@ -442,7 +442,7 @@ ion-accordion ion-label {
   font-size: 13.5px;
   line-height: 1.45;
   text-transform: capitalize;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(var(--app-ink), 0.72);
 }
 
 .nivel {
@@ -453,9 +453,9 @@ ion-accordion ion-label {
   font-weight: 800;
   letter-spacing: 0.7px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.76);
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(var(--app-ink), 0.76);
+  background: rgba(var(--app-ink), 0.07);
+  border: 1px solid rgba(var(--app-ink), 0.16);
 }
 
 /*
@@ -483,7 +483,7 @@ ion-accordion ion-label {
   font-weight: 800;
   letter-spacing: -0.8px;
   line-height: 1;
-  color: #fff;
+  color: var(--app-text);
 }
 
 .puntaje-texto {
@@ -491,7 +491,7 @@ ion-accordion ion-label {
   font-weight: 700;
   letter-spacing: 0.7px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(var(--app-ink), 0.62);
 }
 
 .corazon {
@@ -503,9 +503,9 @@ ion-accordion ion-label {
   justify-content: center;
 
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(var(--app-ink), 0.18);
+  background: rgba(var(--app-ink), 0.05);
+  color: rgba(var(--app-ink), 0.6);
   cursor: pointer;
 
   transition: color 160ms ease, border-color 160ms ease, transform 160ms ease;
@@ -539,7 +539,7 @@ ion-accordion ion-label {
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(var(--app-ink), 0.6);
 
   &:first-child {
     margin-top: 6px;
@@ -559,8 +559,8 @@ ion-accordion ion-label {
   padding: 7px 12px;
 
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--app-ink), 0.05);
+  border: 1px solid rgba(var(--app-ink), 0.1);
   font-size: 13px;
 
   span {
@@ -568,12 +568,12 @@ ion-accordion ion-label {
     font-weight: 800;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(var(--app-ink), 0.5);
   }
 
   b {
     font-weight: 700;
-    color: #fff;
+    color: var(--app-text);
     text-transform: capitalize;
   }
 }
@@ -582,12 +582,12 @@ ion-accordion ion-label {
   margin: 0;
   padding: 12px 14px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--app-ink), 0.05);
+  border: 1px solid rgba(var(--app-ink), 0.1);
 
   font-size: 13.5px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(var(--app-ink), 0.84);
 }
 
 /* Mostrar el cálculo evita que el puntaje parezca sacado de la nada */
@@ -595,12 +595,12 @@ ion-accordion ion-label {
   margin: 0;
   padding: 14px 16px 14px 32px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(var(--app-ink), 0.04);
+  border: 1px solid rgba(var(--app-ink), 0.1);
 
   font-size: 13.5px;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(var(--app-ink), 0.76);
 
   li::marker {
     color: rgba(126, 179, 255, 0.7);
@@ -614,8 +614,8 @@ ion-accordion ion-label {
   text-align: center;
 
   border-radius: 22px;
-  border: 1px dashed rgba(255, 255, 255, 0.22);
-  background: rgba(16, 16, 24, 0.64);
+  border: 1px dashed rgba(var(--app-ink), 0.22);
+  background: rgba(var(--app-velo-rgb), 0.64);
   backdrop-filter: blur(12px);
 }
 
@@ -639,7 +639,7 @@ ion-accordion ion-label {
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.4px;
-  color: #fff;
+  color: var(--app-text);
 }
 
 .vacio-texto,
@@ -648,7 +648,7 @@ ion-accordion ion-label {
   max-width: 46ch;
   font-size: 15px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.74);
+  color: rgba(var(--app-ink), 0.74);
 }
 
 .vacio-texto {
@@ -659,20 +659,20 @@ ion-accordion ion-label {
   height: 46px;
   padding: 0 22px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(var(--app-ink), 0.2);
+  background: rgba(var(--app-ink), 0.06);
   cursor: pointer;
 
   font: inherit;
   font-size: 15px;
   font-weight: 700;
-  color: #fff;
+  color: var(--app-text);
 
   transition: background 170ms ease, border-color 170ms ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.14);
-    border-color: rgba(255, 255, 255, 0.34);
+    background: rgba(var(--app-ink), 0.14);
+    border-color: rgba(var(--app-ink), 0.34);
   }
 }
 
@@ -682,11 +682,11 @@ ion-accordion ion-label {
     background:
       linear-gradient(
         180deg,
-        rgba(8, 8, 18, 0.8) 0%,
-        rgba(8, 8, 18, 0.93) 45%,
-        rgba(8, 8, 18, 0.96) 100%
+        rgba(var(--app-velo-rgb), 0.8) 0%,
+        rgba(var(--app-velo-rgb), 0.93) 45%,
+        rgba(var(--app-velo-rgb), 0.96) 100%
       ),
-      radial-gradient(90% 40% at 50% -10%, rgba(139, 92, 246, 0.22) 0%, rgba(8, 8, 18, 0) 70%);
+      radial-gradient(90% 40% at 50% -10%, rgba(139, 92, 246, 0.22) 0%, rgba(var(--app-velo-rgb), 0) 70%);
   }
 
   .lienzo {
@@ -739,4 +739,377 @@ ion-accordion ion-label {
   line-height: 1.3;
   color: #fbbf24;
   white-space: normal;
+}
+
+/* ===============================================================
+   TU PUNTAJE · CARRERA OBJETIVO
+
+   Todo en tokens: en claro la tinta es oscura y en oscuro es blanca,
+   así que estas reglas sirven para los dos modos sin duplicarse.
+   =============================================================== */
+
+/* ---------------- Resumen ---------------- */
+.resumen-cifras {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.cifra-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 14px;
+
+  border-radius: 16px;
+  border: 1px solid rgba(var(--app-ink), 0.14);
+  background: rgba(var(--app-ink), 0.05);
+}
+
+.cifra-valor {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--app-text);
+}
+
+.cifra-nombre {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--app-text-muted);
+}
+
+.resumen-nota {
+  margin: 12px 2px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--app-text-muted);
+}
+
+/* ---------------- Buscador de objetivo ---------------- */
+.buscador-objetivo {
+  position: relative;
+  margin-top: 4px;
+}
+
+.campo-objetivo {
+  width: 100%;
+  padding: 13px 15px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(var(--app-ink), 0.18);
+  background: rgba(var(--app-ink), 0.06);
+
+  font: inherit;
+  font-size: 15px;
+  color: var(--app-text);
+}
+
+.campo-objetivo::placeholder {
+  color: rgba(var(--app-ink), 0.45);
+}
+
+.campo-objetivo:focus {
+  outline: none;
+  border-color: rgba(79, 124, 255, 0.65);
+  background: rgba(var(--app-ink), 0.1);
+}
+
+.sugerencias {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+
+  border-radius: 14px;
+  border: 1px solid rgba(var(--app-ink), 0.14);
+  overflow: hidden;
+}
+
+.sugerencia {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 11px 14px;
+  text-align: left;
+
+  border: none;
+  background: rgba(var(--app-ink), 0.04);
+  cursor: pointer;
+  font: inherit;
+
+  transition: background 0.16s ease;
+}
+
+.sugerencias li + li .sugerencia {
+  border-top: 1px solid rgba(var(--app-ink), 0.1);
+}
+
+.sugerencia:hover {
+  background: rgba(79, 124, 255, 0.18);
+}
+
+.sugerencia-carrera {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.sugerencia-institucion {
+  font-size: 12.5px;
+  color: var(--app-text-muted);
+}
+
+.sin-resultados {
+  margin: 10px 2px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--app-text-muted);
+}
+
+/* ---------------- Comparación ---------------- */
+.comparacion {
+  margin-top: 4px;
+}
+
+.comparacion-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.comparacion-carrera {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--app-text);
+}
+
+.comparacion-institucion {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--app-text-muted);
+}
+
+.btn-cambiar {
+  flex: 0 0 auto;
+  padding: 7px 13px;
+
+  border-radius: 999px;
+  border: 1px solid rgba(var(--app-ink), 0.22);
+  background: rgba(var(--app-ink), 0.06);
+
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--app-text-muted);
+  cursor: pointer;
+}
+
+.btn-cambiar:hover {
+  background: rgba(var(--app-ink), 0.14);
+  color: var(--app-text);
+}
+
+.comparacion-cifras {
+  margin: 16px 0 0;
+}
+
+.fila-cifra {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+}
+
+.fila-cifra + .fila-cifra {
+  border-top: 1px solid rgba(var(--app-ink), 0.1);
+}
+
+.fila-cifra dt {
+  font-size: 13.5px;
+  color: var(--app-text-muted);
+}
+
+.fila-cifra dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--app-text);
+}
+
+/* El resultado: lo primero que la vista busca. */
+.veredicto {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+
+  font-size: 15.5px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.veredicto b {
+  font-weight: 800;
+}
+
+.veredicto.falta {
+  border: 1px solid rgba(240, 162, 75, 0.45);
+  background: rgba(240, 162, 75, 0.16);
+  color: var(--app-text);
+}
+
+.veredicto.sobra {
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.16);
+  color: var(--app-text);
+}
+
+/* ---------------- Barra de avance ---------------- */
+.barra {
+  height: 10px;
+  margin-top: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(var(--app-ink), 0.12);
+}
+
+.barra-relleno {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b5cf6, #4f7cff 60%, #22d3ee);
+  transition: width 0.45s ease;
+}
+
+.barra-nota {
+  margin: 7px 2px 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--app-text-muted);
+}
+
+/* ---------------- Dónde ganar puntos ---------------- */
+.aportes {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(var(--app-ink), 0.12);
+}
+
+.aportes-titulo {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--app-text);
+}
+
+.aportes-ayuda {
+  margin: 5px 0 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--app-text-muted);
+}
+
+.lista-aportes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lista-aportes li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+
+  border-radius: 13px;
+  border: 1px solid rgba(var(--app-ink), 0.12);
+  background: rgba(var(--app-ink), 0.05);
+}
+
+/* Lo que no cabe dentro del máximo de la PAES se apaga: no es consejo. */
+.lista-aportes li.lejos {
+  opacity: 0.55;
+}
+
+.aporte-nombre {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.aporte-peso {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--app-text-muted);
+}
+
+.aporte-valor {
+  flex: 0 0 auto;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--app-text);
+}
+
+.lista-aportes li.lejos .aporte-valor {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--app-text-muted);
+}
+
+.aportes-nota {
+  margin: 12px 2px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--app-text-muted);
+}
+
+/* ---------------- Advertencia y fuente ---------------- */
+.advertencia {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+
+  border-radius: 13px;
+  border: 1px solid rgba(var(--app-ink), 0.14);
+  background: rgba(var(--app-ink), 0.05);
+
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--app-text-muted);
+}
+
+.advertencia b {
+  color: var(--app-text);
+}
+
+.fuente {
+  margin: 9px 2px 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+}
+
+/* ---------------- Angosto ---------------- */
+@media (max-width: 560px) {
+  .resumen-cifras {
+    grid-template-columns: 1fr;
+  }
+
+  .lista-aportes li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
 }
