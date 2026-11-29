@@ -1113,3 +1113,314 @@ ion-accordion ion-label {
     gap: 6px;
   }
 }
+
+/* Aclaración de qué son NEM y Ranking, bajo la ayuda del panel. */
+.ayuda-notas {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+/* "en puntos" junto al nombre del campo: recuerda la unidad sin gritar. */
+.campo-nombre small {
+  margin-left: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--app-text-muted);
+}
+
+
+/* ---------------------------------------------------------------
+   NEM: puntaje o promedio
+
+   El campo acepta las dos escalas, así que necesita más aire que los
+   otros y una línea de apoyo que adelante en qué se convierte.
+   --------------------------------------------------------------- */
+.modalidad {
+  margin-top: 14px;
+  padding: 13px 15px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(79, 124, 255, 0.4);
+  background: rgba(79, 124, 255, 0.1);
+}
+
+.modalidad-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 280px;
+
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--app-text-muted);
+}
+
+.modalidad-campo select {
+  padding: 10px 12px;
+
+  border-radius: 11px;
+  border: 1px solid rgba(var(--app-ink), 0.22);
+  background: rgba(var(--app-ink), 0.06);
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--app-text);
+}
+
+.modalidad-campo select:focus {
+  outline: none;
+  border-color: rgba(79, 124, 255, 0.7);
+}
+
+.modalidad-fuente {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+}
+
+/* ---------------------------------------------------------------
+   Proyección de NEM para 3° medio
+   --------------------------------------------------------------- */
+.abrir-proyeccion {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 15px;
+  text-align: left;
+
+  border-radius: 13px;
+  border: 1px dashed rgba(var(--app-ink), 0.28);
+  background: transparent;
+
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--app-text-muted);
+  cursor: pointer;
+
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.abrir-proyeccion:hover {
+  border-color: rgba(79, 124, 255, 0.6);
+  background: rgba(79, 124, 255, 0.1);
+  color: var(--app-text);
+}
+
+.proyeccion {
+  margin-top: 10px;
+  padding: 15px 16px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(var(--app-ink), 0.16);
+  background: rgba(var(--app-ink), 0.04);
+}
+
+.proyeccion-ayuda {
+  margin: 0 0 13px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--app-text-muted);
+}
+
+.proyeccion-notas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.proyeccion-notas input {
+  width: 100%;
+  padding: 10px 12px;
+
+  border-radius: 11px;
+  border: 1px solid rgba(var(--app-ink), 0.2);
+  background: rgba(var(--app-ink), 0.06);
+
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--app-text);
+}
+
+.proyeccion-notas input::placeholder {
+  font-weight: 500;
+  color: rgba(var(--app-ink), 0.35);
+}
+
+.proyeccion-notas input:focus {
+  outline: none;
+  border-color: rgba(79, 124, 255, 0.7);
+  background: rgba(var(--app-ink), 0.1);
+}
+
+.proyeccion-espera {
+  margin: 12px 2px 0;
+  font-size: 12.5px;
+  color: var(--app-text-muted);
+}
+
+/* ---------------- Escenarios ---------------- */
+.escenarios {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(var(--app-ink), 0.12);
+}
+
+.escenarios-base {
+  margin: 0 0 11px;
+  font-size: 13.5px;
+  color: var(--app-text);
+}
+
+.lista-escenarios {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lista-escenarios li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+
+  border-radius: 13px;
+  border: 1px solid rgba(var(--app-ink), 0.12);
+  background: rgba(var(--app-ink), 0.05);
+}
+
+/* El primero es el escenario más probable: se marca. */
+.lista-escenarios li:first-child {
+  border-color: rgba(79, 124, 255, 0.45);
+  background: rgba(79, 124, 255, 0.12);
+}
+
+.escenario-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.escenario-texto strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.escenario-texto small {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--app-text-muted);
+}
+
+.escenario-accion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.escenario-puntaje {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--app-text);
+}
+
+.btn-usar {
+  padding: 7px 14px;
+
+  border-radius: 999px;
+  border: 1px solid rgba(var(--app-ink), 0.22);
+  background: rgba(var(--app-ink), 0.08);
+
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--app-text);
+  cursor: pointer;
+}
+
+.btn-usar:hover {
+  background: rgba(79, 124, 255, 0.28);
+}
+
+.proyeccion-nota {
+  margin: 12px 2px 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+}
+
+@media (max-width: 560px) {
+  .lista-escenarios li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* Cuatro años en la calculadora: en pantalla ancha caben en una fila. */
+.proyeccion-notas {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Cuarto medio escrito: el NEM ya no es una proyección. */
+.nem-listo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 13px 15px;
+
+  border-radius: 13px;
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.14);
+}
+
+.nem-listo-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.nem-listo-texto strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--app-text);
+}
+
+.nem-listo-texto small {
+  font-size: 11.5px;
+  color: var(--app-text-muted);
+}
+
+@media (max-width: 680px) {
+  .proyeccion-notas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .nem-listo {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}

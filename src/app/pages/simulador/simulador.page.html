@@ -56,8 +56,22 @@
       <section class="panel">
         <h2 class="titulo-panel">Tus puntajes</h2>
         <p class="ayuda-panel">
-          Entre <b>{{ PAES_MIN }}</b> y <b>{{ PAES_MAX }}</b> puntos. Deja en blanco
-          los que no hayas rendido. Si no sabes tu Ranking, usamos tu NEM.
+          Las pruebas y el Ranking van en <b>puntos</b>, entre {{ PAES_MIN }} y
+          {{ PAES_MAX }}. El NEM va en <b>notas</b>. Deja en blanco lo que no
+          hayas rendido. Si no sabes tu Ranking, usamos tu NEM.
+        </p>
+
+        <!--
+          "NEM" se lee como "mis notas", y escribir 6,5 ahí es el error
+          natural. Explicarlo antes evita el problema; el aviso del campo
+          queda como red de seguridad.
+        -->
+        <p class="ayuda-panel ayuda-notas">
+          En <b>NEM</b> escribe tu promedio de notas, de 4,0 a 7,0: nosotros
+          lo convertimos a puntaje con la tabla oficial del DEMRE.
+          <b>Ranking</b> compara tus notas con las de las generaciones
+          anteriores de tu mismo colegio, nunca es menor que tu NEM, y ese
+          sí va en puntos.
         </p>
 
         <div class="rejilla-puntajes">
@@ -126,7 +140,7 @@
           </label>
 
           <label class="campo" [class.malo]="mensajesRango.ranking">
-            <span class="campo-nombre">Ranking</span>
+            <span class="campo-nombre">Ranking <small>en puntos</small></span>
             <ion-input
               type="number"
               inputmode="numeric"
@@ -141,22 +155,162 @@
             <span class="campo-error" *ngIf="mensajesRango.ranking">{{ mensajesRango.ranking }}</span>
           </label>
 
+          <!--
+            NEM va en notas, de 4,0 a 7,0, que es la escala chilena. El
+            puntaje equivalente se calcula por dentro con la tabla del
+            DEMRE: el alumno se sabe su promedio, no su puntaje NEM.
+
+            El input es de texto, no numérico: en Chile se escribe "6,1"
+            con coma, y un campo numérico se come el decimal sin avisar.
+            Llegaba un 6 pelado y convertía a 713 en vez de 742.
+          -->
           <label class="campo" [class.malo]="mensajesRango.notasEm">
-            <span class="campo-nombre">NEM</span>
+            <span class="campo-nombre">NEM <small>promedio de notas</small></span>
             <ion-input
-              type="number"
-              inputmode="numeric"
-              placeholder="780"
-              [min]="PAES_MIN"
-              [max]="PAES_MAX"
-              [step]="1"
-              [(ngModel)]="puntajes.notasEm"
-              (ionInput)="onInputPuntaje('notasEm')"
-              (ionBlur)="normalizarPuntaje('notasEm')">
+              type="text"
+              inputmode="decimal"
+              placeholder="0,0"
+              [(ngModel)]="nemTexto"
+              (ionInput)="onNemInput()"
+              (ionBlur)="normalizarNem()">
             </ion-input>
+
             <span class="campo-error" *ngIf="mensajesRango.notasEm">{{ mensajesRango.notasEm }}</span>
           </label>
         </div>
+
+        <!--
+          Calculadora de NEM, para 3° y 4° medio.
+
+          El objetivo es que el estudiante no tenga que entrar al DEMRE a
+          buscar su puntaje: con sus notas, la app se lo resuelve.
+        -->
+        <button type="button" class="abrir-proyeccion" (click)="alternarProyeccion()">
+          {{ mostrarProyeccion ? '−' : '+' }}
+          ¿No sabes tu puntaje NEM? Calcúlalo con tus notas
+        </button>
+
+        <div class="proyeccion" *ngIf="mostrarProyeccion">
+          <p class="proyeccion-ayuda">
+            El NEM promedia la nota final de cada año de enseñanza media.
+            Escribe las que tengas: si vas en 3° medio deja el último en
+            blanco y te muestro en qué puede terminar.
+          </p>
+
+          <div class="proyeccion-notas">
+            <label class="campo">
+              <span class="campo-nombre">1° medio</span>
+              <input type="text" inputmode="decimal" placeholder="0,0" maxlength="4"
+                     [(ngModel)]="notasMedia.primero"
+                     [ngModelOptions]="{ standalone: true }"
+                     (blur)="normalizarNotaAno('primero')" />
+            </label>
+
+            <label class="campo">
+              <span class="campo-nombre">2° medio</span>
+              <input type="text" inputmode="decimal" placeholder="0,0" maxlength="4"
+                     [(ngModel)]="notasMedia.segundo"
+                     [ngModelOptions]="{ standalone: true }"
+                     (blur)="normalizarNotaAno('segundo')" />
+            </label>
+
+            <label class="campo">
+              <span class="campo-nombre">3° medio</span>
+              <input type="text" inputmode="decimal" placeholder="0,0" maxlength="4"
+                     [(ngModel)]="notasMedia.tercero"
+                     [ngModelOptions]="{ standalone: true }"
+                     (blur)="normalizarNotaAno('tercero')" />
+            </label>
+
+            <label class="campo">
+              <span class="campo-nombre">4° medio <small>si la tienes</small></span>
+              <input type="text" inputmode="decimal" placeholder="0,0" maxlength="4"
+                     [(ngModel)]="notasMedia.cuarto"
+                     [ngModelOptions]="{ standalone: true }"
+                     (blur)="normalizarNotaAno('cuarto')" />
+            </label>
+          </div>
+
+          <p class="campo-error" *ngIf="hayNotaInvalida">
+            Los promedios van de 4,0 a 7,0.
+          </p>
+
+          <p class="proyeccion-espera" *ngIf="anosEscritos < 3 && !hayNotaInvalida">
+            Escribe al menos los tres primeros años para calcularlo.
+          </p>
+
+          <!-- ---------- Cuarto medio: el NEM está completo ---------- -->
+          <div class="nem-listo" *ngIf="nemDefinitivo as r">
+            <div class="nem-listo-texto">
+              <strong>Tu NEM es {{ notaComoTexto(r.nem) }}</strong>
+              <small>Promedio de los cuatro años de enseñanza media</small>
+            </div>
+
+            <div class="escenario-accion">
+              <span class="escenario-puntaje">{{ r.puntaje }} pts</span>
+              <button type="button" class="btn-usar" (click)="usarProyeccion(r.nem)">
+                Usar
+              </button>
+            </div>
+          </div>
+
+          <!-- ---------- Tercero medio: proyección ---------- -->
+          <div class="escenarios" *ngIf="promedioCursado as base">
+            <p class="escenarios-base">
+              Llevas un promedio de <b>{{ notaComoTexto(base) }}</b> en los
+              tres años. Esto depende de cómo te vaya en 4° medio:
+            </p>
+
+            <ul class="lista-escenarios">
+              <li *ngFor="let e of escenariosNem">
+                <div class="escenario-texto">
+                  <strong>{{ e.titulo }}</strong>
+                  <small>
+                    Con un {{ notaComoTexto(e.notaCuarto) }} en 4° medio, tu NEM
+                    sería {{ notaComoTexto(e.nem) }}
+                  </small>
+                </div>
+
+                <div class="escenario-accion">
+                  <span class="escenario-puntaje">{{ e.puntaje }} pts</span>
+                  <button type="button" class="btn-usar" (click)="usarProyeccion(e.nem)">
+                    Usar
+                  </button>
+                </div>
+              </li>
+            </ul>
+
+            <p class="proyeccion-nota">
+              Es una proyección, no tu NEM: todavía te falta un año por
+              cursar.
+            </p>
+          </div>
+        </div>
+
+        <!--
+          La modalidad solo importa para convertir el promedio a puntaje.
+
+          Queda siempre visible, aunque la conversión en sí sea
+          silenciosa: cambia el resultado, y el DEMRE publica una tabla
+          distinta para cada modalidad.
+        -->
+        <div class="modalidad">
+          <label class="modalidad-campo">
+            <span>Tu enseñanza media</span>
+            <select
+              [(ngModel)]="modalidadNem"
+              [ngModelOptions]="{ standalone: true }"
+              (change)="onCambioModalidadNem()">
+              <option *ngFor="let m of modalidades" [value]="m.id">{{ m.nombre }}</option>
+            </select>
+          </label>
+
+          <p class="modalidad-fuente">
+            Tabla de transformación NEM del DEMRE, Admisión 2025. Cada
+            modalidad tiene la suya.
+          </p>
+        </div>
+
 
         <div class="botones">
           <ion-button class="btn-calcular" type="button" (click)="simular()">
