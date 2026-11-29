@@ -197,6 +197,34 @@ ion-item.campo-valido {
   color: var(--ion-color-danger);
 }
 
+/**
+ * Listas desplegables nativas (<select>)
+ * -----------------------------------------------------
+ * La lista que se abre al pulsar un <select> la dibuja el sistema
+ * operativo, no la página, y hereda el color de fondo del propio
+ * elemento. Con un fondo translúcido —rgba(...,0.06)— el sistema lo
+ * pinta sobre su lienzo blanco, así que la lista salía blanca con el
+ * texto blanco encima: las opciones existían pero no se veían.
+ *
+ * La cura es un fondo opaco, y repetirlo en cada <option> porque
+ * Chrome no se lo hereda. `color-scheme` le dice además al sistema que
+ * dibuje con la paleta del tema, incluida la barra de desplazamiento.
+ */
+select {
+  color-scheme: light;
+  background-color: var(--app-surface);
+  color: var(--app-text);
+}
+
+select option {
+  background-color: var(--app-surface);
+  color: var(--app-text);
+}
+
+.ion-palette-dark select {
+  color-scheme: dark;
+}
+
 /*
  * Aviso neutro bajo un campo, mientras se consulta algo.
  *

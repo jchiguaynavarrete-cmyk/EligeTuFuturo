@@ -1165,7 +1165,15 @@ ion-accordion ion-label {
 
   border-radius: 11px;
   border: 1px solid rgba(var(--app-ink), 0.22);
-  background: rgba(var(--app-ink), 0.06);
+
+  /*
+   * Fondo opaco, no translúcido: el sistema usa este color para dibujar
+   * la lista desplegable, y con alfa la pintaba sobre blanco. El
+   * resultado era una lista blanca con el texto blanco: las tres
+   * modalidades estaban ahí, pero solo se veía la que tenía el cursor
+   * encima.
+   */
+  background: var(--app-surface);
 
   font: inherit;
   font-size: 14px;
