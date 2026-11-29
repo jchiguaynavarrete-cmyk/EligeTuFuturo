@@ -374,17 +374,17 @@
         pregunta llega cuando corresponde: al momento de registrarse.
       -->
       <div class="crear-cuenta" *ngIf="modo === 'login'">
-        <p class="crear-rotulo">¿No tienes cuenta? Crea una</p>
+        <p class="crear-rotulo">¿No tienes cuenta?</p>
 
         <div class="crear-opciones">
           <button type="button" class="btn-crear" (click)="cambiarModo()">
             <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
-            Estudiante
+            Crea tu cuenta
           </button>
 
-          <button type="button" class="btn-crear" (click)="soyInstitucion()">
-            <ion-icon name="business-outline" aria-hidden="true"></ion-icon>
-            Institución / Sostenedor
+          <button type="button" class="btn-crear" (click)="verDemo()">
+            <ion-icon name="play-circle-outline" aria-hidden="true"></ion-icon>
+            Ver demo
           </button>
         </div>
       </div>

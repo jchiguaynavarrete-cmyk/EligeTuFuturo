@@ -585,6 +585,8 @@ ion-datetime {
    */
   border: none;
   background: #7c3aed;
+  /* El mismo halo que lleva "Entrar", en morado. */
+  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.45);
 
   font: inherit;
   font-size: 14.5px;
@@ -593,7 +595,7 @@ ion-datetime {
   color: var(--app-text-sobre-color);
   cursor: pointer;
 
-  transition: filter 0.18s ease, transform 0.18s ease;
+  transition: filter 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .btn-crear ion-icon {
@@ -602,6 +604,7 @@ ion-datetime {
 
 .btn-crear:hover {
   filter: brightness(1.12);
+  box-shadow: 0 12px 30px rgba(124, 58, 237, 0.58);
 }
 
 .btn-crear:active {

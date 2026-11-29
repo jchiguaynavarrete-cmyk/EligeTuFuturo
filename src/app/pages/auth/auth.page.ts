@@ -38,7 +38,7 @@ import { addIcons } from 'ionicons';
 import {
   arrowBackOutline,
   arrowForwardOutline,
-  businessOutline,
+  playCircleOutline,
   calendarOutline,
   chevronDownOutline,
   personOutline,
@@ -135,7 +135,7 @@ export class AuthPage implements OnInit {
       arrowForwardOutline,
       calendarOutline,
       chevronDownOutline,
-      'business-outline': businessOutline,
+      'play-circle-outline': playCircleOutline,
       'person-outline': personOutline,
     });
   }
@@ -181,9 +181,15 @@ export class AuthPage implements OnInit {
    * Navegación explícita y no un ion-back-button: a /auth se puede llegar
    * de frente por URL, y entonces no hay historial al que volver.
    */
-  /** Las instituciones se registran desde su propia zona. */
-  soyInstitucion(): void {
-    this.router.navigateByUrl('/institucional');
+  /**
+   * La presentación guiada, sin necesidad de cuenta.
+   *
+   * Va derecho a la demo y no a la zona institucional: el botón dice
+   * "Ver demo" y tiene que llevar a eso. Desde la demo se llega igual a
+   * los planes y al registro institucional.
+   */
+  verDemo(): void {
+    this.router.navigateByUrl('/demo');
   }
 
   volverAInicio(): void {
