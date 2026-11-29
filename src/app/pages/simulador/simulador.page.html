@@ -331,32 +331,27 @@
         Va antes de los resultados porque es el resumen: primero cuánto
         sacaste, después contra qué se compara.
       -->
-      <section class="panel resumen" *ngIf="!cargando && carrerasSimuladas.length > 0">
-        <h2 class="titulo-panel">Tu puntaje</h2>
-
-        <div class="resumen-cifras">
-          <div class="cifra-bloque">
-            <span class="cifra-valor">{{ promedioPaes }}</span>
-            <span class="cifra-nombre">Promedio PAES</span>
-          </div>
-
-          <div class="cifra-bloque">
-            <span class="cifra-valor">{{ cuantasAlcanza }}</span>
-            <span class="cifra-nombre">
-              de {{ carrerasComparables.length }} carreras universitarias alcanzadas
-            </span>
-          </div>
-        </div>
+      <!--
+        Mismo titular que en Áreas: el resultado grande y solo, antes de
+        cualquier tabla. Quien acaba de pulsar "Calcular" viene a ver un
+        número, no a leer un panel.
+      -->
+      <section class="destacado" *ngIf="!cargando && carrerasSimuladas.length > 0">
+        <p class="destacado-rotulo">Tu puntaje promedio</p>
+        <h2 class="destacado-cuenta">{{ promedioPaes }}</h2>
+        <p class="destacado-pie">
+          Alcanzas {{ cuantasAlcanza }} de {{ carrerasComparables.length }}
+          carreras universitarias
+        </p>
 
         <!--
           Hay que decirlo: no existe "un" puntaje ponderado. Cada carrera
           pondera distinto, así que el mismo estudiante saca números
           diferentes en cada una.
         -->
-        <p class="resumen-nota">
-          El promedio es solo una referencia. Tu <b>puntaje ponderado</b>
-          cambia en cada carrera, porque cada una le da un peso distinto a
-          cada prueba.
+        <p class="destacado-aclaracion">
+          Es una referencia. Tu <b>puntaje ponderado</b> cambia en cada
+          carrera, porque cada una le da un peso distinto a cada prueba.
         </p>
       </section>
 

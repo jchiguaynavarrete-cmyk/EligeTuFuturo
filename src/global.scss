@@ -198,6 +198,97 @@ ion-item.campo-valido {
 }
 
 /**
+ * Tarjeta destacada
+ * -----------------------------------------------------
+ * El titular de una pantalla: un rótulo pequeño, la respuesta grande y
+ * una línea que la explica. La usan Áreas y el Simulador, y por eso vive
+ * aquí: con una copia en cada página terminaban separándose sola.
+ *
+ * El morado es una celebración, así que `.vacio` lo apaga cuando aún no
+ * hay nada que celebrar.
+ */
+.destacado {
+  margin-bottom: 20px;
+  padding: 24px 26px;
+  text-align: center;
+
+  border-radius: 22px;
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  background:
+    linear-gradient(
+      100deg,
+      rgba(139, 92, 246, 0.26),
+      rgba(79, 124, 255, 0.18) 55%,
+      rgba(34, 211, 238, 0.14)
+    ),
+    rgba(var(--app-velo-rgb), 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.destacado-rotulo {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #c4b5fd;
+}
+
+.destacado-titulo {
+  margin: 0 0 10px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+  color: var(--app-text);
+}
+
+.destacado-cuenta {
+  margin: 0 0 6px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--app-text);
+}
+
+.destacado-pie {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(var(--app-ink), 0.76);
+}
+
+/*
+ * Una salvedad al pie de la tarjeta, separada por una línea tenue.
+ * Más pequeña que el pie: matiza el dato, no lo explica.
+ */
+.destacado-aclaracion {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(var(--app-ink), 0.16);
+
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--app-text-muted);
+
+  b {
+    color: var(--app-text);
+    font-weight: 700;
+  }
+}
+
+/* Sin favoritos todavia: el morado seria una celebracion sin motivo. */
+.destacado.vacio {
+  border-color: rgba(var(--app-ink), 0.2);
+  background: rgba(var(--app-ink), 0.06);
+}
+
+.destacado.vacio .destacado-rotulo {
+  color: var(--app-text-muted);
+}
+
+/**
  * Listas desplegables nativas (<select>)
  * -----------------------------------------------------
  * La lista que se abre al pulsar un <select> la dibuja el sistema

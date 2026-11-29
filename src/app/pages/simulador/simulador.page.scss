@@ -93,31 +93,45 @@
 }
 
 /* ------------------------------ Paneles ------------------------------ */
+/*
+ * Mismos paneles que en Áreas: más livianos y con la foto asomando.
+ *
+ * Aquí eran cajas casi opacas con una sombra honda, y al pasar de una
+ * pestaña a otra el fondo cambiaba de densidad. Cuatro de estas cajas
+ * seguidas tapaban la foto por completo.
+ */
 .panel {
   margin-bottom: 16px;
-  padding: 22px 24px;
+  padding: 18px 18px 20px;
 
-  border-radius: 24px;
-  border: 1px solid rgba(var(--app-ink), 0.16);
-  background: rgba(var(--app-velo-rgb), 0.78);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 26px 60px rgba(var(--app-sombra), 0.48);
+  border-radius: 20px;
+  border: 1px solid rgba(var(--app-ink), 0.14);
+  background: rgba(var(--app-ink), 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
+/*
+ * Mismos títulos que en Áreas: tamaño de lectura y en minúscula.
+ *
+ * Estaban en versalitas grises y pequeñas, como una etiqueta de
+ * formulario. Al lado de Áreas parecían otra app, y además se leían
+ * peor: las mayúsculas sostenidas pierden la silueta de la palabra.
+ */
 .titulo-panel {
-  margin: 0 0 6px;
-  font-size: 13px;
+  margin: 0 0 4px;
+  font-size: 17px;
   font-weight: 800;
-  letter-spacing: 0.9px;
-  text-transform: uppercase;
-  color: rgba(var(--app-ink), 0.6);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--app-text);
 }
 
 .ayuda-panel {
-  margin: 0 0 18px;
-  font-size: 14px;
+  margin: 0 0 14px;
+  font-size: 13px;
   line-height: 1.55;
-  color: rgba(var(--app-ink), 0.68);
+  color: var(--app-text-muted);
 
   b {
     color: var(--app-text);
@@ -712,53 +726,6 @@ ion-accordion ion-label {
   white-space: normal;
 }
 
-/* ===============================================================
-   TU PUNTAJE · CARRERA OBJETIVO
-
-   Todo en tokens: en claro la tinta es oscura y en oscuro es blanca,
-   así que estas reglas sirven para los dos modos sin duplicarse.
-   =============================================================== */
-
-/* ---------------- Resumen ---------------- */
-.resumen-cifras {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 6px;
-}
-
-.cifra-bloque {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px 14px;
-
-  border-radius: 16px;
-  border: 1px solid rgba(var(--app-ink), 0.14);
-  background: rgba(var(--app-ink), 0.05);
-}
-
-.cifra-valor {
-  font-size: 30px;
-  font-weight: 800;
-  line-height: 1.05;
-  color: var(--app-text);
-}
-
-.cifra-nombre {
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--app-text-muted);
-}
-
-.resumen-nota {
-  margin: 12px 2px 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--app-text-muted);
-}
-
 /* ---------------- Buscador de objetivo ---------------- */
 .buscador-objetivo {
   position: relative;
@@ -1074,10 +1041,6 @@ ion-accordion ion-label {
 
 /* ---------------- Angosto ---------------- */
 @media (max-width: 560px) {
-  .resumen-cifras {
-    grid-template-columns: 1fr;
-  }
-
   .lista-aportes li {
     align-items: flex-start;
     flex-direction: column;

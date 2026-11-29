@@ -727,67 +727,10 @@
    centrado, antes de cualquier grafico. Dos pantallas distintas que
    responden lo mismo -que mire primero- se ven igual.
    ===================================================================== */
-.destacado {
-  margin-bottom: 20px;
-  padding: 24px 26px;
-  text-align: center;
-
-  border-radius: 22px;
-  border: 1px solid rgba(139, 92, 246, 0.45);
-  background:
-    linear-gradient(
-      100deg,
-      rgba(139, 92, 246, 0.26),
-      rgba(79, 124, 255, 0.18) 55%,
-      rgba(34, 211, 238, 0.14)
-    ),
-    rgba(var(--app-velo-rgb), 0.62);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.destacado-rotulo {
-  margin: 0 0 8px;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: #c4b5fd;
-}
-
-.destacado-titulo {
-  margin: 0 0 10px;
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -0.6px;
-  line-height: 1.2;
-  color: var(--app-text);
-}
-
-.destacado-cuenta {
-  margin: 0 0 6px;
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  color: var(--app-text);
-}
-
-.destacado-pie {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.45;
-  color: rgba(var(--app-ink), 0.76);
-}
-
-/* Sin favoritos todavia: el morado seria una celebracion sin motivo. */
-.destacado.vacio {
-  border-color: rgba(var(--app-ink), 0.2);
-  background: rgba(var(--app-ink), 0.06);
-}
-
-.destacado.vacio .destacado-rotulo {
-  color: var(--app-text-muted);
-}
+/*
+ * La tarjeta destacada vive ahora en los estilos globales: la usan esta
+ * pestaña y el Simulador, y tener dos copias era pedir que se separaran.
+ */
 
 /* La fuente del dato, al pie de cada sección. */
 .nota-fuente {
