@@ -134,6 +134,44 @@ export class AreasPage implements OnInit {
     });
   }
 
+  /**
+   * Cada vez que se vuelve a esta pestaña, se revisan los favoritos.
+   *
+   * Ionic deja las páginas montadas al cambiar de pestaña, así que
+   * ngOnInit corre una sola vez: quien guardaba una carrera en Carreras
+   * y volvía acá seguía viendo el área de antes.
+   *
+   * Solo se vuelven a pedir los favoritos. El catálogo son casi tres
+   * mil carreras y no cambia mientras la persona usa la app: pedirlo de
+   * nuevo en cada visita sería caro y no aportaría nada.
+   */
+  async ionViewWillEnter(): Promise<void> {
+    if (!this.tieneConvenio || this.cargando || !this.todas.length) return;
+    await this.revisarFavoritos();
+  }
+
+  private async revisarFavoritos(): Promise<void> {
+    try {
+      const favoritos = await firstValueFrom(this.favoritosService.getFavoritos());
+
+      /*
+       * Se recalcula siempre, sin comparar cantidades.
+       *
+       * Quitar una carrera y guardar otra deja el mismo total pero
+       * puede cambiar el área de mayor interés, así que el atajo de
+       * "si no cambió el número, no hagas nada" se equivocaría justo
+       * en ese caso. Agrupar tres mil carreras en memoria toma
+       * milisegundos: no vale la pena optimizarlo.
+       */
+      this.totalFavoritos = favoritos.length;
+      this.areas = this.resumirPorArea(this.todas, favoritos);
+    } catch (err) {
+      // Un fallo acá no debe romper la pantalla: se queda con lo que
+      // ya tenía, que es información válida aunque esté desfasada.
+      console.error('No se pudieron revisar los favoritos:', err);
+    }
+  }
+
   /** Normaliza para comparar nombres entre dos orígenes distintos. */
   private clave(texto: string): string {
     return String(texto ?? '')
