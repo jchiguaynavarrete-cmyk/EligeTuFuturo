@@ -30,21 +30,16 @@
 
     <ng-container *ngIf="tieneConvenio === true">
 
-      <!-- ========================= Encabezado ========================= -->
-      <div class="encabezado">
-        <div class="marca">
-          <span class="marca-logo" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="23" height="23">
-              <path d="M24 14 L37 20 L24 26 L11 20 Z" fill="#fff" opacity="0.96" />
-              <path
-                d="M16.5 22.5 V29 c0 0 3.2 3.2 7.5 3.2 S31.5 29 31.5 29 V22.5"
-                fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="0.96" />
-              <path d="M37 20 V30" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
-            </svg>
-          </span>
-          <span class="marca-nombre">Elige<em>Tu</em>Futuro</span>
-        </div>
+      <!--
+        Encabezado igual al de Áreas: título a la izquierda y una línea
+        debajo.
 
+        Antes repetía el logo y el nombre de la app, centrados, como la
+        pantalla de bienvenida. Pero aquí ya se entró: la marca volvía a
+        presentarse a alguien que lleva rato dentro, ocupaba media
+        pantalla y empujaba hacia abajo justo aquello a lo que se vino.
+      -->
+      <div class="encabezado">
         <h1 class="titulo">Simulador PAES</h1>
         <p class="bajada">
           Pon tus puntajes y calculamos el ponderado de cada carrera, con las
