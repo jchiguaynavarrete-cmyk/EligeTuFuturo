@@ -152,6 +152,29 @@
   }
 }
 
+/*
+ * La fila de fechas lleva cuatro botones y textos más largos que la de
+ * estado. En un teléfono no caben en una línea, así que se les deja
+ * envolver en vez de aplastarlos hasta que el texto se corte.
+ */
+.vistas.fechas .vista {
+  flex: 1 1 140px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.vistas.fechas {
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.aviso-fecha {
+  margin: 12px 2px 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--app-text-muted);
+}
+
 .conteo {
   margin: 16px 0 0;
   padding-top: 14px;
@@ -254,6 +277,20 @@
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
+}
+
+/*
+ * La fecha de carga va en morado: en una tarjeta con seis datos grises
+ * todos iguales, lo que se vino a buscar tiene que saltar.
+ */
+.dato.subida {
+  border-color: rgba(139, 92, 246, 0.45);
+  background: rgba(139, 92, 246, 0.12);
+
+  span,
+  b {
+    color: var(--app-text);
+  }
 }
 
 .dato {

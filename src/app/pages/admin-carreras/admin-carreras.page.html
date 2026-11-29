@@ -71,6 +71,49 @@
         </button>
       </div>
 
+      <!--
+        Cuándo se subió.
+
+        Segunda fila de pestañas, separada de las de estado: son dos
+        preguntas distintas y mezclarlas en una sola fila hacía que
+        pareciera que "Activas" y "Subidas hoy" compiten entre sí.
+      -->
+      <div class="vistas fechas" role="group" aria-label="Filtrar por fecha de carga">
+        <button
+          type="button"
+          class="vista"
+          [class.activa]="subidas === 'todas'"
+          (click)="subidas = 'todas'; onVistaChange()">
+          Todo el catálogo
+        </button>
+        <button
+          type="button"
+          class="vista"
+          [class.activa]="subidas === 'hoy'"
+          (click)="subidas = 'hoy'; onVistaChange()">
+          Subidas hoy
+        </button>
+        <button
+          type="button"
+          class="vista"
+          [class.activa]="subidas === 'semana'"
+          (click)="subidas = 'semana'; onVistaChange()">
+          Últimos 7 días
+        </button>
+        <button
+          type="button"
+          class="vista"
+          [class.activa]="subidas === 'con-fecha'"
+          (click)="subidas = 'con-fecha'; onVistaChange()">
+          Todas las que tienen fecha
+        </button>
+      </div>
+
+      <p class="aviso-fecha" *ngIf="subidas !== 'todas'">
+        Solo aparecen las cargadas desde el panel. Las que ya estaban antes
+        no guardaron la fecha, así que no pueden salir aquí.
+      </p>
+
       <p class="conteo">
         <b>{{ filtradas.length }}</b> en pantalla · {{ totalCargadas }} cargadas
         <span *ngIf="cargando"> · cargando…</span>
@@ -102,6 +145,7 @@
             <span class="dato" *ngIf="c.horario"><span>Jornada</span><b>{{ c.horario }}</b></span>
             <span class="dato" *ngIf="c.area_cineunesco"><span>Área</span><b>{{ c.area_cineunesco }}</b></span>
             <span class="dato codigo" *ngIf="c.codigo_carrera"><span>Código</span><b>{{ c.codigo_carrera }}</b></span>
+            <span class="dato subida" *ngIf="c.creado_en"><span>Subida</span><b>{{ cuandoSubida(c.creado_en) }}</b></span>
           </div>
         </div>
 
@@ -116,11 +160,21 @@
 
       <!-- Sin resultados -->
       <div class="vacio" *ngIf="!cargando && filtradas.length === 0">
-        <p class="vacio-titulo">Ninguna carrera calza con esa búsqueda</p>
-        <p class="vacio-texto">
-          Prueba con otra palabra, o cambia de pestaña si la que buscas está
-          desactivada.
-        </p>
+        <ng-container *ngIf="subidas === 'todas'">
+          <p class="vacio-titulo">Ninguna carrera calza con esa búsqueda</p>
+          <p class="vacio-texto">
+            Prueba con otra palabra, o cambia de pestaña si la que buscas está
+            desactivada.
+          </p>
+        </ng-container>
+
+        <ng-container *ngIf="subidas !== 'todas'">
+          <p class="vacio-titulo">No subiste ninguna carrera en ese plazo</p>
+          <p class="vacio-texto">
+            Vuelve a <b>Todo el catálogo</b> para ver las 3.000 que ya estaban,
+            o carga un archivo desde <b>Cargar carreras</b>.
+          </p>
+        </ng-container>
       </div>
     </div>
 

@@ -49,6 +49,15 @@ export class AdminCarrerasPage implements OnInit {
   searchTerm = '';
   vista: 'activas' | 'inactivas' | 'todas' = 'activas';
 
+  /**
+   * Acota por cuándo se subió la carrera.
+   *
+   * No es un capricho: con tres mil filas en el catálogo, encontrar las
+   * diez que acabas de cargar a mano es imposible. 'todas' es el estado
+   * normal y no toca nada.
+   */
+  subidas: 'todas' | 'hoy' | 'semana' | 'con-fecha' = 'todas';
+
   pageSize = 50;
 
   // ✅ TIPADO COMPATIBLE CON getDocs() / AngularFire
@@ -74,6 +83,7 @@ export class AdminCarrerasPage implements OnInit {
     try {
       const res = await this.carrerasService.getCarrerasAdminPage({
         vista: this.vista,
+        subidas: this.subidas,
         pageSize: this.pageSize,
         cursor: reset ? null : this.cursor,
       });
@@ -91,6 +101,31 @@ export class AdminCarrerasPage implements OnInit {
 
   onVistaChange(): void {
     void this.recargar();
+  }
+
+  /**
+   * La fecha, dicha como la diría una persona.
+   *
+   * La base guarda en UTC; `toLocaleString` la pasa a la hora de aquí,
+   * que es la que el administrador reconoce como "cuando lo subí".
+   */
+  cuandoSubida(iso?: string | null): string {
+    if (!iso) return '';
+
+    const f = new Date(iso);
+    if (isNaN(f.getTime())) return '';
+
+    const hora = f.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+    const hoy = new Date();
+    const mismoDia = (a: Date, b: Date) => a.toDateString() === b.toDateString();
+
+    if (mismoDia(f, hoy)) return `hoy ${hora}`;
+
+    const ayer = new Date(hoy);
+    ayer.setDate(hoy.getDate() - 1);
+    if (mismoDia(f, ayer)) return `ayer ${hora}`;
+
+    return `${f.toLocaleDateString('es-CL')} ${hora}`;
   }
 
   aplicarFiltros(): void {

@@ -29,6 +29,14 @@ export interface Carrera {
   // ====== CONTROL ======
   activa: boolean;
 
+  /**
+   * Cuándo entró la fila al catálogo.
+   *
+   * Va en blanco en las ~3.000 que ya estaban antes de que existiera la
+   * columna: la base no puede inventar una fecha que nunca guardó.
+   */
+  creado_en?: string | null;
+
   // ====== COMPLEMENTARIOS ======
   costo_titulacion?: string;
   total_femenino_matriculados?: string;
@@ -123,6 +131,8 @@ export class CarrerasService {
     institucion?: string;
     horario?: string;
     orden?: 'nombre' | 'arancel' | 'duracion';
+    /** Acota a lo cargado hace poco. Ver más abajo. */
+    subidas?: 'todas' | 'hoy' | 'semana' | 'con-fecha';
     pagina?: number;
     tamano?: number;
   }): Promise<PaginaCarreras> {
@@ -138,11 +148,32 @@ export class CarrerasService {
       : opts.orden === 'duracion' ? 'duracion_num'
       : 'carrera';
 
+    // Al preguntar por lo subido, lo que importa es lo reciente, no el
+    // abecedario: se ordena por fecha descendente.
+    const porFecha = !!opts.subidas && opts.subidas !== 'todas';
+
     let consulta = this.supabase
       .from('carreras')
       .select('*', { count: 'exact' })
-      .order(columnaOrden, { ascending: true, nullsFirst: false })
       .range(desde, desde + tamano - 1);
+
+    consulta = porFecha
+      ? consulta.order('creado_en', { ascending: false, nullsFirst: false })
+      : consulta.order(columnaOrden, { ascending: true, nullsFirst: false });
+
+    // Las de antes de la columna tienen `creado_en` vacío, así que basta
+    // con pedir las que sí la tienen para dejarlas fuera.
+    if (opts.subidas === 'con-fecha') {
+      consulta = consulta.not('creado_en', 'is', null);
+    } else if (opts.subidas === 'hoy') {
+      const inicio = new Date();
+      inicio.setHours(0, 0, 0, 0);
+      consulta = consulta.gte('creado_en', inicio.toISOString());
+    } else if (opts.subidas === 'semana') {
+      const inicio = new Date();
+      inicio.setDate(inicio.getDate() - 7);
+      consulta = consulta.gte('creado_en', inicio.toISOString());
+    }
 
     if (opts.vista === 'activas') consulta = consulta.eq('activa', true);
     if (opts.vista === 'inactivas') consulta = consulta.eq('activa', false);
@@ -243,6 +274,7 @@ export class CarrerasService {
    */
   async getCarrerasAdminPage(opts: {
     vista: 'activas' | 'inactivas' | 'todas';
+    subidas?: 'todas' | 'hoy' | 'semana' | 'con-fecha';
     pageSize: number;
     cursor?: number | null;
   }): Promise<{ items: CarreraDoc[]; cursor: number | null }> {
@@ -250,6 +282,7 @@ export class CarrerasService {
 
     const { items } = await this.getCarrerasPagina({
       vista: opts.vista,
+      subidas: opts.subidas,
       pagina,
       tamano: opts.pageSize,
     });
