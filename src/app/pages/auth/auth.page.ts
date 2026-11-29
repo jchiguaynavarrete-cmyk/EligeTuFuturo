@@ -38,8 +38,10 @@ import { addIcons } from 'ionicons';
 import {
   arrowBackOutline,
   arrowForwardOutline,
+  businessOutline,
   calendarOutline,
   chevronDownOutline,
+  personOutline,
 } from 'ionicons/icons';
 
 type PendingRegistro = {
@@ -133,6 +135,8 @@ export class AuthPage implements OnInit {
       arrowForwardOutline,
       calendarOutline,
       chevronDownOutline,
+      'business-outline': businessOutline,
+      'person-outline': personOutline,
     });
   }
 
@@ -177,6 +181,11 @@ export class AuthPage implements OnInit {
    * Navegación explícita y no un ion-back-button: a /auth se puede llegar
    * de frente por URL, y entonces no hay historial al que volver.
    */
+  /** Las instituciones se registran desde su propia zona. */
+  soyInstitucion(): void {
+    this.router.navigateByUrl('/institucional');
+  }
+
   volverAInicio(): void {
     this.router.navigateByUrl('/bienvenida');
   }

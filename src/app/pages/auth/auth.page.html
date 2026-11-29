@@ -366,10 +366,34 @@
         ¿Olvidaste tu contraseña?
       </button>
 
-      <p class="pie">
-        {{ modo === 'login' ? '¿No tienes cuenta?' : '¿Ya tienes una cuenta?' }}
+      <!--
+        Crear cuenta, con sus dos caminos.
+        
+        Antes esto vivía en la bienvenida y obligaba a decidir si eras
+        estudiante o institución antes de saber qué era la app. Acá la
+        pregunta llega cuando corresponde: al momento de registrarse.
+      -->
+      <div class="crear-cuenta" *ngIf="modo === 'login'">
+        <p class="crear-rotulo">¿No tienes cuenta? Crea una</p>
+
+        <div class="crear-opciones">
+          <button type="button" class="btn-crear" (click)="cambiarModo()">
+            <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+            Estudiante
+          </button>
+
+          <button type="button" class="btn-crear" (click)="soyInstitucion()">
+            <ion-icon name="business-outline" aria-hidden="true"></ion-icon>
+            Institución / Sostenedor
+          </button>
+        </div>
+      </div>
+
+      <!-- En registro basta el enlace de vuelta. -->
+      <p class="pie" *ngIf="modo === 'register'">
+        ¿Ya tienes una cuenta?
         <button type="button" class="enlace" (click)="cambiarModo()">
-          {{ modo === 'login' ? 'Crea una nueva' : 'Inicia sesión' }}
+          Inicia sesión
         </button>
       </p>
     </form>

@@ -538,3 +538,77 @@ ion-datetime {
     max-width: 100%;
   }
 }
+
+/* ---------------------------------------------------------------
+   Crear cuenta, con sus dos caminos
+
+   Van con borde y no con relleno: la acción principal de esta
+   pantalla es entrar, no registrarse.
+   --------------------------------------------------------------- */
+.crear-cuenta {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(var(--app-ink), 0.14);
+}
+
+.crear-rotulo {
+  margin: 0 0 11px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--app-text-muted);
+}
+
+.crear-opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.btn-crear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 13px 16px;
+
+  border-radius: 14px;
+  /*
+   * Morado plano, sin degradado ni transparencia: se distingue de
+   * "Entrar", que sí lleva el degradado de la marca, sin dejar de ser
+   * de la misma familia.
+   *
+   * Es #7c3aed y no el #8b5cf6 de la marca porque sobre ese tono el
+   * texto blanco queda en 4,23 de contraste, bajo el mínimo de 4,5.
+   * Este llega a 5,7.
+   */
+  border: none;
+  background: #7c3aed;
+
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  /* Blanco fijo: el fondo es un color que no cambia con el tema. */
+  color: var(--app-text-sobre-color);
+  cursor: pointer;
+
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.btn-crear ion-icon {
+  font-size: 18px;
+}
+
+.btn-crear:hover {
+  filter: brightness(1.12);
+}
+
+.btn-crear:active {
+  transform: scale(0.985);
+}
+
+.btn-crear:focus-visible {
+  outline: 2px solid var(--app-link);
+  outline-offset: 2px;
+}
