@@ -59,6 +59,23 @@
         <span>Si no lo ves en unos minutos, mira en la carpeta de spam.</span>
       </p>
 
+      <!--
+        Quien se registra con un correo que ya tiene cuenta no recibe
+        nada: el servidor responde que todo salió bien y no envía el
+        mensaje, para no delatar qué correos están registrados.
+
+        Este aviso se le muestra a todos, así que no revela nada, y
+        saca del atolladero a quien está esperando de más.
+      -->
+      <p class="aviso aviso-cuenta-previa">
+        <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+        <span>
+          ¿Sigue sin llegar? Si ese correo ya tenía una cuenta, no
+          enviamos un mensaje nuevo: entra con tu contraseña o
+          recupérala desde el inicio de sesión.
+        </span>
+      </p>
+
       <ion-button
         expand="block"
         class="btn-reenviar"

@@ -349,3 +349,8 @@
     font-size: 12.5px;
   }
 }
+
+/* El segundo aviso va pegado al primero: son del mismo asunto. */
+.aviso-cuenta-previa {
+  margin-top: -16px;
+}

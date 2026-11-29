@@ -208,6 +208,17 @@ export class AuthService {
     if (msg.includes('rut_limpio') || msg.includes('duplicate key')) {
       return 'Este RUT ya está registrado.';
     }
+    /*
+     * El cupo de correos es del servidor, no de la persona.
+     *
+     * Supabase permite unos pocos envíos por hora con el correo que
+     * trae incluido, y ese tope se comparte entre todos. Decir
+     * "demasiados intentos" hacía que alguien que se registraba por
+     * primera vez creyera que había hecho algo mal.
+     */
+    if (msg.includes('email rate limit') || error?.code === 'over_email_send_rate_limit') {
+      return 'No pudimos enviar el correo en este momento. Inténtalo de nuevo en unos minutos.';
+    }
     if (msg.includes('rate limit') || msg.includes('too many')) {
       return 'Demasiados intentos. Espera unos minutos.';
     }
