@@ -206,7 +206,19 @@ export class AuthService {
       return 'El correo no es válido.';
     }
     if (msg.includes('rut_limpio') || msg.includes('duplicate key')) {
-      return 'Este RUT ya está registrado.';
+      return 'Este RUT ya tiene una cuenta. Inicia sesión o recupera tu contraseña.';
+    }
+    /*
+     * El registro chocó con el disparador que crea el perfil.
+     *
+     * Supabase no dice contra qué: devuelve siempre el mismo "Database
+     * error saving new user" con código 500. En este formulario la única
+     * restricción que puede saltar ahí es la del RUT único, y antes esto
+     * se veía como "Ocurrió un error. Intenta nuevamente.", que no decía
+     * nada y hacía reintentar sin cambiar nada.
+     */
+    if (msg.includes('database error saving new user')) {
+      return 'No pudimos crear la cuenta: es probable que ese RUT ya esté registrado.';
     }
     /*
      * El cupo de correos es del servidor, no de la persona.
