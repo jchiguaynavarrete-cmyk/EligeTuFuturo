@@ -44,9 +44,18 @@
       </span>
       <span class="marca-nombre">Elige<em>Tu</em>Futuro</span>
 
-      <!-- Al otro extremo de la fila: ver la app clara u oscura no
-           necesita cuenta, así que el botón está desde la entrada. -->
-      <app-boton-tema class="tema-esquina"></app-boton-tema>
+      <!--
+        Al otro extremo de la fila. Quien ya tiene cuenta busca el acceso
+        en esta esquina por costumbre, no al final de la página; y ver la
+        app clara u oscura tampoco necesita cuenta.
+      -->
+      <div class="acciones-barra">
+        <button type="button" class="btn-sesion" (click)="iniciarSesion()">
+          Iniciar sesión
+        </button>
+
+        <app-boton-tema></app-boton-tema>
+      </div>
     </div>
 
     <!--
@@ -79,17 +88,25 @@
         necesidades distintas y conviene separarlos antes de pedir datos.
       -->
       <div class="bloque-accion">
-        <ion-button expand="block" class="btn-ruta" (click)="comenzar()">
-          <ion-icon slot="start" name="person-outline" aria-hidden="true"></ion-icon>
-          Estudiante
-          <ion-icon slot="end" name="arrow-forward-outline" aria-hidden="true"></ion-icon>
-        </ion-button>
+        <!--
+          Los dos caminos de registro van agrupados bajo su rótulo. Ver
+          planes queda fuera: lleva a mirar precios, no a crear cuenta.
+        -->
+        <div class="grupo-registro">
+          <p class="rotulo-accion">Crear cuenta</p>
 
-        <ion-button expand="block" class="btn-ruta" (click)="soyInstitucion()">
-          <ion-icon slot="start" name="business-outline" aria-hidden="true"></ion-icon>
-          Institución / Sostenedor
-          <ion-icon slot="end" name="arrow-forward-outline" aria-hidden="true"></ion-icon>
-        </ion-button>
+          <ion-button expand="block" class="btn-ruta" (click)="comenzar()">
+            <ion-icon slot="start" name="person-outline" aria-hidden="true"></ion-icon>
+            Estudiante
+            <ion-icon slot="end" name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+
+          <ion-button expand="block" class="btn-ruta" (click)="soyInstitucion()">
+            <ion-icon slot="start" name="business-outline" aria-hidden="true"></ion-icon>
+            Institución / Sostenedor
+            <ion-icon slot="end" name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+          </ion-button>
+        </div>
 
         <!--
           Atajo para quien ya sabe qué es la app y solo viene a mirar
@@ -101,12 +118,6 @@
           <ion-icon slot="end" name="arrow-forward-outline" aria-hidden="true"></ion-icon>
         </ion-button>
 
-        <p class="pie">
-          ¿Ya tienes una cuenta?
-          <button type="button" class="enlace" (click)="iniciarSesion()">
-            Inicia sesión
-          </button>
-        </p>
       </div>
     </section>
   </div>
