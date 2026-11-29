@@ -113,39 +113,59 @@
       lo que se ve es lo que hay, no una copia que puede haber quedado
       vieja.
     -->
-    <section class="panel" *ngIf="paso === 'elegir' && anotadas">
-      <h2 class="titulo-panel">Las que subiste</h2>
+    <section class="panel" *ngIf="paso === 'elegir' && cargas.length">
+      <h2 class="titulo-panel">Lo que has subido</h2>
       <p class="ayuda-panel">
-        {{ subidas.length }}
-        <ng-container *ngIf="subidas.length === 1">carrera</ng-container>
-        <ng-container *ngIf="subidas.length !== 1">carreras</ng-container>
-        cargadas desde esta pantalla, la última primero.
-        <ng-container *ngIf="anotadas > subidas.length">
-          ({{ anotadas - subidas.length }} ya no están en el catálogo.)
-        </ng-container>
+        {{ cargas.length }}
+        <ng-container *ngIf="cargas.length === 1">carga</ng-container>
+        <ng-container *ngIf="cargas.length !== 1">cargas</ng-container>,
+        {{ totalSubidas }} carreras en total. La última, primero.
       </p>
 
-      <ul class="lista">
-        <li *ngFor="let c of subidasVisibles">
-          <span class="lista-nombre">{{ c.carrera }}</span>
-          <span class="lista-detalle">
-            {{ c.nombre_institucion }}
-            <ng-container *ngIf="c.region_sede"> · {{ c.region_sede }}</ng-container>
-            · {{ c.codigo_carrera }}
-            <ng-container *ngIf="!c.activa"> · desactivada</ng-container>
-          </span>
-        </li>
-      </ul>
+      <div class="cargas">
+        <div class="carga" *ngFor="let c of cargas; let i = index">
+          <button
+            type="button"
+            class="carga-cabecera"
+            [attr.aria-expanded]="abiertas.has(i)"
+            (click)="alternar(i)">
+            <span class="carga-nombre">
+              {{ c.archivo || 'Carga sin nombre' }}
+            </span>
+
+            <span class="carga-datos">
+              {{ c.items.length }}
+              <ng-container *ngIf="c.items.length === 1">carrera</ng-container>
+              <ng-container *ngIf="c.items.length !== 1">carreras</ng-container>
+              · {{ cuando(c.fecha) }}
+              <ng-container *ngIf="c.desaparecidas">
+                · {{ c.desaparecidas }} ya no están
+              </ng-container>
+            </span>
+
+            <svg class="carga-chevron" [class.abierto]="abiertas.has(i)"
+                 width="16" height="16" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          <ul class="lista" *ngIf="abiertas.has(i)">
+            <li *ngFor="let x of c.items">
+              <span class="lista-nombre">{{ x.carrera }}</span>
+              <span class="lista-detalle">
+                {{ x.nombre_institucion }}
+                <ng-container *ngIf="x.region_sede"> · {{ x.region_sede }}</ng-container>
+                · {{ x.codigo_carrera }}
+                <ng-container *ngIf="!x.activa"> · desactivada</ng-container>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
 
       <div class="botones">
-        <button
-          type="button"
-          class="btn-secundario"
-          *ngIf="subidas.length > 10"
-          (click)="verTodasLasSubidas = !verTodasLasSubidas">
-          {{ verTodasLasSubidas ? 'Ver solo las 10 últimas' : 'Ver las ' + subidas.length }}
-        </button>
-
         <button type="button" class="btn-secundario" (click)="limpiarListado()">
           Vaciar el listado
         </button>

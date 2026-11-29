@@ -271,6 +271,76 @@
   color: var(--app-text-muted);
 }
 
+/* --------------------------- Cargas hechas --------------------------- */
+/*
+ * Cada carga es un bloque plegable. Van cerradas salvo la última: con
+ * treinta lotes abiertos a la vez la pantalla se vuelve ilegible, y lo
+ * que se viene a mirar casi siempre es lo que se acaba de subir.
+ */
+.cargas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.carga {
+  border-radius: 14px;
+  border: 1px solid rgba(var(--app-ink), 0.14);
+  background: rgba(var(--app-ink), 0.04);
+  overflow: hidden;
+}
+
+.carga-cabecera {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 12px 14px;
+
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+
+  transition: background 160ms ease;
+
+  &:hover {
+    background: rgba(var(--app-ink), 0.06);
+  }
+}
+
+.carga-nombre {
+  grid-column: 1;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--app-text);
+  word-break: break-word;
+}
+
+.carga-datos {
+  grid-column: 1;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--app-text-muted);
+}
+
+.carga-chevron {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--app-text-muted);
+  transition: transform 180ms ease;
+}
+
+.carga-chevron.abierto {
+  transform: rotate(180deg);
+}
+
+/* La lista dentro de una carga va pegada a su cabecera. */
+.carga .lista {
+  padding: 0 12px 12px;
+}
+
 /* ------------------------------ Cifras ------------------------------ */
 .cifras {
   display: grid;

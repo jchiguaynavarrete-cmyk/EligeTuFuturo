@@ -62,6 +62,29 @@ export interface ResultadoCarga {
   error: string;
 }
 
+/** Lo que se anota de cada carga, en este navegador. */
+export interface CargaAnotada {
+  archivo: string;
+  fecha: string;
+  codigos: string[];
+}
+
+export interface CarreraResumen {
+  codigo_carrera: string;
+  carrera: string;
+  nombre_institucion: string;
+  region_sede: string;
+  activa: boolean;
+}
+
+/** Una carga con sus carreras ya leídas de la base. */
+export interface CargaMostrable {
+  archivo: string;
+  fecha: string;
+  items: CarreraResumen[];
+  desaparecidas: number;
+}
+
 @Injectable({ providedIn: 'root' })
 export class CargaCarrerasService {
   private supabase = inject(SupabaseClientService).cliente;
@@ -344,23 +367,42 @@ export class CargaCarrerasService {
    */
   private readonly CLAVE_HISTORIAL = 'etf-carreras-subidas';
 
-  private leerHistorial(): string[] {
+  private leerHistorial(): CargaAnotada[] {
     try {
       const bruto = localStorage.getItem(this.CLAVE_HISTORIAL);
       const datos = bruto ? JSON.parse(bruto) : [];
-      return Array.isArray(datos) ? datos.filter((c) => typeof c === 'string') : [];
+      if (!Array.isArray(datos)) return [];
+
+      /*
+       * La primera versión guardaba una lista plana de códigos, sin
+       * separar una carga de otra. Si queda algo de eso, se recoge como
+       * una sola carga sin nombre en vez de descartarlo.
+       */
+      if (datos.length && typeof datos[0] === 'string') {
+        return [{ archivo: '', fecha: '', codigos: datos.filter((c) => typeof c === 'string') }];
+      }
+
+      return datos.filter((c) => c && Array.isArray(c.codigos));
     } catch {
       return [];
     }
   }
 
-  /** Anota los códigos recién subidos, los más nuevos primero. */
-  anotarSubidas(codigos: string[]): void {
+  /** Anota una carga entera, con el archivo del que vino. */
+  anotarSubidas(codigos: string[], archivo = ''): void {
     try {
-      const previos = this.leerHistorial();
-      const todos = [...codigos, ...previos.filter((c) => !codigos.includes(c))];
-      // Un tope por si alguien carga el catálogo entero varias veces.
-      localStorage.setItem(this.CLAVE_HISTORIAL, JSON.stringify(todos.slice(0, 2000)));
+      const previas = this.leerHistorial();
+      const nueva: CargaAnotada = {
+        archivo,
+        fecha: new Date().toISOString(),
+        codigos,
+      };
+
+      // La más nueva primero, y un tope por si se carga muchas veces.
+      localStorage.setItem(
+        this.CLAVE_HISTORIAL,
+        JSON.stringify([nueva, ...previas].slice(0, 60))
+      );
     } catch {
       // Sin almacenamiento no se pierde nada importante: solo el listado.
     }
@@ -380,32 +422,41 @@ export class CargaCarrerasService {
    * Si alguna ya no está —porque se borró por fuera— simplemente no
    * aparece: se muestra lo que hay, no lo que se anotó.
    */
-  async subidasDesdeAqui(): Promise<{
-    items: { codigo_carrera: string; carrera: string; nombre_institucion: string; region_sede: string; activa: boolean }[];
-    anotadas: number;
-  }> {
-    const codigos = this.leerHistorial();
-    if (!codigos.length) return { items: [], anotadas: 0 };
+  async subidasDesdeAqui(): Promise<CargaMostrable[]> {
+    const cargas = this.leerHistorial();
+    if (!cargas.length) return [];
 
-    const items: any[] = [];
+    // Todos los códigos de una vez: una consulta por carga sería lenta.
+    // Sin `flatMap`, que el objetivo de compilación del proyecto no trae.
+    const juntos: string[] = [];
+    cargas.forEach((c) => juntos.push(...c.codigos));
+    const todos = [...new Set(juntos)];
+    const porCodigo = new Map<string, CarreraResumen>();
 
     // En tandas: una lista muy larga no cabe en la dirección de la consulta.
-    for (let i = 0; i < codigos.length; i += 200) {
-      const tanda = codigos.slice(i, i + 200);
+    for (let i = 0; i < todos.length; i += 200) {
       const { data, error } = await this.supabase
         .from('carreras')
         .select('codigo_carrera, carrera, nombre_institucion, region_sede, activa')
-        .in('codigo_carrera', tanda);
+        .in('codigo_carrera', todos.slice(i, i + 200));
 
       if (error) throw error;
-      items.push(...(data ?? []));
+      (data ?? []).forEach((c: CarreraResumen) => porCodigo.set(c.codigo_carrera, c));
     }
 
-    // En el orden en que se subieron, lo último primero.
-    const orden = new Map(codigos.map((c, i) => [c, i]));
-    items.sort((a, b) => (orden.get(a.codigo_carrera) ?? 0) - (orden.get(b.codigo_carrera) ?? 0));
+    return cargas.map((carga) => {
+      const items = carga.codigos
+        .map((c) => porCodigo.get(c))
+        .filter((c): c is CarreraResumen => !!c);
 
-    return { items, anotadas: codigos.length };
+      return {
+        archivo: carga.archivo,
+        fecha: carga.fecha,
+        items,
+        // Las que se anotaron pero ya no están en el catálogo.
+        desaparecidas: carga.codigos.length - items.length,
+      };
+    });
   }
 
   /** Cuántas carreras hay ahora en el catálogo. */

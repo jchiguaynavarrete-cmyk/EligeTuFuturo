@@ -13,6 +13,7 @@ import { AlertController, ToastController } from '@ionic/angular';
 
 import {
   CargaCarrerasService,
+  CargaMostrable,
   RevisionArchivo,
 } from 'src/app/services/carga-carreras.service';
 
@@ -69,31 +70,49 @@ export class AdminCargarCarrerasPage implements OnInit {
   // Lo que se ha subido desde aquí
   // ------------------------------------------------------------------
 
-  subidas: {
-    codigo_carrera: string;
-    carrera: string;
-    nombre_institucion: string;
-    region_sede: string;
-    activa: boolean;
-  }[] = [];
+  /** Una entrada por carga, la más reciente primero. */
+  cargas: CargaMostrable[] = [];
 
-  /** Cuántas se anotaron, aunque alguna ya no esté en la base. */
-  anotadas = 0;
-  verTodasLasSubidas = false;
+  /** Qué cargas están desplegadas. La primera se abre sola. */
+  abiertas = new Set<number>();
 
-  get subidasVisibles() {
-    return this.verTodasLasSubidas ? this.subidas : this.subidas.slice(0, 10);
+  alternar(i: number): void {
+    if (this.abiertas.has(i)) this.abiertas.delete(i);
+    else this.abiertas.add(i);
+  }
+
+  get totalSubidas(): number {
+    return this.cargas.reduce((n, c) => n + c.items.length, 0);
+  }
+
+  /** "hoy 20:45", "ayer 18:02" o la fecha, según cuándo fue. */
+  cuando(iso: string): string {
+    if (!iso) return 'carga anterior';
+
+    const f = new Date(iso);
+    if (isNaN(f.getTime())) return '';
+
+    const hora = f.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+    const hoy = new Date();
+    const mismoDia = (a: Date, b: Date) => a.toDateString() === b.toDateString();
+
+    if (mismoDia(f, hoy)) return `hoy ${hora}`;
+
+    const ayer = new Date(hoy);
+    ayer.setDate(hoy.getDate() - 1);
+    if (mismoDia(f, ayer)) return `ayer ${hora}`;
+
+    return `${f.toLocaleDateString('es-CL')} ${hora}`;
   }
 
   private async refrescarSubidas(): Promise<void> {
     try {
-      const r = await this.carga.subidasDesdeAqui();
-      this.subidas = r.items;
-      this.anotadas = r.anotadas;
+      this.cargas = await this.carga.subidasDesdeAqui();
+      // La última carga se muestra abierta: es la que se vino a mirar.
+      if (this.cargas.length) this.abiertas.add(0);
     } catch (err) {
       console.error('No se pudo leer lo subido', err);
-      this.subidas = [];
-      this.anotadas = 0;
+      this.cargas = [];
     }
   }
 
@@ -120,9 +139,8 @@ export class AdminCargarCarrerasPage implements OnInit {
     if (role !== 'vaciar') return;
 
     this.carga.olvidarSubidas();
-    this.subidas = [];
-    this.anotadas = 0;
-    this.verTodasLasSubidas = false;
+    this.cargas = [];
+    this.abiertas.clear();
   }
 
   /** En qué paso va: elegir, revisar o terminado. */
@@ -233,7 +251,8 @@ export class AdminCargarCarrerasPage implements OnInit {
         this.carga.anotarSubidas(
           this.revision.nuevas
             .map((f) => String(f['codigo_carrera'] ?? ''))
-            .filter(Boolean)
+            .filter(Boolean),
+          this.nombreArchivo
         );
       }
 
