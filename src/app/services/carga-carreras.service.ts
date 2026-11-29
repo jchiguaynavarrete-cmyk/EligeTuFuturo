@@ -329,6 +329,85 @@ export class CargaCarrerasService {
     return { subidas, fallidas, error };
   }
 
+  // ------------------------------------------------------------------
+  // Lo que se ha subido desde aquí
+  // ------------------------------------------------------------------
+
+  /*
+   * La tabla `carreras` no guarda cuándo se creó cada fila, así que no
+   * hay forma de preguntarle "cuáles son las últimas". Se anotan aquí
+   * los códigos de cada carga, en este navegador.
+   *
+   * Lo guardado son solo códigos: los datos se vuelven a leer de la base
+   * al mostrarlos, para que lo que se vea sea lo que hay de verdad y no
+   * una copia que puede haber quedado vieja.
+   */
+  private readonly CLAVE_HISTORIAL = 'etf-carreras-subidas';
+
+  private leerHistorial(): string[] {
+    try {
+      const bruto = localStorage.getItem(this.CLAVE_HISTORIAL);
+      const datos = bruto ? JSON.parse(bruto) : [];
+      return Array.isArray(datos) ? datos.filter((c) => typeof c === 'string') : [];
+    } catch {
+      return [];
+    }
+  }
+
+  /** Anota los códigos recién subidos, los más nuevos primero. */
+  anotarSubidas(codigos: string[]): void {
+    try {
+      const previos = this.leerHistorial();
+      const todos = [...codigos, ...previos.filter((c) => !codigos.includes(c))];
+      // Un tope por si alguien carga el catálogo entero varias veces.
+      localStorage.setItem(this.CLAVE_HISTORIAL, JSON.stringify(todos.slice(0, 2000)));
+    } catch {
+      // Sin almacenamiento no se pierde nada importante: solo el listado.
+    }
+  }
+
+  olvidarSubidas(): void {
+    try {
+      localStorage.removeItem(this.CLAVE_HISTORIAL);
+    } catch {
+      /* nada que hacer */
+    }
+  }
+
+  /**
+   * Las carreras subidas desde aquí, leídas de la base.
+   *
+   * Si alguna ya no está —porque se borró por fuera— simplemente no
+   * aparece: se muestra lo que hay, no lo que se anotó.
+   */
+  async subidasDesdeAqui(): Promise<{
+    items: { codigo_carrera: string; carrera: string; nombre_institucion: string; region_sede: string; activa: boolean }[];
+    anotadas: number;
+  }> {
+    const codigos = this.leerHistorial();
+    if (!codigos.length) return { items: [], anotadas: 0 };
+
+    const items: any[] = [];
+
+    // En tandas: una lista muy larga no cabe en la dirección de la consulta.
+    for (let i = 0; i < codigos.length; i += 200) {
+      const tanda = codigos.slice(i, i + 200);
+      const { data, error } = await this.supabase
+        .from('carreras')
+        .select('codigo_carrera, carrera, nombre_institucion, region_sede, activa')
+        .in('codigo_carrera', tanda);
+
+      if (error) throw error;
+      items.push(...(data ?? []));
+    }
+
+    // En el orden en que se subieron, lo último primero.
+    const orden = new Map(codigos.map((c, i) => [c, i]));
+    items.sort((a, b) => (orden.get(a.codigo_carrera) ?? 0) - (orden.get(b.codigo_carrera) ?? 0));
+
+    return { items, anotadas: codigos.length };
+  }
+
   /** Cuántas carreras hay ahora en el catálogo. */
   async totalEnCatalogo(): Promise<number> {
     const { count, error } = await this.supabase

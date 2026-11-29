@@ -62,6 +62,67 @@ export class AdminCargarCarrerasPage implements OnInit {
 
   private async refrescarTotal(): Promise<void> {
     this.totalCatalogo = await this.carga.totalEnCatalogo().catch(() => null);
+    await this.refrescarSubidas();
+  }
+
+  // ------------------------------------------------------------------
+  // Lo que se ha subido desde aquí
+  // ------------------------------------------------------------------
+
+  subidas: {
+    codigo_carrera: string;
+    carrera: string;
+    nombre_institucion: string;
+    region_sede: string;
+    activa: boolean;
+  }[] = [];
+
+  /** Cuántas se anotaron, aunque alguna ya no esté en la base. */
+  anotadas = 0;
+  verTodasLasSubidas = false;
+
+  get subidasVisibles() {
+    return this.verTodasLasSubidas ? this.subidas : this.subidas.slice(0, 10);
+  }
+
+  private async refrescarSubidas(): Promise<void> {
+    try {
+      const r = await this.carga.subidasDesdeAqui();
+      this.subidas = r.items;
+      this.anotadas = r.anotadas;
+    } catch (err) {
+      console.error('No se pudo leer lo subido', err);
+      this.subidas = [];
+      this.anotadas = 0;
+    }
+  }
+
+  /**
+   * Vacía el listado, no el catálogo.
+   *
+   * Se pregunta igual, porque "limpiar" junto a una lista de carreras se
+   * puede leer como borrarlas de la base.
+   */
+  async limpiarListado(): Promise<void> {
+    const alert = await this.alertCtrl.create({
+      header: 'Vaciar el listado',
+      message:
+        'Se borra solo esta lista, para empezar a contar de nuevo. Las ' +
+        'carreras siguen en el catálogo.',
+      buttons: [
+        { text: 'Cancelar', role: 'cancel' },
+        { text: 'Vaciar', role: 'vaciar' },
+      ],
+    });
+
+    await alert.present();
+    const { role } = await alert.onDidDismiss();
+    if (role !== 'vaciar') return;
+
+    this.carga.olvidarSubidas();
+    this.subidas = [];
+    this.anotadas = 0;
+    this.verTodasLasSubidas = false;
   }
 
   /** En qué paso va: elegir, revisar o terminado. */
@@ -166,7 +227,18 @@ export class AdminCargarCarrerasPage implements OnInit {
         this.totalASubir = total;
       });
 
+      // Se anotan para poder mirarlas después: la tabla no guarda cuándo
+      // se creó cada fila, así que la base no sabría cuáles son.
+      if (this.resultado.subidas) {
+        this.carga.anotarSubidas(
+          this.revision.nuevas
+            .map((f) => String(f['codigo_carrera'] ?? ''))
+            .filter(Boolean)
+        );
+      }
+
       this.totalCatalogo = await this.carga.totalEnCatalogo().catch(() => null);
+      await this.refrescarSubidas();
       this.paso = 'listo';
 
       if (this.resultado.fallidas) {

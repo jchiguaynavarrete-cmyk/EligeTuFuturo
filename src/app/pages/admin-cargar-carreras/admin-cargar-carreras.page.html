@@ -104,6 +104,59 @@
       </svg>
     </a>
 
+    <!--
+      Lo subido desde aquí, y solo eso.
+
+      La tabla no guarda cuándo se creó cada fila, así que la base no
+      puede responder "cuáles son las últimas". Se anotan los códigos de
+      cada carga en este navegador y aquí se vuelven a leer de la base:
+      lo que se ve es lo que hay, no una copia que puede haber quedado
+      vieja.
+    -->
+    <section class="panel" *ngIf="paso === 'elegir' && anotadas">
+      <h2 class="titulo-panel">Las que subiste</h2>
+      <p class="ayuda-panel">
+        {{ subidas.length }}
+        <ng-container *ngIf="subidas.length === 1">carrera</ng-container>
+        <ng-container *ngIf="subidas.length !== 1">carreras</ng-container>
+        cargadas desde esta pantalla, la última primero.
+        <ng-container *ngIf="anotadas > subidas.length">
+          ({{ anotadas - subidas.length }} ya no están en el catálogo.)
+        </ng-container>
+      </p>
+
+      <ul class="lista">
+        <li *ngFor="let c of subidasVisibles">
+          <span class="lista-nombre">{{ c.carrera }}</span>
+          <span class="lista-detalle">
+            {{ c.nombre_institucion }}
+            <ng-container *ngIf="c.region_sede"> · {{ c.region_sede }}</ng-container>
+            · {{ c.codigo_carrera }}
+            <ng-container *ngIf="!c.activa"> · desactivada</ng-container>
+          </span>
+        </li>
+      </ul>
+
+      <div class="botones">
+        <button
+          type="button"
+          class="btn-secundario"
+          *ngIf="subidas.length > 10"
+          (click)="verTodasLasSubidas = !verTodasLasSubidas">
+          {{ verTodasLasSubidas ? 'Ver solo las 10 últimas' : 'Ver las ' + subidas.length }}
+        </button>
+
+        <button type="button" class="btn-secundario" (click)="limpiarListado()">
+          Vaciar el listado
+        </button>
+      </div>
+
+      <p class="nota-fuente">
+        Este listado vive en este navegador, no en la base. Vaciarlo no
+        borra ninguna carrera del catálogo.
+      </p>
+    </section>
+
     <!-- ======================= 2 · Revisión ======================= -->
     <ng-container *ngIf="paso === 'revision' && revision as r">
       <section class="panel">
