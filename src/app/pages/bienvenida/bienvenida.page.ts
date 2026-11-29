@@ -12,6 +12,7 @@ import {
   heartOutline,
   locationOutline,
   personOutline,
+  pieChartOutline,
   pricetagsOutline,
   schoolOutline,
   statsChartOutline,
@@ -41,6 +42,11 @@ export class BienvenidaPage implements OnInit, OnDestroy {
     { icono: 'location-outline', texto: 'Busca instituciones por región' },
     { icono: 'stats-chart-outline', texto: 'Simula tu puntaje PAES' },
     { icono: 'heart-outline', texto: 'Guarda tus favoritas y compáralas' },
+    /*
+     * Lo que ninguna otra parte ofrece junto: mifuturo publica sueldos
+     * y aranceles en secciones separadas, y acá se ven cruzados.
+     */
+    { icono: 'pie-chart-outline', texto: 'Compara sueldos y aranceles por carrera' },
   ];
 
   constructor() {
@@ -50,6 +56,7 @@ export class BienvenidaPage implements OnInit, OnDestroy {
       heartOutline,
       locationOutline,
       personOutline,
+      'pie-chart-outline': pieChartOutline,
       pricetagsOutline,
       schoolOutline,
       statsChartOutline,

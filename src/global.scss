@@ -74,7 +74,14 @@
 
   /* Canales RGB sueltos: van sin paréntesis porque se usan dentro de rgba(). */
   --app-ink: 17, 20, 26;
-  --app-velo-rgb: 243, 245, 250;
+  /*
+   * El velo sobre las fotos.
+   *
+   * Casi blanco las lavaba: la foto quedaba detrás de una niebla y no
+   * se distinguía nada. Este gris azulado deja ver la imagen y mantiene
+   * el contraste del texto oscuro que va encima.
+   */
+  --app-velo-rgb: 219, 224, 235;
   --app-sombra: 15, 23, 42;
 
   --app-bg-top: #f3f5fa;

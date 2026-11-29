@@ -192,7 +192,12 @@ ion-content.bienvenida {
 
 .ventaja-icono ion-icon {
   font-size: 19px;
-  color: var(--app-text);
+  /*
+   * Blanco fijo: el cuadrado de abajo es un degradado morado que no
+   * cambia con el tema, así que el icono tampoco debe cambiar. Con el
+   * color de texto del tema quedaba oscuro sobre morado en modo claro.
+   */
+  color: var(--app-text-sobre-color);
 }
 
 .ventaja-texto {
@@ -342,6 +347,15 @@ ion-content.bienvenida {
 
   .ventajas {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /*
+   * Son cinco, impar: el último quedaría solo con un hueco al lado.
+   * Ocupando la fila entera la lista cierra pareja, y de paso la
+   * funcionalidad más nueva gana algo de aire.
+   */
+  .ventajas li:last-child {
+    grid-column: 1 / -1;
   }
 }
 
