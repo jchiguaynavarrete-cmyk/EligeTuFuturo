@@ -319,26 +319,6 @@
   color: #ff9db3;
 }
 
-/*
- * El puntaje que corresponde a la nota escrita.
- *
- * Ocupa el mismo lugar y el mismo tamaño que el error, así nada salta
- * cuando uno reemplaza al otro. Va en verde porque confirma, no advierte.
- */
-.campo-pista {
-  display: block;
-  margin-top: 4px;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.4;
-
-  /* Verde oscuro sobre el panel claro; en modo oscuro se aclara. */
-  color: #047857;
-}
-
-:host-context(.ion-palette-dark) .campo-pista {
-  color: #6ee7b7;
-}
 
 /* ------------------------------ Botones ------------------------------ */
 .botones {

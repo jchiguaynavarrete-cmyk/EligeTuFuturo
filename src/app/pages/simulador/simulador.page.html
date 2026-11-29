@@ -189,19 +189,12 @@
             <span class="campo-error" *ngIf="mensajesRango.notasEm">{{ mensajesRango.notasEm }}</span>
 
             <!--
-              El puntaje equivalente, a la vista.
-
-              La casilla sigue pidiendo la nota, porque es lo que el
-              estudiante sabe de memoria y porque no cabe un 742 en un
-              campo que llega hasta 7,0. Pero la conversión es lo que
-              después se pondera, así que esconderla obligaba a creer en
-              un número que nunca se mostraba.
+              El puntaje equivalente no se muestra: la conversion ocurre
+              por dentro, con la tabla del DEMRE, y en pantalla queda el
+              promedio tal como lo escribio la persona. Se probo ponerlo
+              bajo el campo y solo cargaba la casilla con un numero que
+              nadie tiene que escribir.
             -->
-            <span
-              class="campo-pista"
-              *ngIf="!mensajesRango.notasEm && puntajes.notasEm">
-              = {{ puntajes.notasEm }} puntos
-            </span>
           </label>
         </div>
 
