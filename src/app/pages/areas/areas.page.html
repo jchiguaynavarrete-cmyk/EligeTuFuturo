@@ -22,9 +22,15 @@
   </div>
 
   <div class="lienzo">
-    <app-aviso-sin-convenio *ngIf="tieneConvenio === false"></app-aviso-sin-convenio>
+    <!--
+      Sin candado: Áreas la ve cualquiera que tenga cuenta.
 
-    <ng-container *ngIf="tieneConvenio">
+      Antes exigía que el colegio tuviera convenio, y un estudiante que
+      llegaba por su cuenta se topaba con un cartel en vez de la pestaña.
+      No tenía sentido cerrarla: lo que muestra sale del catálogo público
+      y de los favoritos de la propia persona.
+    -->
+    <ng-container>
       <div class="encabezado">
         <h1 class="titulo">Áreas de mayor interés</h1>
         <p class="bajada">

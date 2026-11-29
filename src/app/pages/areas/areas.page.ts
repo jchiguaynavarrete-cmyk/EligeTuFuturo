@@ -2,6 +2,7 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { filter, take } from 'rxjs/operators';
 
 import {
   IonContent,
@@ -15,9 +16,7 @@ import { FavoritosService } from '../../services/favoritos.service';
 import { nombreLegible } from 'src/app/models/nombres.model';
 import { HttpClient } from '@angular/common/http';
 import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
-import { AvisoSinConvenioComponent } from 'src/app/components/aviso-sin-convenio/aviso-sin-convenio.component';
 import { AuthService } from 'src/app/services/auth.service';
-import { UsuarioService } from 'src/app/services/usuario.service';
 
 /** Una carrera vista como producto del mercado, sumando sus sedes. */
 interface CarreraMercado {
@@ -77,18 +76,15 @@ interface AreaResumen {
     IonToolbar,
     IonButtons,
     BotonTemaComponent,
-    AvisoSinConvenioComponent,
   ],
 })
 export class AreasPage implements OnInit {
   private carrerasService = inject(CarrerasService);
   private favoritosService = inject(FavoritosService);
   private authService = inject(AuthService);
-  private usuarioService = inject(UsuarioService);
   private router = inject(Router);
   private http = inject(HttpClient);
 
-  tieneConvenio: boolean | null = null;
 
   cargando = true;
   error = '';
@@ -118,20 +114,22 @@ export class AreasPage implements OnInit {
   /** Carreras agrupadas por título; la plantilla la consulta. */
   mercado: CarreraMercado[] = [];
 
+  /**
+   * Se carga en cuanto hay sesión, sin preguntar por el convenio.
+   *
+   * El catálogo es público y los favoritos son de la propia persona: no
+   * hay nada aquí que dependa del colegio. Quien llegue sin sesión no ve
+   * esta pestaña, porque la protege el guardia de la ruta.
+   */
   async ngOnInit(): Promise<void> {
-    this.authService.user$.subscribe((user) => {
-      if (!user?.id) {
-        this.tieneConvenio = false;
-        return;
-      }
-
-      this.usuarioService
-        .tieneAccesoConConvenio(user.id)
-        .subscribe((tiene) => {
-          this.tieneConvenio = tiene;
-          if (tiene) this.cargar();
-        });
-    });
+    this.authService.user$
+      .pipe(
+        filter((user) => !!user?.id),
+        // La sesión llega dos veces —la guardada y la confirmada— y sin
+        // esto el catálogo de casi tres mil carreras se pedía dos veces.
+        take(1)
+      )
+      .subscribe(() => this.cargar());
   }
 
   /**
@@ -146,7 +144,7 @@ export class AreasPage implements OnInit {
    * nuevo en cada visita sería caro y no aportaría nada.
    */
   async ionViewWillEnter(): Promise<void> {
-    if (!this.tieneConvenio || this.cargando || !this.todas.length) return;
+    if (this.cargando || !this.todas.length) return;
     await this.revisarFavoritos();
   }
 
