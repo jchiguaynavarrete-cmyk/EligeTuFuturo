@@ -683,6 +683,33 @@ export class AreasPage implements OnInit {
     );
   }
 
+  /** Si la lista de sugerencias está desplegada. */
+  mostrarSugerencias = false;
+
+  /**
+   * Las que se ofrecen mientras se escribe.
+   *
+   * Es una lista nuestra y no el `datalist` del navegador: ese menú lo
+   * dibuja Chrome, siempre blanco, y ninguna regla de CSS lo alcanza.
+   * Ordenadas por nombre, porque aquí se viene a encontrar una carrera
+   * concreta, no a comparar sueldos.
+   */
+  get sugerencias(): CarreraMercado[] {
+    const buscado = this.normalizar(this.busquedaCarrera);
+    const base = buscado ? this.titulosPorIngreso : this.titulosDelArea;
+
+    return [...base]
+      .sort((a, b) =>
+        this.legible(a.nombre).localeCompare(this.legible(b.nombre), 'es')
+      )
+      .slice(0, 8);
+  }
+
+  elegirSugerencia(c: CarreraMercado): void {
+    this.busquedaCarrera = this.legible(c.nombre);
+    this.mostrarSugerencias = false;
+  }
+
   /** Minúsculas y sin tildes: "enfermeria" encuentra "Enfermería". */
   private normalizar(texto: string): string {
     return texto

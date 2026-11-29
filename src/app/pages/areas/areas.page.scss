@@ -336,19 +336,7 @@
   font-size: 15px;
   color: var(--app-text);
 
-  /*
-   * La lista de sugerencias la dibuja el navegador y el CSS no la
-   * alcanza: lo unico que la cambia es `color-scheme`, igual que en los
-   * desplegables nativos de global.scss. Sin esto sale blanca sobre la
-   * pantalla oscura.
-   */
-  color-scheme: light;
-
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
-}
-
-.ion-palette-dark .buscador-carrera input {
-  color-scheme: dark;
 }
 
 .buscador-carrera input::placeholder {
@@ -385,6 +373,62 @@
 
 .buscador-limpiar:hover {
   background: rgba(var(--app-ink), 0.1);
+  color: var(--app-text);
+}
+
+/*
+ * Las sugerencias, con el mismo lenguaje que los filtros de area: mismo
+ * borde, mismo relleno al pasar por encima y el mismo azul para la que
+ * ya esta elegida.
+ */
+.sugerencias {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+
+  max-height: 272px;
+  overflow-y: auto;
+
+  border-radius: 14px;
+  border: 1px solid rgba(var(--app-ink), 0.18);
+  background: var(--app-surface);
+  box-shadow: 0 18px 40px rgba(var(--app-sombra), 0.38);
+}
+
+.sugerencias li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 12px;
+
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--app-text-muted);
+  cursor: pointer;
+
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.sugerencias li small {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 11.5px;
+  color: var(--app-text-muted);
+}
+
+.sugerencias li:hover {
+  background: rgba(var(--app-ink), 0.1);
+  color: var(--app-text);
+}
+
+.sugerencias li[aria-selected='true'] {
+  background: rgba(79, 124, 255, 0.2);
   color: var(--app-text);
 }
 

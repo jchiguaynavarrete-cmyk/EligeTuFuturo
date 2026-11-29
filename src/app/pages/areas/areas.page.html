@@ -267,20 +267,40 @@
             <input
               id="buscar-carrera"
               type="search"
-              list="carreras-con-sueldo"
               placeholder="Busca una carrera, por ejemplo: Enfermería"
               autocomplete="off"
               [value]="busquedaCarrera"
-              (input)="busquedaCarrera = $any($event.target).value" />
+              (input)="busquedaCarrera = $any($event.target).value; mostrarSugerencias = true"
+              (focus)="mostrarSugerencias = true"
+              (blur)="mostrarSugerencias = false"
+              (keydown.escape)="mostrarSugerencias = false" />
             <button
               *ngIf="busquedaCarrera"
               type="button"
               class="buscador-limpiar"
               aria-label="Borrar búsqueda"
               (click)="busquedaCarrera = ''">✕</button>
-            <datalist id="carreras-con-sueldo">
-              <option *ngFor="let c of titulosDelArea; trackBy: trackPorNombre" [value]="legible(c.nombre)"></option>
-            </datalist>
+
+            <!--
+              Lista propia, no el `datalist` del navegador: ese menú lo
+              dibuja Chrome siempre en blanco y no hay CSS que lo alcance.
+              El `mousedown` con preventDefault evita que el campo pierda
+              el foco antes de que el clic llegue a registrarse.
+            -->
+            <ul
+              class="sugerencias"
+              role="listbox"
+              *ngIf="mostrarSugerencias && sugerencias.length">
+              <li
+                *ngFor="let c of sugerencias; trackBy: trackPorNombre"
+                role="option"
+                [attr.aria-selected]="legible(c.nombre) === busquedaCarrera"
+                (mousedown)="$event.preventDefault()"
+                (click)="elegirSugerencia(c)">
+                {{ legible(c.nombre) }}
+                <small>{{ c.area }}</small>
+              </li>
+            </ul>
           </div>
 
           <p class="conteo-titulos">
