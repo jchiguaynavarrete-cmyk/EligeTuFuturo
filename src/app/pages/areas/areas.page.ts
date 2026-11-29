@@ -621,14 +621,14 @@ export class AreasPage implements OnInit {
 
   /** El valor que se muestra en cada fila, según el ranking activo. */
   valorMercado(c: CarreraMercado): string {
-    if (this.vistaMercado === 'caras') return this.pesos(c.arancel);
+    if (this.vistaMercado === 'caras') return this.mensual(c.arancel);
     if (this.vistaMercado === 'vacias') return this.entero(c.vacios) + ' libres';
     return this.entero(c.matriculados) + ' alumnos';
   }
 
   get ayudaMercado(): string {
     if (this.vistaMercado === 'caras') {
-      return 'Lo que cuesta estudiarlas cada año, no lo que pagan después.';
+      return 'Lo que cuesta estudiarlas cada mes, no lo que pagan después.';
     }
     if (this.vistaMercado === 'vacias') {
       return 'Cupos que quedaron sin llenar: dónde hay espacio aunque parezca saturado.';
@@ -670,6 +670,21 @@ export class AreasPage implements OnInit {
     return this.totalVacantes
       ? (this.cuposSinLlenar / this.totalVacantes) * 100
       : 0;
+  }
+
+  /**
+   * Cuotas en que se reparte el arancel durante el año.
+   *
+   * Diez es lo habitual en Chile —de marzo a diciembre—, pero cada
+   * institución define las suyas. El número va escrito en pantalla
+   * junto al monto para que el supuesto quede a la vista y no
+   * escondido dentro del cálculo.
+   */
+  readonly CUOTAS_AL_ANIO = 10;
+
+  /** El arancel repartido en cuotas: lo que se paga cada mes. */
+  mensual(anual: number): string {
+    return this.pesos(anual / this.CUOTAS_AL_ANIO);
   }
 
   /** Pesos chilenos sin decimales: $3.047.742. */

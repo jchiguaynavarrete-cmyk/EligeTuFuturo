@@ -239,7 +239,7 @@
         <section class="panel" *ngIf="mercado.length">
           <h2 class="titulo-panel">Arancel por carrera</h2>
           <p class="ayuda-panel">
-            Lo que <b>cuesta estudiar</b> cada año, de la más barata a la
+            Lo que <b>cuesta estudiar</b> cada mes, de la más barata a la
             más cara. No es el sueldo de la carrera. Filtra por área para
             comparar dentro de una misma categoría.
           </p>
@@ -270,15 +270,17 @@
               </span>
               <span class="barra">
                 <span class="relleno titulo" [style.width.%]="anchoTitulo(c)"></span>
-                <span class="dato">{{ pesos(c.arancel) }} <small>al año</small></span>
+                <span class="dato">{{ mensual(c.arancel) }} <small>al mes</small></span>
               </span>
             </li>
           </ul>
 
           <p class="nota-fuente">
-            Promedio entre las instituciones que imparten cada carrera.
-            Se dejan fuera las que tienen menos de 50 alumnos de primer
-            año, y 38 fichas cuyo arancel viene expresado en UF.
+            El arancel anual repartido en {{ CUOTAS_AL_ANIO }} cuotas, que
+            es lo habitual; cada institución define las suyas. Promedio
+            entre las instituciones que imparten cada carrera. Se dejan
+            fuera las que tienen menos de 50 alumnos de primer año, y 38
+            fichas cuyo arancel viene expresado en UF.
           </p>
         </section>
 
