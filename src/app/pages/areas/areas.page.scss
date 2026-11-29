@@ -134,251 +134,6 @@
   color: var(--app-text-muted);
 }
 
-/* ------------------------------ Cifras ------------------------------ */
-/* ------------------------------ Leyenda ------------------------------ */
-.leyenda {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin: 0 0 14px;
-  padding: 0;
-
-  font-size: 12.5px;
-  font-weight: 600;
-  /* El texto lleva tinta de texto, nunca el color de la serie. */
-  color: var(--app-text-muted);
-}
-
-.leyenda li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.muestra {
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-}
-
-.muestra.catalogo { background: var(--serie-catalogo); }
-.muestra.interes  { background: var(--serie-interes); }
-
-/* ------------------------------ Gráfico ------------------------------ */
-.grafico {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.fila-boton {
-  display: block;
-  width: 100%;
-  padding: 11px 12px;
-  text-align: left;
-
-  border: 1px solid transparent;
-  border-radius: 13px;
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-
-  transition: background 0.16s ease, border-color 0.16s ease;
-}
-
-.fila-boton:hover {
-  background: rgba(var(--app-ink), 0.07);
-}
-
-.fila-boton.abierta {
-  border-color: rgba(var(--app-ink), 0.18);
-  background: rgba(var(--app-ink), 0.09);
-}
-
-.fila-boton:focus-visible {
-  outline: 2px solid var(--app-link);
-  outline-offset: 2px;
-}
-
-.fila-nombre {
-  display: block;
-  margin-bottom: 7px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--app-text);
-}
-
-.barras {
-  display: flex;
-  flex-direction: column;
-  /* Dos pixeles de superficie entre rellenos contiguos. */
-  gap: 2px;
-}
-
-.barra {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  height: 18px;
-}
-
-/* La pista: el fondo contra el que se lee la barra. */
-.barra::before {
-  content: '';
-  position: absolute;
-  inset: 3px 0;
-  border-radius: 4px;
-  background: rgba(var(--app-ink), 0.07);
-}
-
-.relleno {
-  position: relative;
-  height: 12px;
-  min-width: 3px;
-  /* Extremo redondeado solo del lado del dato; el otro queda anclado. */
-  border-radius: 0 4px 4px 0;
-  transition: width 0.5s ease;
-}
-
-.relleno.catalogo { background: var(--serie-catalogo); }
-.relleno.interes  { background: var(--serie-interes); }
-
-/*
-  El valor escrito en cada barra.
-
-  No es decoracion: el ambar no alcanza 3:1 de contraste sobre el fondo
-  claro, y el comprobador exige que el dato se pueda leer sin depender
-  del color.
-*/
-.dato {
-  position: relative;
-  flex: 0 0 auto;
-  font-size: 11.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  color: var(--app-text-muted);
-}
-
-/* ------------------------------ Detalle ------------------------------ */
-.detalle {
-  margin: 4px 0 10px;
-  padding: 14px 14px 16px;
-
-  border-radius: 13px;
-  border: 1px solid rgba(var(--app-ink), 0.12);
-  background: rgba(var(--app-ink), 0.05);
-}
-
-.detalle-titulo {
-  margin: 0 0 10px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--app-text);
-}
-
-.lista-carreras {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-height: 320px;
-  overflow-y: auto;
-
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.lista-carreras li {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid rgba(var(--app-ink), 0.08);
-}
-
-.carrera-nombre {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--app-text);
-}
-
-.carrera-institucion {
-  font-size: 11.5px;
-  line-height: 1.35;
-  color: var(--app-text-muted);
-}
-
-.btn-buscar {
-  margin-top: 13px;
-  padding: 10px 16px;
-
-  border-radius: 11px;
-  border: 1px solid rgba(var(--app-ink), 0.22);
-  background: rgba(var(--app-ink), 0.07);
-
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--app-text);
-  cursor: pointer;
-}
-
-.btn-buscar:hover {
-  background: rgba(79, 124, 255, 0.22);
-}
-
-/* ------------------------------ Tabla ------------------------------ */
-.tabla {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(var(--app-ink), 0.12);
-}
-
-.tabla summary {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--app-text-muted);
-  cursor: pointer;
-}
-
-.tabla table {
-  width: 100%;
-  margin-top: 12px;
-  border-collapse: collapse;
-  font-size: 12.5px;
-}
-
-.tabla th,
-.tabla td {
-  padding: 7px 8px;
-  text-align: left;
-  border-bottom: 1px solid rgba(var(--app-ink), 0.1);
-  color: var(--app-text);
-}
-
-.tabla thead th {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: var(--app-text-muted);
-}
-
-.tabla tbody th {
-  font-weight: 600;
-}
-
-.tabla td {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
 /* ------------------------------ Estados ------------------------------ */
 .cargando {
   display: flex;
@@ -414,247 +169,6 @@
 @media (prefers-reduced-motion: reduce) {
   .relleno { transition: none; }
   .giro { animation: none; }
-}
-
-/* =====================================================================
-   REPARTO DEL CATALOGO · barra segmentada
-
-   Los seis colores salen del comprobador de paletas, en este orden
-   exacto: el orden importa porque la comprobacion de daltonismo mira
-   pares contiguos, y teal junto a rosado no se distinguia.
-
-   El violeta queda bajo 3:1 de contraste sobre el fondo oscuro, asi que
-   la leyenda lleva el nombre y el valor de cada bloque: el dato nunca
-   depende del color.
-   ===================================================================== */
-.reparto {
-  display: flex;
-  align-items: stretch;
-  gap: 18px;
-}
-
-.columna {
-  display: flex;
-  flex-direction: column;
-  /* Dos pixeles de superficie entre bloques contiguos. */
-  gap: 2px;
-
-  flex: 0 0 58px;
-  min-height: 260px;
-}
-
-.bloque {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 4px;
-  border-radius: 3px;
-}
-
-/* Solo los extremos se redondean hacia afuera. */
-.bloque:first-child { border-radius: 8px 8px 3px 3px; }
-.bloque:last-child  { border-radius: 3px 3px 8px 8px; }
-
-.bloque-valor {
-  font-size: 11px;
-  font-weight: 800;
-  /* Blanco fijo: va encima de un color de serie, que no cambia con el
-     tema, asi que el texto tampoco debe cambiar. */
-  color: #ffffff;
-}
-
-.reparto-leyenda {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  flex: 1 1 auto;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-}
-
-.reparto-leyenda li {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-  font-size: 13px;
-}
-
-.reparto-leyenda .muestra {
-  flex: 0 0 auto;
-  align-self: center;
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-}
-
-.leyenda-nombre {
-  flex: 1 1 auto;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--app-text);
-}
-
-.leyenda-valor {
-  flex: 0 0 auto;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  color: var(--app-text-muted);
-}
-
-/* ---------- Los seis colores, en el orden validado ---------- */
-[data-serie='0'] { background: #2563eb; }
-[data-serie='1'] { background: #d97706; }
-[data-serie='2'] { background: #0d9488; }
-[data-serie='3'] { background: #7c3aed; }
-[data-serie='4'] { background: #65a30d; }
-[data-serie='5'] { background: #db2777; }
-
-@media (max-width: 560px) {
-  .reparto {
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  /* En angosto la barra se acuesta: ocupa el ancho y pierde altura. */
-  .columna {
-    flex: 0 0 46px;
-    flex-direction: row;
-    min-height: 46px;
-  }
-
-  .bloque:first-child { border-radius: 8px 3px 3px 8px; }
-  .bloque:last-child  { border-radius: 3px 8px 8px 3px; }
-}
-
-/* =====================================================================
-   CUPOS VACIOS Y ARANCEL
-
-   Dos graficos de una sola serie, asi que cada uno lleva un solo tono y
-   no necesita leyenda: el titulo dice que se esta midiendo.
-   ===================================================================== */
-:host {
-  --serie-ocupacion: #0d9488;
-}
-
-/* La cifra que abre la seccion: lo primero que se mira. */
-.dato-grande {
-  margin: 0 0 16px;
-  font-size: 16px;
-  line-height: 1.4;
-  color: var(--app-text);
-}
-
-.dato-grande b {
-  display: block;
-  font-size: 34px;
-  font-weight: 800;
-  line-height: 1.05;
-  color: var(--app-text);
-}
-
-.dato-grande-pie {
-  display: block;
-  margin-top: 5px;
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--app-text-muted);
-}
-
-/* Variante de una sola barra por fila, sin boton ni detalle. */
-.grafico.simple {
-  gap: 9px;
-}
-
-.fila-simple {
-  display: block;
-}
-
-.fila-simple .fila-nombre {
-  margin-bottom: 5px;
-}
-
-.relleno.ocupacion { background: var(--serie-ocupacion); }
-
-.nota-fuente {
-  margin: 13px 2px 0;
-  font-size: 11.5px;
-  line-height: 1.45;
-  color: var(--app-text-muted);
-}
-
-/* =====================================================================
-   TARJETA DESTACADA
-
-   Mismo patron que "Lo mas proximo" del Calendario: el titular arriba,
-   centrado, antes de cualquier grafico. Dos pantallas distintas que
-   responden lo mismo -que mire primero- se ven igual.
-   ===================================================================== */
-.destacado {
-  margin-bottom: 20px;
-  padding: 24px 26px;
-  text-align: center;
-
-  border-radius: 22px;
-  border: 1px solid rgba(139, 92, 246, 0.45);
-  background:
-    linear-gradient(
-      100deg,
-      rgba(139, 92, 246, 0.26),
-      rgba(79, 124, 255, 0.18) 55%,
-      rgba(34, 211, 238, 0.14)
-    ),
-    rgba(var(--app-velo-rgb), 0.62);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.destacado-rotulo {
-  margin: 0 0 8px;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-  color: #c4b5fd;
-}
-
-.destacado-titulo {
-  margin: 0 0 10px;
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -0.6px;
-  line-height: 1.2;
-  color: var(--app-text);
-}
-
-.destacado-cuenta {
-  margin: 0 0 6px;
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  color: var(--app-text);
-}
-
-.destacado-pie {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.45;
-  color: rgba(var(--app-ink), 0.76);
-}
-
-/* Sin favoritos todavia: el morado seria una celebracion sin motivo. */
-.destacado.vacio {
-  border-color: rgba(var(--app-ink), 0.2);
-  background: rgba(var(--app-ink), 0.06);
-}
-
-.destacado.vacio .destacado-rotulo {
-  color: var(--app-text-muted);
 }
 
 /* =====================================================================
@@ -965,6 +479,13 @@
 .muestra[data-tramo='3'] { background: var(--tramo-3); }
 .muestra[data-tramo='4'] { background: var(--tramo-4); }
 
+.rosca-leyenda .leyenda-nombre {
+  flex: 1 1 auto;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--app-text);
+}
+
 .rosca-leyenda .leyenda-valor {
   display: flex;
   flex-direction: column;
@@ -1118,8 +639,160 @@
 }
 
 /* La unidad junto al valor: sin esto el numero se lee como un sueldo. */
+/*
+  El valor escrito junto a la barra.
+
+  No es decoracion: va en tinta de texto y no en el color de la serie,
+  para que el dato se pueda leer sin depender del color.
+*/
+.dato {
+  position: relative;
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text-muted);
+}
+
 .dato small {
   font-size: 10px;
   font-weight: 600;
   opacity: 0.75;
+}
+
+/* =====================================================================
+   LISTA DE BARRAS
+
+   Una fila por carrera: el nombre arriba y la barra con su valor
+   abajo. Los nombres son largos, asi que van en su propia linea y la
+   barra ocupa todo el ancho.
+   ===================================================================== */
+.grafico {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.fila-simple {
+  display: block;
+}
+
+.fila-nombre {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--app-text);
+}
+
+.barra {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 18px;
+}
+
+/* La pista: el fondo contra el que se lee la barra. */
+.barra::before {
+  content: '';
+  position: absolute;
+  inset: 3px 0;
+  border-radius: 4px;
+  background: rgba(var(--app-ink), 0.07);
+}
+
+.relleno {
+  position: relative;
+  height: 12px;
+  min-width: 3px;
+  /* Extremo redondeado solo del lado del dato; el otro queda anclado. */
+  border-radius: 0 4px 4px 0;
+  transition: width 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .relleno { transition: none; }
+}
+
+/* =====================================================================
+   TARJETA DESTACADA
+
+   Mismo patron que "Lo mas proximo" del Calendario: el titular arriba,
+   centrado, antes de cualquier grafico. Dos pantallas distintas que
+   responden lo mismo -que mire primero- se ven igual.
+   ===================================================================== */
+.destacado {
+  margin-bottom: 20px;
+  padding: 24px 26px;
+  text-align: center;
+
+  border-radius: 22px;
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  background:
+    linear-gradient(
+      100deg,
+      rgba(139, 92, 246, 0.26),
+      rgba(79, 124, 255, 0.18) 55%,
+      rgba(34, 211, 238, 0.14)
+    ),
+    rgba(var(--app-velo-rgb), 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.destacado-rotulo {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #c4b5fd;
+}
+
+.destacado-titulo {
+  margin: 0 0 10px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+  color: var(--app-text);
+}
+
+.destacado-cuenta {
+  margin: 0 0 6px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--app-text);
+}
+
+.destacado-pie {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(var(--app-ink), 0.76);
+}
+
+/* Sin favoritos todavia: el morado seria una celebracion sin motivo. */
+.destacado.vacio {
+  border-color: rgba(var(--app-ink), 0.2);
+  background: rgba(var(--app-ink), 0.06);
+}
+
+.destacado.vacio .destacado-rotulo {
+  color: var(--app-text-muted);
+}
+
+/* La fuente del dato, al pie de cada sección. */
+.nota-fuente {
+  margin: 13px 2px 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
 }

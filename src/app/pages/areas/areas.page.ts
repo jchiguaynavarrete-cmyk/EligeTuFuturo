@@ -13,6 +13,7 @@ import {
 import { CarrerasService, CarreraDoc } from '../../services/carreras.service';
 import { FavoritosService } from '../../services/favoritos.service';
 import { nombreLegible } from 'src/app/models/nombres.model';
+import { HttpClient } from '@angular/common/http';
 import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { AvisoSinConvenioComponent } from 'src/app/components/aviso-sin-convenio/aviso-sin-convenio.component';
 import { AuthService } from 'src/app/services/auth.service';
@@ -38,6 +39,8 @@ interface CarreraMercado {
   costoTotal: number;
   /** Si es de nivel técnico. */
   esTecnica: boolean;
+  /** Ingreso mensual promedio de los titulados, o null si no hay dato. */
+  ingreso: number | null;
 }
 
 /** Un área del catálogo con sus dos medidas. */
@@ -83,6 +86,7 @@ export class AreasPage implements OnInit {
   private authService = inject(AuthService);
   private usuarioService = inject(UsuarioService);
   private router = inject(Router);
+  private http = inject(HttpClient);
 
   tieneConvenio: boolean | null = null;
 
@@ -93,13 +97,22 @@ export class AreasPage implements OnInit {
   totalCarreras = 0;
   totalFavoritos = 0;
 
+  /**
+   * Ingreso mensual de los titulados, por nombre de carrera.
+   *
+   * Viene de la sección "Empleabilidad e ingresos" de mifuturo, que es
+   * distinta del buscador de donde salió el catálogo. Se guarda como
+   * archivo de la app y no en la base: son datos de referencia que no
+   * cambian con el uso, y así no hay que tocar el esquema.
+   *
+   * La clave es el nombre normalizado —sin tildes ni signos— porque es
+   * lo único que ambos orígenes comparten.
+   */
+  private ingresos = new Map<string, number>();
+
   /** Cupos del sistema, para el titular de la sección de ocupación. */
   totalVacantes = 0;
   totalMatriculados = 0;
-
-  /** El área abierta en el detalle, si hay alguna. */
-  areaAbierta: string | null = null;
-  carrerasDelArea: CarreraDoc[] = [];
 
   private todas: CarreraDoc[] = [];
   /** Carreras agrupadas por título; la plantilla la consulta. */
@@ -121,11 +134,40 @@ export class AreasPage implements OnInit {
     });
   }
 
+  /** Normaliza para comparar nombres entre dos orígenes distintos. */
+  private clave(texto: string): string {
+    return String(texto ?? '')
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  private async cargarIngresos(): Promise<void> {
+    try {
+      const datos = await firstValueFrom(
+        this.http.get<{ ingresos: Record<string, number> }>(
+          '/assets/ingresos-por-carrera.json'
+        )
+      );
+
+      this.ingresos = new Map(Object.entries(datos?.ingresos ?? {}));
+    } catch {
+      // Sin el archivo la pantalla sigue andando: las carreras
+      // simplemente aparecen sin sueldo.
+      this.ingresos = new Map();
+    }
+  }
+
   private async cargar(): Promise<void> {
     this.cargando = true;
     this.error = '';
 
     try {
+      await this.cargarIngresos();
+
       const [carreras, favoritos] = await Promise.all([
         firstValueFrom(this.carrerasService.getCarreras()),
         firstValueFrom(this.favoritosService.getFavoritos()),
@@ -354,6 +396,7 @@ export class AreasPage implements OnInit {
         // Se decide por mayoría: un título que en la mayoría de sus
         // sedes es técnico, es técnico.
         esTecnica: v.tecnicas > v.total / 2,
+        ingreso: this.ingresos.get(this.clave(nombre)) ?? null,
       };
     });
   }
@@ -558,32 +601,29 @@ export class AreasPage implements OnInit {
   }
 
   /**
-   * Títulos ordenados por arancel, del más barato al más caro.
+   * Títulos ordenados por sueldo, del que menos paga al que más.
    *
-   * Va por título y no por ficha: Enfermería se imparte en veintidós
-   * instituciones y aquí es una sola fila, con el promedio entre ellas.
-   *
-   * Se exige un mínimo de matrícula porque el catálogo tiene títulos de
-   * una sola institución con un puñado de alumnos; ordenados por precio
-   * coparían los extremos sin representar nada.
+   * Solo aparecen los que tienen el dato: de 874 títulos del catálogo,
+   * mifuturo informa el ingreso de poco más de doscientos. Rellenar los
+   * demás con una estimación sería inventar un sueldo.
    */
-  get titulosPorArancel(): CarreraMercado[] {
-    const MINIMO_ALUMNOS = 50;
-
+  get titulosPorIngreso(): CarreraMercado[] {
     return this.mercado
       .filter(
         (c) =>
-          c.arancel > 0 &&
-          c.matriculados >= MINIMO_ALUMNOS &&
+          c.ingreso !== null &&
           (this.areaElegida === 'TODAS' || c.area === this.areaElegida)
       )
-      .sort((a, b) => a.arancel - b.arancel);
+      .sort((a, b) => (a.ingreso as number) - (b.ingreso as number));
   }
 
-  /** Ancho de barra, medido contra el título más caro de la selección. */
-  anchoTitulo(c: CarreraMercado): number {
-    const mayor = Math.max(...this.titulosPorArancel.map((x) => x.arancel), 1);
-    return (c.arancel / mayor) * 100;
+  /** Ancho de barra, medido contra el sueldo más alto de la selección. */
+  anchoIngreso(c: CarreraMercado): number {
+    const mayor = Math.max(
+      ...this.titulosPorIngreso.map((x) => x.ingreso as number),
+      1
+    );
+    return ((c.ingreso as number) / mayor) * 100;
   }
 
   /** Qué ranking se está mirando. */
@@ -696,47 +736,6 @@ export class AreasPage implements OnInit {
     return Math.round(n).toLocaleString('es-CL');
   }
 
-  /**
-   * Cómo se reparte el catálogo completo, en pocos bloques.
-   *
-   * Cinco áreas y el resto agrupado. No son diez porque esta figura se
-   * lee de un vistazo: pasadas seis partes, los bloques chicos quedan
-   * en astillas de dos píxeles donde no cabe ni el número, y nadie
-   * distingue una de otra. El detalle de las diez está en el gráfico de
-   * barras y en la tabla.
-   */
-  get reparto(): Array<{
-    nombre: string;
-    carreras: number;
-    parte: number;
-    indice: number;
-  }> {
-    if (!this.areas.length) return [];
-
-    const PRINCIPALES = 5;
-    const cabeza = this.areas.slice(0, PRINCIPALES);
-    const cola = this.areas.slice(PRINCIPALES);
-
-    const bloques = cabeza.map((a, i) => ({
-      nombre: a.nombre,
-      carreras: a.carreras,
-      parte: a.parteCatalogo,
-      indice: i,
-    }));
-
-    if (cola.length) {
-      const carreras = cola.reduce((s, a) => s + a.carreras, 0);
-      bloques.push({
-        nombre: `Otras ${cola.length} áreas`,
-        carreras,
-        parte: (carreras / (this.totalCarreras || 1)) * 100,
-        indice: PRINCIPALES,
-      });
-    }
-
-    return bloques;
-  }
-
   /** El área donde el estudiante guardó más carreras. */
   get areaFavorita(): AreaResumen | null {
     if (!this.totalFavoritos) return null;
@@ -744,23 +743,6 @@ export class AreasPage implements OnInit {
     return (
       [...this.areas].sort((a, b) => b.favoritos - a.favoritos)[0] ?? null
     );
-  }
-
-  /**
-   * Ancho de barra en por ciento de la pista.
-   *
-   * Se escala contra el área más grande, no contra 100: con la mayor en
-   * 38% todas las barras quedarían en el primer tercio y las chicas
-   * serían invisibles.
-   */
-  anchoCatalogo(a: AreaResumen): number {
-    const mayor = Math.max(...this.areas.map((x) => x.parteCatalogo), 1);
-    return (a.parteCatalogo / mayor) * 100;
-  }
-
-  anchoFavoritos(a: AreaResumen): number {
-    const mayor = Math.max(...this.areas.map((x) => x.parteFavoritos), 1);
-    return mayor ? (a.parteFavoritos / mayor) * 100 : 0;
   }
 
   /** Un decimal, y sin el cero de más: 38,0 % queda "38 %". */
@@ -771,34 +753,8 @@ export class AreasPage implements OnInit {
       : redondeado.toFixed(1).replace('.', ',')) + ' %';
   }
 
-  abrirArea(a: AreaResumen): void {
-    if (this.areaAbierta === a.nombre) {
-      this.cerrarArea();
-      return;
-    }
-
-    this.areaAbierta = a.nombre;
-    this.carrerasDelArea = this.todas
-      .filter(
-        (c) => (String(c.area_cineunesco ?? '').trim() || 'Sin área definida') === a.nombre
-      )
-      .sort((x, y) => String(x.carrera).localeCompare(String(y.carrera), 'es'));
-  }
-
-  cerrarArea(): void {
-    this.areaAbierta = null;
-    this.carrerasDelArea = [];
-  }
-
-  irACarreras(): void {
-    this.router.navigate(['/tabs/carreras']);
-  }
-
   trackPorArea(_: number, a: AreaResumen): string {
     return a.nombre;
   }
 
-  trackPorCarrera(_: number, c: CarreraDoc): string {
-    return c.id;
-  }
 }

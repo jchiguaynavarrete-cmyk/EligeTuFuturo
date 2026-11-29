@@ -72,7 +72,7 @@
           </p>
         </section>
 
-        <!-- ================= Las carreras del momento ================= -->
+        <!-- =============== Las carreras más solicitadas =============== -->
         <!--
           Cómo le va a cada carrera en el mercado, agrupando sus sedes:
           Enfermería se imparte en 22 instituciones y aquí cuenta como
@@ -83,7 +83,7 @@
           corazones, y lo primero sí representa al país.
         -->
         <section class="panel" *ngIf="rankingMercado.length">
-          <h2 class="titulo-panel">Las carreras del momento</h2>
+          <h2 class="titulo-panel">Las carreras más solicitadas</h2>
 
           <div class="selector" role="group" aria-label="Qué ranking mirar">
             <button
@@ -237,11 +237,11 @@
           una columna de 56 píxeles no hay forma de escribirlos.
         -->
         <section class="panel" *ngIf="mercado.length">
-          <h2 class="titulo-panel">Arancel por carrera</h2>
+          <h2 class="titulo-panel">Sueldo por carrera</h2>
           <p class="ayuda-panel">
-            Lo que <b>cuesta estudiar</b> cada mes, de la más barata a la
-            más cara. No es el sueldo de la carrera. Filtra por área para
-            comparar dentro de una misma categoría.
+            Lo que <b>gana al mes</b> quien ya se tituló, de la que menos
+            paga a la que más. Filtra por área para comparar dentro de una
+            misma categoría.
           </p>
 
           <div class="selector" role="group" aria-label="Filtrar por área">
@@ -257,179 +257,31 @@
           </div>
 
           <p class="conteo-titulos">
-            {{ titulosPorArancel.length }}
-            {{ titulosPorArancel.length === 1 ? 'carrera' : 'carreras' }}
+            {{ titulosPorIngreso.length }}
+            {{ titulosPorIngreso.length === 1 ? 'carrera' : 'carreras' }}
             <ng-container *ngIf="areaElegida !== 'TODAS'">en {{ areaElegida }}</ng-container>
           </p>
 
-          <ul class="grafico simple lista-titulos">
-            <li *ngFor="let c of titulosPorArancel; trackBy: trackPorNombre" class="fila-simple">
+          <ul class="grafico lista-titulos">
+            <li *ngFor="let c of titulosPorIngreso; trackBy: trackPorNombre" class="fila-simple">
               <span class="fila-nombre">
                 {{ legible(c.nombre) }}
                 <small *ngIf="areaElegida === 'TODAS'"> · {{ c.area }}</small>
               </span>
               <span class="barra">
-                <span class="relleno titulo" [style.width.%]="anchoTitulo(c)"></span>
-                <span class="dato">{{ mensual(c.arancel) }} <small>al mes</small></span>
+                <span class="relleno titulo" [style.width.%]="anchoIngreso(c)"></span>
+                <span class="dato">{{ pesos(c.ingreso || 0) }} <small>al mes</small></span>
               </span>
             </li>
           </ul>
 
           <p class="nota-fuente">
-            El arancel anual repartido en {{ CUOTAS_AL_ANIO }} cuotas, que
-            es lo habitual; cada institución define las suyas. Promedio
-            entre las instituciones que imparten cada carrera. Se dejan
-            fuera las que tienen menos de 50 alumnos de primer año, y 38
-            fichas cuyo arancel viene expresado en UF.
+            Ingreso mensual promedio de quienes ya se titularon, según la
+            sección Empleabilidad e Ingresos de mifuturo.cl (Mineduc). El
+            sitio lo publica como rango y acá se muestra el punto medio.
+            Solo aparecen las carreras de las que hay dato: del resto no
+            se estima nada.
           </p>
-        </section>
-
-        <!-- ===================== Cómo se reparte ===================== -->
-        <!--
-          Barra segmentada, no una torta.
-
-          Es la misma pregunta —cómo se divide un total— pero legible:
-          los bloques comparten un borde recto, así que comparar dos
-          tamaños es comparar dos alturas. En una torta hay que comparar
-          ángulos, que el ojo estima mucho peor, y con diez porciones las
-          chicas quedan en astillas sin espacio para su número.
-
-          Cinco áreas y el resto agrupado: pasadas seis partes la figura
-          deja de leerse de un vistazo.
-        -->
-        <section class="panel">
-          <h2 class="titulo-panel">Cómo se reparte el catálogo</h2>
-          <p class="ayuda-panel">
-            Las cinco áreas más grandes y el resto agrupado.
-          </p>
-
-          <div class="reparto">
-            <div class="columna" role="img"
-                 aria-label="Reparto del catálogo por área del conocimiento">
-              <span
-                *ngFor="let b of reparto"
-                class="bloque"
-                [attr.data-serie]="b.indice"
-                [style.flex-grow]="b.parte">
-                <!-- El número va dentro solo si el bloque da el ancho. -->
-                <span class="bloque-valor" *ngIf="b.parte >= 8">
-                  {{ porcentaje(b.parte) }}
-                </span>
-              </span>
-            </div>
-
-            <ul class="reparto-leyenda">
-              <li *ngFor="let b of reparto">
-                <span class="muestra" [attr.data-serie]="b.indice" aria-hidden="true"></span>
-                <span class="leyenda-nombre">{{ b.nombre }}</span>
-                <span class="leyenda-valor">
-                  {{ b.carreras }} · {{ porcentaje(b.parte) }}
-                </span>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <!-- ======================== El gráfico ======================== -->
-        <section class="panel">
-          <h2 class="titulo-panel">El catálogo por área</h2>
-          <p class="ayuda-panel">
-            Cuánto pesa cada área, y cuánto pesa en lo que tú guardaste.
-            Toca un área para ver sus carreras.
-          </p>
-
-          <!--
-            Leyenda siempre presente con dos series: el color nunca es el
-            único modo de distinguirlas, y además cada barra lleva su
-            valor escrito.
-          -->
-          <ul class="leyenda">
-            <li>
-              <span class="muestra catalogo" aria-hidden="true"></span>
-              Del catálogo
-            </li>
-            <li *ngIf="totalFavoritos">
-              <span class="muestra interes" aria-hidden="true"></span>
-              De lo que guardaste
-            </li>
-          </ul>
-
-          <ul class="grafico">
-            <li *ngFor="let a of areas; trackBy: trackPorArea" class="fila">
-              <button
-                type="button"
-                class="fila-boton"
-                [class.abierta]="areaAbierta === a.nombre"
-                [attr.aria-expanded]="areaAbierta === a.nombre"
-                (click)="abrirArea(a)">
-
-                <span class="fila-nombre">{{ a.nombre }}</span>
-
-                <span class="barras">
-                  <span class="barra">
-                    <span class="relleno catalogo" [style.width.%]="anchoCatalogo(a)"></span>
-                    <span class="dato">{{ a.carreras }} · {{ porcentaje(a.parteCatalogo) }}</span>
-                  </span>
-
-                  <span class="barra" *ngIf="totalFavoritos">
-                    <span class="relleno interes" [style.width.%]="anchoFavoritos(a)"></span>
-                    <span class="dato">
-                      <ng-container *ngIf="a.favoritos">
-                        {{ a.favoritos }} · {{ porcentaje(a.parteFavoritos) }}
-                      </ng-container>
-                      <ng-container *ngIf="!a.favoritos">sin guardadas</ng-container>
-                    </span>
-                  </span>
-                </span>
-              </button>
-
-              <!-- ---------- Detalle: todas las carreras del área ---------- -->
-              <div class="detalle" *ngIf="areaAbierta === a.nombre">
-                <p class="detalle-titulo">{{ a.nombre }}</p>
-
-                <ul class="lista-carreras">
-                  <li *ngFor="let c of carrerasDelArea; trackBy: trackPorCarrera">
-                    <span class="carrera-nombre">{{ legible(c.carrera) }}</span>
-                    <span class="carrera-institucion">
-                      {{ c.nombre_institucion }}
-                      <ng-container *ngIf="c.region_sede"> · {{ c.region_sede }}</ng-container>
-                    </span>
-                  </li>
-                </ul>
-
-                <button type="button" class="btn-buscar" (click)="irACarreras()">
-                  Buscar carreras con filtros
-                </button>
-              </div>
-            </li>
-          </ul>
-
-          <!--
-            La misma información en tabla. Obligatoria: el ámbar no llega
-            a 3:1 de contraste sobre el fondo claro, así que los valores
-            tienen que poder leerse sin depender del color.
-          -->
-          <details class="tabla">
-            <summary>Ver los números en una tabla</summary>
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Área</th>
-                  <th scope="col">Carreras</th>
-                  <th scope="col">Del catálogo</th>
-                  <th scope="col" *ngIf="totalFavoritos">Guardadas</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr *ngFor="let a of areas; trackBy: trackPorArea">
-                  <th scope="row">{{ a.nombre }}</th>
-                  <td>{{ a.carreras }}</td>
-                  <td>{{ porcentaje(a.parteCatalogo) }}</td>
-                  <td *ngIf="totalFavoritos">{{ a.favoritos }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </details>
         </section>
 
       </ng-container>
