@@ -70,26 +70,133 @@
  * Mismas medidas que el encabezado de Áreas, para que al cambiar de
  * pestaña el título no salte de tamaño ni de posición.
  */
+/*
+ * El mismo recuadro que la tarjeta del simulador en Carreras.
+ *
+ * El título iba suelto sobre la foto, y al llegar desde esa tarjeta —que
+ * sí tiene icono, borde morado y fondo difuminado— la pantalla parecía
+ * de otra aplicación. Ahora el destino se ve igual que el botón que
+ * lleva a él.
+ */
 .encabezado {
-  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+  padding: 20px 22px;
+
+  border-radius: 20px;
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  background:
+    linear-gradient(
+      100deg,
+      rgba(139, 92, 246, 0.24),
+      rgba(79, 124, 255, 0.16) 55%,
+      rgba(34, 211, 238, 0.12)
+    ),
+    rgba(var(--app-velo-rgb), 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  /*
+   * El resplandor se dibuja con dos sombras: una pegada al borde, que
+   * hace de halo, y otra abajo, que levanta la tarjeta del fondo. En
+   * reposo ambas están apagadas, así no distrae mientras se escriben
+   * los puntajes.
+   */
+  box-shadow: 0 0 0 rgba(139, 92, 246, 0), 0 10px 26px rgba(var(--app-sombra), 0.28);
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.encabezado:hover {
+  border-color: rgba(139, 92, 246, 0.85);
+  box-shadow: 0 0 26px rgba(139, 92, 246, 0.42), 0 18px 38px rgba(var(--app-sombra), 0.42);
+  transform: translateY(-2px);
+}
+
+.encabezado-icono {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--app-text-sobre-color);
+  background: linear-gradient(100deg, #8b5cf6, #4f7cff 55%, #22d3ee);
+  box-shadow: 0 10px 24px rgba(79, 124, 255, 0.38);
+
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+/* El icono es lo que más se enciende: es el que identifica la pantalla. */
+.encabezado:hover .encabezado-icono {
+  box-shadow: 0 0 22px rgba(79, 124, 255, 0.7), 0 14px 30px rgba(79, 124, 255, 0.5);
+  transform: scale(1.06);
+}
+
+/*
+ * Quien pidió menos movimiento conserva la luz, pero no el
+ * desplazamiento: el resplandor informa, el salto solo adorna.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .encabezado,
+  .encabezado-icono {
+    transition: none;
+  }
+
+  .encabezado:hover,
+  .encabezado:hover .encabezado-icono {
+    transform: none;
+  }
+}
+
+/* Sin puntero —teléfono o tablet— no hay nada que encender. */
+@media (hover: none) {
+  .encabezado:hover {
+    border-color: rgba(139, 92, 246, 0.45);
+    box-shadow: 0 0 0 rgba(139, 92, 246, 0), 0 10px 26px rgba(var(--app-sombra), 0.28);
+    transform: none;
+  }
+
+  .encabezado:hover .encabezado-icono {
+    box-shadow: 0 10px 24px rgba(79, 124, 255, 0.38);
+    transform: none;
+  }
+}
+
+.encabezado-texto {
+  flex: 1 1 220px;
+  min-width: 0;
 }
 
 .titulo {
-  margin: 0;
-  font-size: 27px;
+  margin: 0 0 4px;
+  font-size: 19px;
   font-weight: 800;
-  line-height: 1.15;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
   color: var(--app-text);
-  text-shadow: 0 3px 22px rgba(var(--app-sombra), 0.75);
 }
 
 .bajada {
-  margin: 7px 0 0;
-  max-width: 54ch;
+  margin: 0;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--app-text-muted);
-  text-shadow: 0 2px 14px rgba(var(--app-sombra), 0.7);
+  color: rgba(var(--app-ink), 0.78);
+}
+
+/* En pantalla angosta el icono se va arriba y el texto respira. */
+@media (max-width: 480px) {
+  .encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+  }
 }
 
 /* ------------------------------ Paneles ------------------------------ */
