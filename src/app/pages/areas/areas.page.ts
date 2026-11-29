@@ -413,9 +413,11 @@ export class AreasPage implements OnInit {
         ? v.aranceles.reduce((s, x) => s + x, 0) / v.aranceles.length
         : 0;
 
-      const semestres = v.semestres.length
-        ? v.semestres.reduce((s, x) => s + x, 0) / v.semestres.length
-        : 0;
+      // Duración más común entre las instituciones, no el promedio: una
+      // misma carrera dura 4 semestres en unas sedes y 5 en otras, y el
+      // promedio daba cifras que no existen (2,1 años). En empate gana la
+      // más larga, para no subestimar el costo total.
+      const semestres = this.duracionMasComun(v.semestres);
 
       const anios = semestres / 2;
 
@@ -617,6 +619,22 @@ export class AreasPage implements OnInit {
   /** "$64,7 millones" se lee mejor que "$64.731.904". */
   millones(n: number): string {
     return '$' + (n / 1e6).toFixed(1).replace('.', ',') + ' millones';
+  }
+
+  /** La duración (en semestres) que más se repite; 0 si no hay datos. */
+  private duracionMasComun(semestres: number[]): number {
+    const conteo = new Map<number, number>();
+    for (const s of semestres) conteo.set(s, (conteo.get(s) ?? 0) + 1);
+
+    let mejor = 0;
+    let veces = 0;
+    for (const [s, n] of conteo) {
+      if (n > veces || (n === veces && s > mejor)) {
+        mejor = s;
+        veces = n;
+      }
+    }
+    return mejor;
   }
 
   anios(n: number): string {
