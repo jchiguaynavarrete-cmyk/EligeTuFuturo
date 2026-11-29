@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -40,10 +40,29 @@ import {
     BotonTemaComponent,
   ],
 })
-export class AdminCargarCarrerasPage {
+export class AdminCargarCarrerasPage implements OnInit {
   private carga = inject(CargaCarrerasService);
   private toastCtrl = inject(ToastController);
   private alertCtrl = inject(AlertController);
+
+  /**
+   * El total se pide al entrar y se vuelve a pedir al volver.
+   *
+   * Sirve de referencia: se mira antes de cargar y después, y la
+   * diferencia dice si el lote llegó. Si falla, no se muestra un cero
+   * —que se leería como "el catálogo está vacío"— sino nada.
+   */
+  async ngOnInit(): Promise<void> {
+    await this.refrescarTotal();
+  }
+
+  ionViewWillEnter(): void {
+    void this.refrescarTotal();
+  }
+
+  private async refrescarTotal(): Promise<void> {
+    this.totalCatalogo = await this.carga.totalEnCatalogo().catch(() => null);
+  }
 
   /** En qué paso va: elegir, revisar o terminado. */
   paso: 'elegir' | 'revision' | 'subiendo' | 'listo' = 'elegir';

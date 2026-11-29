@@ -205,6 +205,72 @@
   }
 }
 
+/* ------------------------- Atajo al catálogo ------------------------- */
+/*
+ * Mismo aspecto que las opciones del panel de administración, para que
+ * se lea como lo que es: una puerta a otra pantalla, no un botón que
+ * hace algo aquí.
+ */
+.atajo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+
+  border-radius: 16px;
+  border: 1px solid rgba(var(--app-ink), 0.16);
+  background: rgba(var(--app-ink), 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.atajo:hover {
+  border-color: rgba(139, 92, 246, 0.7);
+  background: rgba(139, 92, 246, 0.1);
+  transform: translateY(-2px);
+}
+
+.atajo-icono {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--app-text);
+  background: rgba(var(--app-ink), 0.1);
+}
+
+.atajo-texto {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--app-text);
+  }
+
+  small {
+    font-size: 12.5px;
+    color: var(--app-text-muted);
+  }
+}
+
+.atajo-flecha {
+  flex-shrink: 0;
+  color: var(--app-text-muted);
+}
+
 /* ------------------------------ Cifras ------------------------------ */
 .cifras {
   display: grid;
@@ -364,8 +430,13 @@
   .btn-principal,
   .btn-secundario,
   .zona-archivo,
+  .atajo,
   .barra-relleno {
     transition: none;
+  }
+
+  .atajo:hover {
+    transform: none;
   }
 
   .btn-principal:hover:not(:disabled) {

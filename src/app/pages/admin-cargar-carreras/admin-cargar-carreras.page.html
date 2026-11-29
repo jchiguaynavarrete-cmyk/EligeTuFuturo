@@ -72,6 +72,38 @@
       </p>
     </section>
 
+    <!--
+      Atajo al catálogo, con el total a la vista.
+
+      Despues de subir un lote lo primero que uno quiere es comprobar que
+      llegó, y para eso había que salir, volver al panel y entrar a otra
+      pantalla. El número además sirve de referencia: se mira antes y
+      después de cargar.
+    -->
+    <a class="atajo" routerLink="/tabs/admin/carreras" *ngIf="paso === 'elegir'">
+      <span class="atajo-icono" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+      </span>
+
+      <span class="atajo-texto">
+        <strong>Ver las carreras del catálogo</strong>
+        <small *ngIf="totalCatalogo !== null">
+          {{ totalCatalogo }} carreras cargadas
+        </small>
+        <small *ngIf="totalCatalogo === null">Buscar, activar y desactivar</small>
+      </span>
+
+      <svg class="atajo-flecha" width="17" height="17" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </a>
+
     <!-- ======================= 2 · Revisión ======================= -->
     <ng-container *ngIf="paso === 'revision' && revision as r">
       <section class="panel">
