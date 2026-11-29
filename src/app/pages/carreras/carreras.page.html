@@ -157,7 +157,7 @@
 
     <!-- ============================ Lista ============================ -->
     <div class="lista">
-      <ion-accordion-group>
+      <ion-accordion-group (ionChange)="onCarreraAbierta($event)">
         <ion-accordion
           *ngFor="let carrera of paginaActualCarreras"
           [value]="carrera.codigo_carrera"

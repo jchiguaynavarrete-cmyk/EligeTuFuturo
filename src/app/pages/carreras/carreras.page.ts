@@ -22,6 +22,7 @@ import {
 
 import { CarrerasService, CarreraDoc } from '../../services/carreras.service';
 import { FavoritosService } from '../../services/favoritos.service';
+import { UsoService } from '../../services/uso.service';
 
 @Component({
   selector: 'app-carreras',
@@ -49,6 +50,7 @@ import { FavoritosService } from '../../services/favoritos.service';
 export class CarrerasPage implements OnInit {
   private carrerasService = inject(CarrerasService);
   private favoritosService = inject(FavoritosService);
+  private uso = inject(UsoService);
   private router = inject(Router);
 
   carreras: CarreraDoc[] = [];
@@ -163,6 +165,10 @@ export class CarrerasPage implements OnInit {
       this.carreras = items;
       this.filtradas = items;
       this.total = total;
+
+      // Se anota lo buscado, no lo filtrado: saber que alguien escribio
+      // "enfermeria" dice algo; saber que eligio la region Maule, no.
+      this.uso.registrarBusqueda(this.searchTerm);
     } catch (err) {
       console.error('Error cargando carreras:', err);
       this.carreras = [];
@@ -175,6 +181,20 @@ export class CarrerasPage implements OnInit {
 
   ordenar() {
     this.aplicarFiltros();
+  }
+
+  /**
+   * Alguien desplego una carrera para verle el detalle.
+   *
+   * El acordeon avisa con el codigo de la que quedo abierta, o con vacio
+   * al cerrarse; solo interesa lo primero.
+   */
+  onCarreraAbierta(evento: CustomEvent): void {
+    const codigo = (evento.detail as { value?: string } | null)?.value;
+    if (!codigo) return;
+
+    const carrera = this.carreras.find((c) => c.codigo_carrera === codigo);
+    if (carrera) this.uso.registrarVista(carrera);
   }
 
   limpiarFiltros() {
