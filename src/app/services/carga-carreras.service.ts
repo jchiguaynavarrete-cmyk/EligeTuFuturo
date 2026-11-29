@@ -34,7 +34,7 @@ export const COLUMNAS_CARRERA = [
  * partir del texto. Si llegan en el archivo hay que quitarlas: la base
  * rechaza la carga entera si se intenta escribirlas.
  */
-const CALCULADAS = ['id', 'arancel_num', 'duracion_num'];
+const CALCULADAS = ['id', 'arancel_num', 'duracion_num', 'creado_en'];
 
 export interface FilaCarrera {
   [columna: string]: string | boolean | null;
