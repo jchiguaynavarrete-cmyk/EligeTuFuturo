@@ -20,6 +20,7 @@ import {
   shieldCheckmark,
   calendarOutline,
   businessOutline,
+  pieChartOutline,
 } from 'ionicons/icons';
 
 import { AuthService } from '../services/auth.service';
@@ -77,6 +78,7 @@ export class TabsPage implements OnInit {
       'shield-checkmark': shieldCheckmark,
       'calendar-outline': calendarOutline,
       'business-outline': businessOutline,
+      'pie-chart-outline': pieChartOutline,
     });
   }
 

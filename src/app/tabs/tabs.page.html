@@ -25,6 +25,12 @@
       <ion-label>Carreras</ion-label>
     </ion-tab-button>
 
+    <!-- Áreas de mayor interés: el catálogo visto por área. -->
+    <ion-tab-button tab="areas" *ngIf="!esInstitucionSinPlan">
+      <ion-icon name="pie-chart-outline"></ion-icon>
+      <ion-label>Áreas</ion-label>
+    </ion-tab-button>
+
     <!-- El calendario PAES es información pública: lo ve cualquiera. -->
     <ion-tab-button tab="calendario">
       <ion-icon name="calendar-outline"></ion-icon>

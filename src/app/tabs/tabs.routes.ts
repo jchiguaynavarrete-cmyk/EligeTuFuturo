@@ -23,6 +23,13 @@ export const routes: Routes = [
             .then(m => m.CarrerasPage),
       },
       {
+        path: 'areas',
+        canActivate: [institucionPagadaGuard],
+        loadComponent: () =>
+          import('../pages/areas/areas.page')
+            .then(m => m.AreasPage),
+      },
+      {
         path: 'simulador',
         canActivate: [institucionPagadaGuard],
         loadComponent: () =>

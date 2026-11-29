@@ -1,0 +1,1274 @@
+/* =====================================================================
+   Áreas de mayor interés
+
+   Hereda el fondo y el velo de las pantallas de acceso: la foto fija
+   detrás, el contenido encima en paneles de vidrio. El velo oscurece el
+   centro, que es justo donde va todo lo que hay que leer.
+   ===================================================================== */
+
+.cabecera-limpia ion-toolbar {
+  --background: transparent;
+  --border-width: 0;
+  --color: var(--app-text);
+  --min-height: 44px;
+}
+
+.pantalla-areas {
+  --background: transparent;
+}
+
+.fondo {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+.velo {
+  position: absolute;
+  inset: 0;
+  background:
+    /* 1. Oscurece la franja central, detrás del contenido */
+    radial-gradient(
+      72% 62% at 50% 48%,
+      rgba(var(--app-velo-rgb), 0.93) 0%,
+      rgba(var(--app-velo-rgb), 0.8) 44%,
+      rgba(var(--app-velo-rgb), 0.42) 78%,
+      rgba(var(--app-velo-rgb), 0.28) 100%
+    ),
+    /* 2. Apaga la foto entera */
+    linear-gradient(
+      180deg,
+      rgba(var(--app-velo-rgb), 0.74) 0%,
+      rgba(var(--app-velo-rgb), 0.64) 38%,
+      rgba(var(--app-velo-rgb), 0.84) 100%
+    ),
+    /* 3. Devuelve el tinte de la marca por arriba */
+    radial-gradient(
+      90% 55% at 50% -10%,
+      rgba(139, 92, 246, 0.28) 0%,
+      rgba(79, 124, 255, 0.14) 46%,
+      rgba(var(--app-velo-rgb), 0) 76%
+    );
+}
+
+.lienzo {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 24px calc(40px + var(--ion-safe-area-bottom, 0px));
+}
+
+/* ---------------------------- Encabezado ---------------------------- */
+
+/* =====================================================================
+   COLORES DE LAS SERIES
+
+   Validados con el comprobador de paletas: banda de luminosidad, piso
+   de croma, separación para daltonismo y contraste contra la superficie.
+
+   El ámbar es distinto en cada modo a propósito. El claro no cabe en la
+   banda del fondo oscuro, así que en oscuro se usa un paso más abajo de
+   la misma rampa; no es un volteo automático.
+   ===================================================================== */
+:host {
+  --serie-catalogo: #4f7cff;
+  --serie-interes: #f59e0b;
+}
+
+:host-context(.ion-palette-dark) {
+  --serie-interes: #d97706;
+}
+
+/* ------------------------------ Encabezado ------------------------------ */
+.encabezado {
+  margin-bottom: 18px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--app-text);
+}
+
+.bajada {
+  margin: 7px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--app-text-muted);
+}
+
+/* ------------------------------ Paneles ------------------------------ */
+.panel {
+  margin-bottom: 16px;
+  padding: 18px 18px 20px;
+
+  border-radius: 20px;
+  border: 1px solid rgba(var(--app-ink), 0.14);
+  background: rgba(var(--app-ink), 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.titulo-panel {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--app-text);
+}
+
+.ayuda-panel {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--app-text-muted);
+}
+
+/* ------------------------------ Cifras ------------------------------ */
+/* ------------------------------ Leyenda ------------------------------ */
+.leyenda {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 14px;
+  padding: 0;
+
+  font-size: 12.5px;
+  font-weight: 600;
+  /* El texto lleva tinta de texto, nunca el color de la serie. */
+  color: var(--app-text-muted);
+}
+
+.leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.muestra {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.muestra.catalogo { background: var(--serie-catalogo); }
+.muestra.interes  { background: var(--serie-interes); }
+
+/* ------------------------------ Gráfico ------------------------------ */
+.grafico {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fila-boton {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  text-align: left;
+
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.fila-boton:hover {
+  background: rgba(var(--app-ink), 0.07);
+}
+
+.fila-boton.abierta {
+  border-color: rgba(var(--app-ink), 0.18);
+  background: rgba(var(--app-ink), 0.09);
+}
+
+.fila-boton:focus-visible {
+  outline: 2px solid var(--app-link);
+  outline-offset: 2px;
+}
+
+.fila-nombre {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.barras {
+  display: flex;
+  flex-direction: column;
+  /* Dos pixeles de superficie entre rellenos contiguos. */
+  gap: 2px;
+}
+
+.barra {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 18px;
+}
+
+/* La pista: el fondo contra el que se lee la barra. */
+.barra::before {
+  content: '';
+  position: absolute;
+  inset: 3px 0;
+  border-radius: 4px;
+  background: rgba(var(--app-ink), 0.07);
+}
+
+.relleno {
+  position: relative;
+  height: 12px;
+  min-width: 3px;
+  /* Extremo redondeado solo del lado del dato; el otro queda anclado. */
+  border-radius: 0 4px 4px 0;
+  transition: width 0.5s ease;
+}
+
+.relleno.catalogo { background: var(--serie-catalogo); }
+.relleno.interes  { background: var(--serie-interes); }
+
+/*
+  El valor escrito en cada barra.
+
+  No es decoracion: el ambar no alcanza 3:1 de contraste sobre el fondo
+  claro, y el comprobador exige que el dato se pueda leer sin depender
+  del color.
+*/
+.dato {
+  position: relative;
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--app-text-muted);
+}
+
+/* ------------------------------ Detalle ------------------------------ */
+.detalle {
+  margin: 4px 0 10px;
+  padding: 14px 14px 16px;
+
+  border-radius: 13px;
+  border: 1px solid rgba(var(--app-ink), 0.12);
+  background: rgba(var(--app-ink), 0.05);
+}
+
+.detalle-titulo {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.lista-carreras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.lista-carreras li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(var(--app-ink), 0.08);
+}
+
+.carrera-nombre {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--app-text);
+}
+
+.carrera-institucion {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--app-text-muted);
+}
+
+.btn-buscar {
+  margin-top: 13px;
+  padding: 10px 16px;
+
+  border-radius: 11px;
+  border: 1px solid rgba(var(--app-ink), 0.22);
+  background: rgba(var(--app-ink), 0.07);
+
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--app-text);
+  cursor: pointer;
+}
+
+.btn-buscar:hover {
+  background: rgba(79, 124, 255, 0.22);
+}
+
+/* ------------------------------ Tabla ------------------------------ */
+.tabla {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(var(--app-ink), 0.12);
+}
+
+.tabla summary {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--app-text-muted);
+  cursor: pointer;
+}
+
+.tabla table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.tabla th,
+.tabla td {
+  padding: 7px 8px;
+  text-align: left;
+  border-bottom: 1px solid rgba(var(--app-ink), 0.1);
+  color: var(--app-text);
+}
+
+.tabla thead th {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--app-text-muted);
+}
+
+.tabla tbody th {
+  font-weight: 600;
+}
+
+.tabla td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------ Estados ------------------------------ */
+.cargando {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 50px 0;
+  color: var(--app-text-muted);
+}
+
+.giro {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid rgba(var(--app-ink), 0.18);
+  border-top-color: var(--app-link);
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+.aviso-error {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--ion-color-danger);
+  background: rgba(235, 68, 90, 0.12);
+  color: var(--app-text);
+}
+
+/* ------------------------------ Angosto ------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .relleno { transition: none; }
+  .giro { animation: none; }
+}
+
+/* =====================================================================
+   REPARTO DEL CATALOGO · barra segmentada
+
+   Los seis colores salen del comprobador de paletas, en este orden
+   exacto: el orden importa porque la comprobacion de daltonismo mira
+   pares contiguos, y teal junto a rosado no se distinguia.
+
+   El violeta queda bajo 3:1 de contraste sobre el fondo oscuro, asi que
+   la leyenda lleva el nombre y el valor de cada bloque: el dato nunca
+   depende del color.
+   ===================================================================== */
+.reparto {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  /* Dos pixeles de superficie entre bloques contiguos. */
+  gap: 2px;
+
+  flex: 0 0 58px;
+  min-height: 260px;
+}
+
+.bloque {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4px;
+  border-radius: 3px;
+}
+
+/* Solo los extremos se redondean hacia afuera. */
+.bloque:first-child { border-radius: 8px 8px 3px 3px; }
+.bloque:last-child  { border-radius: 3px 3px 8px 8px; }
+
+.bloque-valor {
+  font-size: 11px;
+  font-weight: 800;
+  /* Blanco fijo: va encima de un color de serie, que no cambia con el
+     tema, asi que el texto tampoco debe cambiar. */
+  color: #ffffff;
+}
+
+.reparto-leyenda {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1 1 auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.reparto-leyenda li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font-size: 13px;
+}
+
+.reparto-leyenda .muestra {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+.leyenda-nombre {
+  flex: 1 1 auto;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--app-text);
+}
+
+.leyenda-valor {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text-muted);
+}
+
+/* ---------- Los seis colores, en el orden validado ---------- */
+[data-serie='0'] { background: #2563eb; }
+[data-serie='1'] { background: #d97706; }
+[data-serie='2'] { background: #0d9488; }
+[data-serie='3'] { background: #7c3aed; }
+[data-serie='4'] { background: #65a30d; }
+[data-serie='5'] { background: #db2777; }
+
+@media (max-width: 560px) {
+  .reparto {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* En angosto la barra se acuesta: ocupa el ancho y pierde altura. */
+  .columna {
+    flex: 0 0 46px;
+    flex-direction: row;
+    min-height: 46px;
+  }
+
+  .bloque:first-child { border-radius: 8px 3px 3px 8px; }
+  .bloque:last-child  { border-radius: 3px 8px 8px 3px; }
+}
+
+/* =====================================================================
+   CUPOS VACIOS Y ARANCEL
+
+   Dos graficos de una sola serie, asi que cada uno lleva un solo tono y
+   no necesita leyenda: el titulo dice que se esta midiendo.
+   ===================================================================== */
+:host {
+  --serie-ocupacion: #0d9488;
+}
+
+/* La cifra que abre la seccion: lo primero que se mira. */
+.dato-grande {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--app-text);
+}
+
+.dato-grande b {
+  display: block;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--app-text);
+}
+
+.dato-grande-pie {
+  display: block;
+  margin-top: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--app-text-muted);
+}
+
+/* Variante de una sola barra por fila, sin boton ni detalle. */
+.grafico.simple {
+  gap: 9px;
+}
+
+.fila-simple {
+  display: block;
+}
+
+.fila-simple .fila-nombre {
+  margin-bottom: 5px;
+}
+
+.relleno.ocupacion { background: var(--serie-ocupacion); }
+
+.nota-fuente {
+  margin: 13px 2px 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+}
+
+/* =====================================================================
+   TARJETA DESTACADA
+
+   Mismo patron que "Lo mas proximo" del Calendario: el titular arriba,
+   centrado, antes de cualquier grafico. Dos pantallas distintas que
+   responden lo mismo -que mire primero- se ven igual.
+   ===================================================================== */
+.destacado {
+  margin-bottom: 20px;
+  padding: 24px 26px;
+  text-align: center;
+
+  border-radius: 22px;
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  background:
+    linear-gradient(
+      100deg,
+      rgba(139, 92, 246, 0.26),
+      rgba(79, 124, 255, 0.18) 55%,
+      rgba(34, 211, 238, 0.14)
+    ),
+    rgba(var(--app-velo-rgb), 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.destacado-rotulo {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #c4b5fd;
+}
+
+.destacado-titulo {
+  margin: 0 0 10px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1.2;
+  color: var(--app-text);
+}
+
+.destacado-cuenta {
+  margin: 0 0 6px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--app-text);
+}
+
+.destacado-pie {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(var(--app-ink), 0.76);
+}
+
+/* Sin favoritos todavia: el morado seria una celebracion sin motivo. */
+.destacado.vacio {
+  border-color: rgba(var(--app-ink), 0.2);
+  background: rgba(var(--app-ink), 0.06);
+}
+
+.destacado.vacio .destacado-rotulo {
+  color: var(--app-text-muted);
+}
+
+/* =====================================================================
+   LAS CARRERAS DEL MOMENTO
+
+   Un ranking es una lista, no un grafico: los nombres son largos y lo
+   que importa es el orden y el valor, no comparar diez barras.
+   ===================================================================== */
+.selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 12px;
+}
+
+.selector-opcion {
+  padding: 8px 14px;
+
+  border-radius: 999px;
+  border: 1px solid rgba(var(--app-ink), 0.18);
+  background: rgba(var(--app-ink), 0.05);
+
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--app-text-muted);
+  cursor: pointer;
+
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.selector-opcion:hover {
+  background: rgba(var(--app-ink), 0.1);
+  color: var(--app-text);
+}
+
+.selector-opcion.activa {
+  border-color: rgba(79, 124, 255, 0.6);
+  background: rgba(79, 124, 255, 0.2);
+  color: var(--app-text);
+}
+
+.selector-opcion:focus-visible {
+  outline: 2px solid var(--app-link);
+  outline-offset: 2px;
+}
+
+.ranking {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: puesto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ranking li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+
+  border-radius: 11px;
+  background: rgba(var(--app-ink), 0.04);
+}
+
+/* Los tres primeros se separan del resto sin usar color solo. */
+.ranking li:nth-child(-n + 3) {
+  background: rgba(79, 124, 255, 0.12);
+}
+
+.puesto {
+  flex: 0 0 22px;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text-muted);
+}
+
+.ranking li:nth-child(-n + 3) .puesto {
+  color: var(--app-text);
+}
+
+.ranking-texto {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ranking-texto strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--app-text);
+}
+
+.ranking-texto small {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--app-text-muted);
+}
+
+.ranking-valor {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text);
+}
+
+@media (max-width: 560px) {
+  .ranking li {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .ranking-valor {
+    width: 100%;
+    padding-left: 34px;
+    font-size: 12.5px;
+  }
+}
+
+/* =====================================================================
+   TONOS DEL ARANCEL
+
+   Dos tonos y un eje gris neutro que marca el promedio nacional. El
+   gris no es un tercer color de serie: marca el cero, por eso no
+   compite con los otros dos.
+   ===================================================================== */
+:host {
+  --sobre-promedio: #d97706;
+  --bajo-promedio: #0d9488;
+}
+
+.muestra.sobre-promedio { background: var(--sobre-promedio); }
+.muestra.bajo-promedio  { background: var(--bajo-promedio); }
+
+/* =====================================================================
+   COLUMNAS DEL ARANCEL
+
+   Diez columnas de nombre largo no caben en una pantalla de telefono,
+   asi que la caja se desplaza de lado. Cada columna conserva su ancho
+   minimo en vez de encogerse hasta no poder leer su etiqueta.
+   ===================================================================== */
+.columnas-caja {
+  margin: 4px -4px 14px;
+  padding: 0 4px 4px;
+  overflow-x: auto;
+}
+
+.columnas {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 100%;
+  height: 300px;
+}
+
+.columna {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 56px;
+}
+
+.col-mitad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
+/* Arriba la barra se apoya en el eje: crece desde abajo hacia arriba. */
+.col-mitad.arriba {
+  justify-content: flex-end;
+}
+
+/* Abajo cuelga del eje. */
+.col-mitad.abajo {
+  justify-content: flex-start;
+}
+
+.col-barra {
+  width: 100%;
+  max-width: 34px;
+  min-height: 3px;
+}
+
+.col-barra.sobre {
+  border-radius: 5px 5px 0 0;
+  background: var(--sobre-promedio);
+}
+
+.col-barra.bajo {
+  border-radius: 0 0 5px 5px;
+  background: var(--bajo-promedio);
+}
+
+/* La linea del promedio: gris neutro, marca el cero. */
+.col-eje {
+  flex: 0 0 1px;
+  background: rgba(var(--app-ink), 0.34);
+}
+
+/*
+  El valor sobre cada columna.
+
+  Va en tinta de texto, no en el color de la serie, y existe porque los
+  dos tonos no alcanzan 3:1 de contraste: el numero tiene que poder
+  leerse sin depender del color.
+*/
+.col-valor {
+  padding: 0 2px 4px;
+  font-size: 9.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text-muted);
+}
+
+.col-mitad.abajo .col-valor {
+  padding: 4px 2px 0;
+}
+
+.col-nombre {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(var(--app-ink), 0.1);
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--app-text-muted);
+}
+
+@media (max-width: 560px) {
+  .columnas {
+    height: 260px;
+  }
+
+  .columna {
+    min-width: 62px;
+  }
+}
+
+/* =====================================================================
+   ARANCEL POR TITULO
+
+   Barras horizontales: los nombres de carrera son largos y en columnas
+   no habria donde escribirlos.
+   ===================================================================== */
+.conteo-titulos {
+  margin: 0 2px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--app-text-muted);
+}
+
+/* La lista puede traer cientos de titulos: se desplaza dentro del panel
+   en vez de estirar la pagina. */
+.lista-titulos {
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.lista-titulos .fila-nombre small {
+  font-weight: 500;
+  color: var(--app-text-muted);
+}
+
+.relleno.titulo {
+  background: var(--sobre-promedio);
+}
+
+/* El selector de area puede traer once botones: se envuelve en varias
+   lineas en vez de salirse del panel. */
+.selector {
+  max-height: 110px;
+  overflow-y: auto;
+}
+
+/* =====================================================================
+   LO QUE CUESTA TITULARSE
+
+   Dos barras que comparten escala: la comparacion entre tecnica y
+   profesional es el punto de la seccion.
+   ===================================================================== */
+.veredicto-costo {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(79, 124, 255, 0.4);
+  background: rgba(79, 124, 255, 0.12);
+
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--app-text);
+}
+
+/* ---------------- Los extremos ---------------- */
+.extremos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(var(--app-ink), 0.12);
+}
+
+.extremo h3 {
+  margin: 0 0 9px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--app-text-muted);
+}
+
+.extremo ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.extremo li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(var(--app-ink), 0.08);
+}
+
+.ext-nombre {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--app-text);
+}
+
+.ext-valor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: 0 0 auto;
+  gap: 1px;
+
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text);
+}
+
+.ext-valor small {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--app-text-muted);
+}
+
+@media (max-width: 560px) {
+  .extremos {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* =====================================================================
+   ROSCA · ALUMNOS POR TRAMO DE COSTO
+
+   Los tramos van de menos a mas caro, asi que el color es una escala
+   de un solo tono, de claro a oscuro: el tono comunica la magnitud.
+   Cinco colores distintos obligarian a mirar la leyenda para saber
+   cual tramo es mayor.
+
+   En oscuro la escala se corre hacia arriba: los pasos mas oscuros no
+   se despegarian del fondo del panel.
+   ===================================================================== */
+.rosca-caja {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 6px;
+}
+
+.rosca {
+  flex: 0 0 auto;
+  width: 190px;
+  height: 190px;
+}
+
+.porcion {
+  fill: none;
+  stroke-width: 30;
+  /* El extremo recto deja ver el hueco de 3 unidades entre porciones. */
+  stroke-linecap: butt;
+  transition: stroke-dasharray 0.5s ease;
+}
+
+.porcion[data-tramo='0'] { stroke: var(--tramo-0); }
+.porcion[data-tramo='1'] { stroke: var(--tramo-1); }
+.porcion[data-tramo='2'] { stroke: var(--tramo-2); }
+.porcion[data-tramo='3'] { stroke: var(--tramo-3); }
+.porcion[data-tramo='4'] { stroke: var(--tramo-4); }
+
+/* El centro de la rosca: el total que se esta repartiendo. */
+.rosca-cifra {
+  text-anchor: middle;
+  font-size: 25px;
+  font-weight: 800;
+  fill: var(--app-text);
+}
+
+.rosca-pie {
+  text-anchor: middle;
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--app-text-muted);
+}
+
+.rosca-leyenda {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1 1 auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.rosca-leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.rosca-leyenda .muestra {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.muestra[data-tramo='0'] { background: var(--tramo-0); }
+.muestra[data-tramo='1'] { background: var(--tramo-1); }
+.muestra[data-tramo='2'] { background: var(--tramo-2); }
+.muestra[data-tramo='3'] { background: var(--tramo-3); }
+.muestra[data-tramo='4'] { background: var(--tramo-4); }
+
+.rosca-leyenda .leyenda-valor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+}
+
+.rosca-leyenda .leyenda-valor small {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--app-text-muted);
+}
+
+@media (max-width: 560px) {
+  .rosca-caja {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .rosca {
+    width: 170px;
+    height: 170px;
+  }
+
+  .rosca-leyenda {
+    width: 100%;
+  }
+}
+
+/* =====================================================================
+   ROSCA · COLORES Y ENCENDIDO
+
+   Rampa secuencial de varios tonos: el matiz gira de violeta a ambar y
+   la claridad sube en cada paso. Cinco colores bien distintos y, a la
+   vez, ordenados: se ve cual tramo es mayor sin mirar la leyenda.
+
+   Cinco tonos saturados sueltos no servian: bajo daltonismo el rojo y
+   el verde se juntan y siempre quedaba un par indistinguible. La
+   claridad aporta la separacion que el matiz no alcanza a dar.
+   ===================================================================== */
+:host {
+  --tramo-0: #5b3a9e;
+  --tramo-1: #2563bb;
+  --tramo-2: #1a8f8a;
+  --tramo-3: #6aa531;
+  --tramo-4: #e0a21e;
+}
+
+.porcion {
+  cursor: pointer;
+  transition: stroke-width 0.2s ease, opacity 0.2s ease;
+}
+
+/* La porcion encendida engorda hacia afuera. */
+.porcion.encendida {
+  stroke-width: 40;
+}
+
+.porcion.apagada {
+  opacity: 0.3;
+}
+
+.porcion:hover {
+  stroke-width: 34;
+}
+
+/* ---------------- Leyenda, que tambien enciende ---------------- */
+.leyenda-boton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 9px;
+  text-align: left;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  color: var(--app-text);
+  cursor: pointer;
+
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.leyenda-boton:hover {
+  background: rgba(var(--app-ink), 0.07);
+}
+
+.leyenda-boton.encendida {
+  border-color: rgba(var(--app-ink), 0.22);
+  background: rgba(var(--app-ink), 0.1);
+}
+
+.leyenda-boton:focus-visible {
+  outline: 2px solid var(--app-link);
+  outline-offset: 2px;
+}
+
+.rosca-leyenda li {
+  display: block;
+  padding: 0;
+}
+
+/* ---------------- Detalle del tramo encendido ---------------- */
+.tramo-detalle {
+  margin-top: 16px;
+  padding: 14px 16px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(var(--app-ink), 0.14);
+  background: rgba(var(--app-ink), 0.05);
+}
+
+.tramo-detalle-titulo {
+  margin: 0 0 11px;
+  font-size: 13px;
+  color: var(--app-text-muted);
+}
+
+.tramo-detalle-titulo b {
+  color: var(--app-text);
+}
+
+.tramo-detalle ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tramo-detalle li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(var(--app-ink), 0.08);
+}
+
+.tramo-detalle li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porcion { transition: none; }
+}
