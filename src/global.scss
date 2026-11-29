@@ -197,6 +197,28 @@ ion-item.campo-valido {
   color: var(--ion-color-danger);
 }
 
+/*
+ * Aviso neutro bajo un campo, mientras se consulta algo.
+ *
+ * Ocupa el mismo lugar que el error y tiene su mismo tamaño, así que
+ * cuando el "Comprobando…" se convierte en un mensaje rojo nada salta.
+ */
+.campo-aviso {
+  display: block;
+  margin: 6px 4px 12px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--app-text-muted);
+}
+
+/* La salida que se ofrece junto a un error: "Ir a iniciar sesión". */
+.campo-salida {
+  display: block;
+  margin: -6px 4px 12px 4px;
+  font-size: 13px;
+}
+
 .etiqueta-opcional {
   margin-left: 6px;
   padding: 2px 7px;

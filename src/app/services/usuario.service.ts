@@ -79,19 +79,41 @@ export class UsuarioService {
   /**
    * Comprueba si un RUT ya está tomado.
    *
-   * Ya no hace falta la colección `rut_index`: la columna `rut_limpio`
-   * tiene una restricción `unique`, así que la base rechaza el duplicado
-   * aunque dos registros lleguen a la vez.
+   * Pregunta por una función de la base y no por la tabla. Leer
+   * `perfiles` directamente no servía: la política de RLS deja ver solo
+   * la fila propia, así que a quien todavía no tiene cuenta —es decir, a
+   * todo el que se está registrando— la consulta le respondía siempre
+   * "está libre". El duplicado aparecía recién al enviar, convertido en
+   * un error del servidor sin explicación.
+   *
+   * La base lo garantiza igual con la restricción `unique` de
+   * `rut_limpio` si dos registros llegaran a la vez.
    */
   async rutDisponible(rut: string): Promise<boolean> {
-    const { data, error } = await this.supabase
-      .from('perfiles')
-      .select('id')
-      .eq('rut_limpio', this.limpiarRut(rut))
-      .maybeSingle();
+    const { data, error } = await this.supabase.rpc('rut_tiene_cuenta', {
+      p_rut: this.limpiarRut(rut),
+    });
 
     if (error) throw error;
-    return !data;
+    return data !== true;
+  }
+
+  /**
+   * Comprueba si un correo ya tiene cuenta.
+   *
+   * Supabase no lo dice por su cuenta: `signUp` con un correo ya
+   * registrado responde como si todo hubiera salido bien y no envía
+   * ningún mensaje, para que nadie pueda averiguar quién está registrado.
+   * La consecuencia era que la persona quedaba esperando un correo que no
+   * iba a llegar.
+   */
+  async correoDisponible(email: string): Promise<boolean> {
+    const { data, error } = await this.supabase.rpc('correo_tiene_cuenta', {
+      p_email: (email || '').trim().toLowerCase(),
+    });
+
+    if (error) throw error;
+    return data !== true;
   }
 
   /**

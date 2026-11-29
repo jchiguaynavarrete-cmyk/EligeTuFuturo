@@ -161,10 +161,10 @@
           -->
           <div class="fila">
             <div class="campo">
-              <ion-item [class.campo-invalido]="rutError" [class.campo-valido]="rutSalido && rutValido">
+              <ion-item [class.campo-invalido]="rutError" [class.campo-valido]="rutConfirmado">
                 <ion-label position="stacked">
                   RUT
-                  <ion-text color="success" *ngIf="rutSalido && rutValido">✓</ion-text>
+                  <ion-text color="success" *ngIf="rutConfirmado">✓</ion-text>
                 </ion-label>
                 <ion-input
                   [(ngModel)]="rut"
@@ -172,6 +172,8 @@
                   placeholder="12.345.678-9"
                   inputmode="text"
                   autocomplete="off"
+                  autocorrect="off"
+                  spellcheck="false"
                   maxlength="12"
                   required
                   (ionInput)="onRutInput($event)"
@@ -180,6 +182,7 @@
               </ion-item>
 
               <p class="campo-error" *ngIf="rutError">{{ rutError }}</p>
+              <p class="campo-aviso" *ngIf="!rutError && revisandoRut">Comprobando…</p>
             </div>
 
             <div class="campo campo-fecha" [class.expandido]="mostrarCalendario">
@@ -256,10 +259,10 @@
 
       <div class="campos">
         <div class="campo">
-          <ion-item [class.campo-invalido]="correoError" [class.campo-valido]="correoSalido && correoValido">
+          <ion-item [class.campo-invalido]="correoError" [class.campo-valido]="correoConfirmado">
             <ion-label position="stacked">
               Correo electrónico
-              <ion-text color="success" *ngIf="correoSalido && correoValido">✓</ion-text>
+              <ion-text color="success" *ngIf="correoConfirmado">✓</ion-text>
             </ion-label>
             <ion-input
               [(ngModel)]="email"
@@ -267,12 +270,26 @@
               type="email"
               placeholder="tucorreo@ejemplo.cl"
               autocomplete="email"
+              inputmode="email"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              maxlength="254"
               required
+              (ionInput)="onCorreoInput()"
               (ionBlur)="onCorreoBlur()">
             </ion-input>
           </ion-item>
 
           <p class="campo-error" *ngIf="correoError">{{ correoError }}</p>
+          <p class="campo-aviso" *ngIf="!correoError && revisandoCorreo">Comprobando…</p>
+
+          <!-- Si ya existe, el camino está a un clic: no hay que volver atrás. -->
+          <p class="campo-salida" *ngIf="modo === 'register' && correoTomado">
+            <button type="button" class="enlace" (click)="cambiarModo()">
+              Ir a iniciar sesión
+            </button>
+          </p>
         </div>
 
         <!-- En registro las dos contraseñas van juntas; al entrar va sola -->
@@ -280,10 +297,17 @@
           <div class="campo">
             <ion-item>
               <ion-label position="stacked">Contraseña</ion-label>
+              <!--
+                autocomplete distinto según el modo: con "current-password"
+                el navegador ofrecía la contraseña guardada también al crear
+                la cuenta, y así la persona terminaba registrándose con una
+                clave que no eligió.
+              -->
               <ion-input
                 [(ngModel)]="password"
                 name="password"
                 type="password"
+                [autocomplete]="modo === 'register' ? 'new-password' : 'current-password'"
                 required
                 minlength="8"
                 maxlength="64"
@@ -293,12 +317,14 @@
           </div>
 
           <div class="campo" *ngIf="modo === 'register'">
-            <ion-item>
+            <ion-item [class.campo-invalido]="passwordConfirm && !passwordsMatch">
               <ion-label position="stacked">Repetir contraseña</ion-label>
               <ion-input
                 [(ngModel)]="passwordConfirm"
                 name="passwordConfirm"
                 type="password"
+                autocomplete="new-password"
+                maxlength="64"
                 required>
               </ion-input>
             </ion-item>

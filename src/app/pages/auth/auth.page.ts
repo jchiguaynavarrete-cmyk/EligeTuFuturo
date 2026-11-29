@@ -107,11 +107,50 @@ export class AuthPage implements OnInit {
    */
   rutSalido = false;
   correoSalido = false;
+  /** Se enciende al pulsar "Crear mi cuenta": revela también lo que nunca se tocó. */
+  intentoEnvio = false;
   nombreSalido: Record<CampoNombre, boolean> = {
     nombres: false,
     apellidoPaterno: false,
     apellidoMaterno: false,
   };
+
+  /*
+   * ¿El RUT o el correo ya tienen cuenta?
+   *
+   *   null  = todavía no se preguntó, o lo escrito aún no es válido
+   *   true  = ya existe
+   *   false = está libre
+   *
+   * Se pregunta al salir del campo, no al enviar: enterarse de que el
+   * correo ya estaba registrado después de llenar ocho campos es la peor
+   * forma de descubrirlo.
+   */
+  rutTomado: boolean | null = null;
+  correoTomado: boolean | null = null;
+  revisandoRut = false;
+  revisandoCorreo = false;
+
+  /**
+   * Identifica cada consulta para descartar las que vuelven tarde.
+   *
+   * Si alguien corrige el correo mientras la respuesta anterior viaja,
+   * esa respuesta llega después y contesta por un texto que ya cambió.
+   */
+  private consultaRut = 0;
+  private consultaCorreo = 0;
+
+  /*
+   * Freno local contra el ensayo de contraseñas.
+   *
+   * Supabase ya limita los intentos del lado del servidor, pero lo hace
+   * en silencio y bastante más arriba. Esto corta antes, en el navegador
+   * que está probando, y deja dicho cuánto falta.
+   */
+  private intentosFallidos = 0;
+  private bloqueadoHasta = 0;
+  private readonly intentosAntesDeFrenar = 5;
+  private readonly esperaTrasFallos = 60_000;
 
   /** Límites del calendario: ni fechas futuras ni más de 100 años atrás. */
   readonly fechaMaxima = new Date().toISOString().split('T')[0];
@@ -383,9 +422,14 @@ export class AuthPage implements OnInit {
     this.rut = formateado;
 
     // Igual que en el nombre: al escribir se oculta el resultado
-    // hasta volver a salir del campo.
+    // hasta volver a salir del campo. (Antes esta línea apagaba también
+    // `correoSalido`, y escribir el RUT borraba el error del correo.)
     this.rutSalido = false;
-    this.correoSalido = false;
+
+    // Lo que se supiera del RUT anterior ya no vale, y la consulta en
+    // curso queda descartada al cambiar el número de turno.
+    this.rutTomado = null;
+    this.consultaRut++;
 
     // ion-input mantiene su propio valor interno; si lo que escribieron
     // trae caracteres descartados hay que devolverle el texto corregido.
@@ -398,6 +442,40 @@ export class AuthPage implements OnInit {
   onRutBlur() {
     this.rut = this.formatearRut(this.rut);
     this.rutSalido = true;
+    this.revisarRutEnLaBase();
+  }
+
+  /**
+   * Pregunta a la base si el RUT ya tiene cuenta.
+   *
+   * Solo en registro y solo si el RUT es válido: no tiene sentido ir al
+   * servidor por un número que ni siquiera pasa el dígito verificador.
+   */
+  private async revisarRutEnLaBase(): Promise<void> {
+    if (this.modo !== 'register' || !this.rutValido) {
+      this.rutTomado = null;
+      return;
+    }
+
+    const consulta = ++this.consultaRut;
+    const rutConsultado = this.rut;
+    this.revisandoRut = true;
+
+    try {
+      const libre = await this.usuarioService.rutDisponible(rutConsultado);
+
+      // Llegó tarde: el texto ya es otro.
+      if (consulta !== this.consultaRut) return;
+
+      this.rutTomado = !libre;
+    } catch (err) {
+      // Sin respuesta no se inventa nada: se deja pasar y la restricción
+      // `unique` de la base sigue impidiendo el duplicado al registrar.
+      console.error('No se pudo comprobar el RUT', err);
+      if (consulta === this.consultaRut) this.rutTomado = null;
+    } finally {
+      if (consulta === this.consultaRut) this.revisandoRut = false;
+    }
   }
 
   private validarRut(rut: string): boolean {
@@ -424,15 +502,68 @@ export class AuthPage implements OnInit {
     const limpio = this.limpiarRut(this.rut);
     if (!limpio) return 'Ingresa tu RUT.';
 
-    return this.rutValido ? '' : 'RUT inválido.';
+    if (!this.rutValido) return 'RUT inválido.';
+
+    if (this.rutTomado) {
+      return 'Este RUT ya tiene una cuenta. Inicia sesión o recupera tu contraseña.';
+    }
+
+    return '';
+  }
+
+  /** El ✓ verde: válido, libre y ya comprobado. */
+  get rutConfirmado(): boolean {
+    return this.rutSalido && this.rutValido && this.rutTomado === false;
   }
 
   onCorreoBlur() {
+    // Se normaliza antes de comprobar nada: con espacios al pegarlo o en
+    // mayúsculas, el mismo correo parecería dos distintos.
+    this.email = (this.email || '').trim().toLowerCase();
     this.correoSalido = true;
+    this.revisarCorreoEnLaBase();
+  }
+
+  onCorreoInput() {
+    this.correoSalido = false;
+    this.correoTomado = null;
+    this.consultaCorreo++;
+  }
+
+  /** Pregunta a la base si el correo ya tiene cuenta. */
+  private async revisarCorreoEnLaBase(): Promise<void> {
+    if (this.modo !== 'register' || !this.correoValido) {
+      this.correoTomado = null;
+      return;
+    }
+
+    const consulta = ++this.consultaCorreo;
+    const correoConsultado = this.email;
+    this.revisandoCorreo = true;
+
+    try {
+      const libre = await this.usuarioService.correoDisponible(correoConsultado);
+
+      if (consulta !== this.consultaCorreo) return;
+
+      this.correoTomado = !libre;
+    } catch (err) {
+      console.error('No se pudo comprobar el correo', err);
+      if (consulta === this.consultaCorreo) this.correoTomado = null;
+    } finally {
+      if (consulta === this.consultaCorreo) this.revisandoCorreo = false;
+    }
   }
 
   get correoValido(): boolean {
     return this.esEmailValido(this.email);
+  }
+
+  /** El ✓ verde del correo: en registro exige además saberlo libre. */
+  get correoConfirmado(): boolean {
+    if (!this.correoSalido || !this.correoValido) return false;
+    if (this.modo !== 'register') return true;
+    return this.correoTomado === false;
   }
 
   /**
@@ -448,9 +579,15 @@ export class AuthPage implements OnInit {
 
     if (!this.email.trim()) return 'Ingresa tu correo.';
 
-    return this.correoValido
-      ? ''
-      : 'Revisa el correo: debe tener un @ y un punto, como nombre@colegio.cl';
+    if (!this.correoValido) {
+      return 'Revisa el correo: debe tener un @ y un punto, como nombre@colegio.cl';
+    }
+
+    if (this.modo === 'register' && this.correoTomado) {
+      return 'Este correo ya tiene una cuenta. Inicia sesión con él.';
+    }
+
+    return '';
   }
 
   /** Dígito verificador que corresponde a un cuerpo dado (módulo 11). */
@@ -525,7 +662,11 @@ export class AuthPage implements OnInit {
   }
 
   get fechaError(): string {
-    if (!this.fechaNacimientoStr) return '';
+    // Sin fecha no hay nada que revisar, pero al enviar sí hay que decirlo:
+    // antes el botón se quedaba apagado sin explicar por qué.
+    if (!this.fechaNacimientoStr) {
+      return this.intentoEnvio ? 'Elige tu fecha de nacimiento.' : '';
+    }
 
     const edad = this.edad;
     if (edad === null) return 'Fecha inválida.';
@@ -615,6 +756,13 @@ export class AuthPage implements OnInit {
 
     if (!this.validarRut(this.rut)) return false;
 
+    // Ya existen: no se deja enviar.
+    if (this.rutTomado || this.correoTomado) return false;
+
+    // Mientras la base responde, el botón espera. Son décimas de segundo
+    // y evitan enviar justo antes de recibir un "ya existe".
+    if (this.revisandoRut || this.revisandoCorreo) return false;
+
     const pass = this.validarPasswordFinal(this.password);
     if (!pass.ok) return false;
 
@@ -651,13 +799,49 @@ export class AuthPage implements OnInit {
     localStorage.removeItem('pending_registro');
   }
 
+  /** Segundos que faltan para poder reintentar, o 0 si no hay freno activo. */
+  get segundosBloqueado(): number {
+    const resto = this.bloqueadoHasta - Date.now();
+    return resto > 0 ? Math.ceil(resto / 1000) : 0;
+  }
+
   async enviar() {
+    // El correo se normaliza siempre, también si nunca se salió del campo
+    // (autocompletar del navegador y enter directo no disparan el blur).
+    this.email = (this.email || '').trim().toLowerCase();
+
+    if (this.modo === 'login' && this.segundosBloqueado > 0) {
+      await this.mostrarToast(
+        `Demasiados intentos fallidos. Espera ${this.segundosBloqueado} segundos.`,
+        4000
+      );
+      return;
+    }
+
     const loading = await this.loadingCtrl.create({ message: 'Procesando...' });
     await loading.present();
 
     try {
       if (this.modo === 'login') {
-        await this.authService.login(this.email, this.password);
+        if (!this.esEmailValido(this.email)) {
+          this.correoSalido = true;
+          await this.mostrarToast('Escribe un correo válido.');
+          return;
+        }
+        if (!this.password) {
+          await this.mostrarToast('Escribe tu contraseña.');
+          return;
+        }
+
+        try {
+          await this.authService.login(this.email, this.password);
+        } catch (err) {
+          this.anotarFalloDeLogin();
+          throw err;
+        }
+
+        this.intentosFallidos = 0;
+        this.bloqueadoHasta = 0;
         await this.authService.recargarUsuario();
 
         if (!this.authService.correoVerificado()) {
@@ -680,6 +864,7 @@ export class AuthPage implements OnInit {
       // REGISTER
       this.showPasswordRules = true;
       // Al enviar se revelan todos los resultados de una vez.
+      this.intentoEnvio = true;
       this.rutSalido = true;
       this.correoSalido = true;
       (['nombres', 'apellidoPaterno', 'apellidoMaterno'] as CampoNombre[]).forEach((c) => {
@@ -722,12 +907,34 @@ export class AuthPage implements OnInit {
         return;
       }
 
-      // El RUT se comprueba antes para dar un mensaje claro; la base lo
-      // garantiza igual con una restricción unique si dos registros
-      // llegaran a la vez.
-      const rutLibre = await this.usuarioService.rutDisponible(this.rut);
+      /*
+       * Última comprobación antes de crear la cuenta.
+       *
+       * El formulario ya avisó al salir de cada campo, pero entre ese
+       * momento y este pudo registrarse otra persona con el mismo RUT, y
+       * quien llegó por autocompletar quizá nunca salió del campo. Las dos
+       * consultas van juntas para no sumar esperas.
+       *
+       * Si la base no responde se sigue adelante: la restricción `unique`
+       * de `rut_limpio` y el propio Supabase impiden el duplicado igual.
+       */
+      const [rutLibre, correoLibre] = await Promise.all([
+        this.usuarioService.rutDisponible(this.rut).catch(() => true),
+        this.usuarioService.correoDisponible(this.email).catch(() => true),
+      ]);
+
       if (!rutLibre) {
-        await this.mostrarToast('Este RUT ya está registrado.');
+        this.rutTomado = true;
+        await this.mostrarToast(
+          'Este RUT ya tiene una cuenta. Inicia sesión o recupera tu contraseña.',
+          4000
+        );
+        return;
+      }
+
+      if (!correoLibre) {
+        this.correoTomado = true;
+        await this.mostrarToast('Este correo ya tiene una cuenta. Inicia sesión con él.', 4000);
         return;
       }
 
@@ -757,6 +964,23 @@ export class AuthPage implements OnInit {
       this.mostrarToast(mensaje);
     } finally {
       loading.dismiss();
+    }
+  }
+
+  /**
+   * Cuenta un intento fallido y frena tras varios seguidos.
+   *
+   * El contador vive solo en esta pantalla: recargar la página lo borra.
+   * No pretende ser una defensa de verdad —esa la pone Supabase en el
+   * servidor— sino cortar el ensayo manual de contraseñas y avisar que
+   * algo va mal antes del quinto intento a ciegas.
+   */
+  private anotarFalloDeLogin(): void {
+    this.intentosFallidos++;
+
+    if (this.intentosFallidos >= this.intentosAntesDeFrenar) {
+      this.bloqueadoHasta = Date.now() + this.esperaTrasFallos;
+      this.intentosFallidos = 0;
     }
   }
 
@@ -943,8 +1167,15 @@ export class AuthPage implements OnInit {
     this.modo = this.modo === 'login' ? 'register' : 'login';
     this.passwordConfirm = '';
     this.showPasswordRules = false;
+    this.intentoEnvio = false;
     this.rutSalido = false;
     this.correoSalido = false;
+    this.rutTomado = null;
+    this.correoTomado = null;
+    this.revisandoRut = false;
+    this.revisandoCorreo = false;
+    this.consultaRut++;
+    this.consultaCorreo++;
     (['nombres', 'apellidoPaterno', 'apellidoMaterno'] as CampoNombre[]).forEach((c) => {
       this.nombreSalido[c] = false;
     });
