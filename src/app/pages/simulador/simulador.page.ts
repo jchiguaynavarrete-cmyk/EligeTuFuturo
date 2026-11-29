@@ -392,6 +392,17 @@ export class SimuladorPage implements OnInit {
     return n >= NOTA_MINIMA && n <= NOTA_MAXIMA;
   }
 
+  /**
+   * Dos escalas conviven en la misma casilla.
+   *
+   * Hasta 7,0 lo escrito es un promedio de notas; de 100 en adelante ya
+   * es un puntaje. Nada cae en medio: entre 7,01 y 99 no existe ni una
+   * nota ni un puntaje válido, y ahí se avisa en vez de adivinar.
+   */
+  private esPuntaje(n: number): boolean {
+    return n >= this.PAES_MIN && n <= this.PAES_MAX;
+  }
+
   onNemInput(): void {
     const n = this.interpretarNumero(this.nemTexto);
 
@@ -402,32 +413,31 @@ export class SimuladorPage implements OnInit {
       return;
     }
 
-    if (n > NOTA_MAXIMA) {
-      this.mensajesRango['notasEm'] = `La nota máxima es ${this.notaComoTexto(NOTA_MAXIMA)}.`;
+    // Mientras se escribe "626" se pasa por "6", "62"... Por eso un valor
+    // a medio camino no se marca como error todavía: el aviso llega al
+    // salir del campo, cuando ya terminó de escribir.
+    if (this.esPromedio(n)) {
+      this.mensajesRango['notasEm'] = '';
+      this.aplicarNota(n);
       return;
     }
 
-    if (n < NOTA_MINIMA) {
-      // Bajo 4,0 no hay puntaje que asignar: con ese promedio no se
-      // egresa. Se avisa en vez de inventar un valor.
-      this.mensajesRango['notasEm'] =
-        `Con menos de ${this.notaComoTexto(NOTA_MINIMA)} no hay puntaje NEM.`;
-      this.puntajes.notasEm = null;
-      this.notaOriginalNem = null;
+    if (this.esPuntaje(n)) {
+      this.mensajesRango['notasEm'] = '';
+      this.aplicarPuntaje(n);
       return;
     }
 
     this.mensajesRango['notasEm'] = '';
-    this.aplicarNota(n);
   }
 
   /**
-   * Al salir del campo se acota a la escala chilena de notas.
+   * Al salir del campo, el promedio se convierte y queda el puntaje.
    *
-   * El promedio queda a la vista tal como lo escribió la persona; el
-   * puntaje equivalente vive por dentro. Antes el campo mostraba el
-   * puntaje convertido, pero si la casilla solo admite hasta 7,0 no
-   * puede quedar un 742 escrito en ella.
+   * La casilla pide la nota porque es lo que el estudiante sabe de
+   * memoria, pero lo que después se pondera en cada carrera es el
+   * puntaje. Dejarlo en 6,0 hacía creer que ese 6,0 era lo que entraba
+   * al cálculo.
    */
   normalizarNem(): void {
     const n = this.interpretarNumero(this.nemTexto);
@@ -440,24 +450,50 @@ export class SimuladorPage implements OnInit {
       return;
     }
 
-    if (n > NOTA_MAXIMA) {
-      this.nemTexto = this.notaComoTexto(NOTA_MAXIMA);
+    if (this.esPromedio(n)) {
+      this.aplicarNota(n);
+      this.nemTexto = String(this.puntajes.notasEm ?? '');
       this.mensajesRango['notasEm'] = '';
-      this.aplicarNota(NOTA_MAXIMA);
       return;
     }
 
-    if (n < NOTA_MINIMA) {
+    // Ya venía en puntos: se deja tal cual, solo redondeado.
+    if (this.esPuntaje(n)) {
+      this.aplicarPuntaje(n);
+      this.nemTexto = String(this.puntajes.notasEm ?? '');
+      this.mensajesRango['notasEm'] = '';
+      return;
+    }
+
+    // Una nota sobre 7,0 se acota; el resto no es ni nota ni puntaje.
+    if (n > NOTA_MAXIMA && n < this.PAES_MIN) {
       this.puntajes.notasEm = null;
       this.notaOriginalNem = null;
       this.mensajesRango['notasEm'] =
-        `Con menos de ${this.notaComoTexto(NOTA_MINIMA)} no hay puntaje NEM.`;
+        `Escribe tu promedio (${this.notaComoTexto(NOTA_MINIMA)} a ` +
+        `${this.notaComoTexto(NOTA_MAXIMA)}) o tu puntaje (${this.PAES_MIN} a ${this.PAES_MAX}).`;
       return;
     }
 
-    this.nemTexto = this.notaComoTexto(n);
-    this.mensajesRango['notasEm'] = '';
-    this.aplicarNota(n);
+    if (n > this.PAES_MAX) {
+      this.aplicarPuntaje(this.PAES_MAX);
+      this.nemTexto = String(this.PAES_MAX);
+      this.mensajesRango['notasEm'] = '';
+      return;
+    }
+
+    // Bajo 4,0 la tabla del DEMRE no asigna puntaje: con ese promedio no
+    // se egresa de la enseñanza media.
+    this.puntajes.notasEm = null;
+    this.notaOriginalNem = null;
+    this.mensajesRango['notasEm'] =
+      `Con menos de ${this.notaComoTexto(NOTA_MINIMA)} no hay puntaje NEM.`;
+  }
+
+  /** Guarda un puntaje escrito directamente, sin conversión de por medio. */
+  private aplicarPuntaje(puntaje: number): void {
+    this.notaOriginalNem = null;
+    this.puntajes.notasEm = Math.round(puntaje);
   }
 
   /** Guarda el promedio y su puntaje equivalente. */
@@ -629,9 +665,17 @@ export class SimuladorPage implements OnInit {
   }
 
   /** Si cambia la modalidad, el puntaje equivalente se recalcula. */
+  /**
+   * Cada modalidad tiene su propia tabla, así que el mismo promedio da
+   * un puntaje distinto. Se rehace la conversión con la nota guardada y
+   * se actualiza también lo que se ve en la casilla: si no, quedaba el
+   * puntaje de la modalidad anterior escrito en pantalla.
+   */
   onCambioModalidadNem(): void {
     if (this.notaOriginalNem == null) return;
+
     this.aplicarNota(this.notaOriginalNem);
+    this.nemTexto = String(this.puntajes.notasEm ?? '');
   }
 
 

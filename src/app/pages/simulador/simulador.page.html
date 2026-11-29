@@ -78,8 +78,9 @@
           queda como red de seguridad.
         -->
         <p class="ayuda-panel ayuda-notas">
-          En <b>NEM</b> escribe tu promedio de notas, de 4,0 a 7,0: nosotros
-          lo convertimos a puntaje con la tabla oficial del DEMRE.
+          En <b>NEM</b> escribe tu promedio de notas, de 4,0 a 7,0: lo
+          convertimos con la tabla oficial del DEMRE y la casilla queda con
+          tu puntaje. Si ya lo sabes, escríbelo directo en puntos.
           <b>Ranking</b> compara tus notas con las de las generaciones
           anteriores de tu mismo colegio, nunca es menor que tu NEM, y ese
           sí va en puntos.
@@ -176,11 +177,11 @@
             Llegaba un 6 pelado y convertía a 713 en vez de 742.
           -->
           <label class="campo" [class.malo]="mensajesRango.notasEm">
-            <span class="campo-nombre">NEM <small>promedio de notas</small></span>
+            <span class="campo-nombre">NEM <small>nota o puntaje</small></span>
             <ion-input
               type="text"
               inputmode="decimal"
-              placeholder="0,0"
+              placeholder="6,0"
               [(ngModel)]="nemTexto"
               (ionInput)="onNemInput()"
               (ionBlur)="normalizarNem()">
