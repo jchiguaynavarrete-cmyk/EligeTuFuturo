@@ -38,29 +38,41 @@ const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
  */
 function interpretarIngreso(texto) {
   const limpio = String(texto ?? '').toLowerCase();
-  if (!limpio || limpio.includes('sin informaci')) return null;
+  if (!limpio || limpio.includes('s/i') || limpio.includes('sin informaci')) return null;
 
-  // Cada monto del rango: "$1 millón 900 mil", "$2 millones", "$850 mil"
+  /*
+   * Tres formas de escribir un monto, y el orden importa:
+   *
+   *   "$1 millón 900 mil"  millones, con miles opcionales
+   *   "$800 mil"           solo miles
+   *   "$1.850.000"         el número tal cual
+   *
+   * Si se prueba primero la forma suelta, "$800 mil" se lee como 800
+   * pesos: el "mil" queda afuera del calce y el monto sale mil veces
+   * más chico.
+   */
+  const re =
+    /\$\s*([\d.]+)\s*(?:millones|mill[oó]n)(?:\s*([\d.]+)\s*mil)?|\$\s*([\d.]+)\s*mil|\$\s*([\d.]+)/g;
+
+  const aEntero = (t) => Number(String(t).replace(/\./g, ''));
   const montos = [];
-  const re = /\$\s*([\d.]+)\s*(millones|millón|millon)?(?:\s*([\d.]+)\s*mil)?|\$\s*([\d.]+)\s*mil/g;
 
   let m;
   while ((m = re.exec(limpio)) !== null) {
-    if (m[4]) {
-      montos.push(Number(m[4].replace(/\./g, '')) * 1000);
-      continue;
+    if (m[1] !== undefined) {
+      let v = aEntero(m[1]) * 1e6;
+      if (m[2] !== undefined) v += aEntero(m[2]) * 1000;
+      montos.push(v);
+    } else if (m[3] !== undefined) {
+      montos.push(aEntero(m[3]) * 1000);
+    } else if (m[4] !== undefined) {
+      montos.push(aEntero(m[4]));
     }
-
-    const entero = Number(String(m[1]).replace(/\./g, ''));
-    if (!isFinite(entero)) continue;
-
-    let valor = m[2] ? entero * 1e6 : entero;
-    if (m[3]) valor += Number(m[3].replace(/\./g, '')) * 1000;
-    montos.push(valor);
   }
 
   if (!montos.length) return null;
 
+  // "De X a Y" da el punto medio; "Sobre X" deja X.
   const suma = montos.reduce((s, x) => s + x, 0);
   return Math.round(suma / montos.length);
 }

@@ -26,6 +26,20 @@ const CONECTORES = new Set([
  * duda no se toca: inventar una tilde es peor que no ponerla.
  */
 const CON_TILDE: Record<string, string> = {
+  ejecucion: 'ejecución', autotronica: 'autotrónica',
+  basico: 'básico', cosmetologia: 'cosmetología',
+  robotica: 'robótica', instrumentacion: 'instrumentación',
+  titulacion: 'titulación', publico: 'público',
+  quirurgica: 'quirúrgica', innovacion: 'innovación',
+  domotica: 'domótica', telematica: 'telemática',
+  biotecnologia: 'biotecnología', metrologia: 'metrología',
+  hidrologia: 'hidrología', oceanografia: 'oceanografía',
+  cartografia: 'cartografía', museologia: 'museología',
+  bibliotecologia: 'bibliotecología', arqueologia: 'arqueología',
+  antropologia: 'antropología', fisioterapia: 'fisioterapia',
+  logopedia: 'logopedia', ortodoncia: 'ortodoncia',
+  cinematografica: 'cinematográfica', escenica: 'escénica',
+  escenicas: 'escénicas', linguistica: 'lingüística',
   mencion: 'mención', gestion: 'gestión', ingles: 'inglés',
   frances: 'francés', aleman: 'alemán', television: 'televisión',
   actuacion: 'actuación', fotografia: 'fotografía',

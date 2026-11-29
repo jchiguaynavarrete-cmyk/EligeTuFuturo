@@ -5,6 +5,7 @@ import { provideRouter, withPreloading, PreloadAllModules } from '@angular/route
 import { RouteReuseStrategy } from '@angular/router';
 import { IonicRouteStrategy } from '@ionic/angular';
 import { provideIonicAngular } from '@ionic/angular/standalone';
+import { provideHttpClient } from '@angular/common/http';
 
 import { routes } from './app.routes';
 
@@ -22,6 +23,9 @@ export const appConfig: ApplicationConfig = {
     { provide: LOCALE_ID, useValue: 'es-CL' },
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     provideIonicAngular(),
+
+    /* Para leer los archivos de datos de /assets, como los ingresos. */
+    provideHttpClient(),
 
     provideRouter(routes, withPreloading(PreloadAllModules)),
   ],
