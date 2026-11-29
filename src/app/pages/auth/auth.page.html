@@ -373,6 +373,32 @@
         </div>
       </div>
 
+      <!--
+        Declaración de veracidad.
+
+        La app comprueba que el RUT sea válido y que no esté repetido, pero
+        no puede saber de quién es: eso solo lo sabe el Registro Civil. Lo
+        que sí corresponde es que quien se registra lo afirme, y que quede
+        escrito que usar el RUT de otra persona no es un descuido.
+      -->
+      <label class="declaracion" *ngIf="modo === 'register'">
+        <ion-checkbox
+          [(ngModel)]="declaraDatosPropios"
+          name="declaraDatosPropios"
+          labelPlacement="end"
+          justify="start"
+          aria-describedby="nota-declaracion">
+          <span class="declaracion-texto">
+            Declaro que estos datos son míos y son verdaderos.
+          </span>
+        </ion-checkbox>
+      </label>
+
+      <p class="declaracion-nota" id="nota-declaracion" *ngIf="modo === 'register'">
+        Usar el RUT o los datos de otra persona sin su permiso es
+        suplantación de identidad.
+      </p>
+
       <!-- ========================= ACCIÓN ========================= -->
       <ion-button
         expand="block"

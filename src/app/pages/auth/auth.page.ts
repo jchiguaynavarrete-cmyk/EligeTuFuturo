@@ -17,6 +17,7 @@ import {
   ToastController,
   IonButton,
   IonButtons,
+  IonCheckbox,
   IonContent,
   IonDatetime,
   IonHeader,
@@ -65,6 +66,7 @@ type CampoNombre = 'nombres' | 'apellidoPaterno' | 'apellidoMaterno';
     FormsModule,
     IonButton,
     IonButtons,
+    IonCheckbox,
     IonContent,
     IonDatetime,
     IonHeader,
@@ -128,6 +130,17 @@ export class AuthPage implements OnInit {
    */
   rutTomado: boolean | null = null;
   correoTomado: boolean | null = null;
+
+  /**
+   * La persona declara que el RUT es suyo.
+   *
+   * La app comprueba que el RUT sea válido y que no esté repetido, pero
+   * no puede saber a quién pertenece: eso solo lo sabe el Registro Civil
+   * y no hay forma pública de consultarlo. Lo que sí se puede es que
+   * quien se registra lo afirme de manera explícita, y que quede dicho
+   * en pantalla que usar el RUT de otra persona no es un descuido.
+   */
+  declaraDatosPropios = false;
   revisandoRut = false;
   revisandoCorreo = false;
 
@@ -763,6 +776,8 @@ export class AuthPage implements OnInit {
     // y evitan enviar justo antes de recibir un "ya existe".
     if (this.revisandoRut || this.revisandoCorreo) return false;
 
+    if (!this.declaraDatosPropios) return false;
+
     const pass = this.validarPasswordFinal(this.password);
     if (!pass.ok) return false;
 
@@ -904,6 +919,11 @@ export class AuthPage implements OnInit {
 
       if (this.password !== this.passwordConfirm) {
         await this.mostrarToast('Las contraseñas no coinciden.');
+        return;
+      }
+
+      if (!this.declaraDatosPropios) {
+        await this.mostrarToast('Debes confirmar que los datos son tuyos.', 3500);
         return;
       }
 
@@ -1168,6 +1188,7 @@ export class AuthPage implements OnInit {
     this.passwordConfirm = '';
     this.showPasswordRules = false;
     this.intentoEnvio = false;
+    this.declaraDatosPropios = false;
     this.rutSalido = false;
     this.correoSalido = false;
     this.rutTomado = null;

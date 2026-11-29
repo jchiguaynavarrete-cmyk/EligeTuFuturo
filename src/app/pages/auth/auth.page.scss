@@ -420,9 +420,49 @@ ion-datetime {
   content: '\2713  ';
 }
 
+/* --------------------------- Declaración --------------------------- */
+/*
+ * Va pegada al botón y no perdida entre los campos: es lo último que se
+ * lee antes de crear la cuenta, y de ella depende que el botón se encienda.
+ */
+.declaracion {
+  display: block;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface-hover);
+  cursor: pointer;
+
+  ion-checkbox {
+    --size: 20px;
+    --checkbox-background-checked: var(--ion-color-primary);
+    --border-color: var(--app-border-fuerte, var(--app-border));
+    --border-radius: 6px;
+    width: 100%;
+  }
+}
+
+.declaracion-texto {
+  display: block;
+  margin-left: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: normal;
+  color: var(--app-text);
+}
+
+.declaracion-nota {
+  margin: 8px 6px 0 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+}
+
 /* ------------------------------ Acción ------------------------------ */
 .btn-enviar {
-  margin-top: 26px;
+  margin-top: 18px;
   height: 56px;
 
   font-size: 17px;
