@@ -181,7 +181,17 @@ ion-item {
   --color: var(--app-text);
   --padding-start: 14px;
   --inner-padding-end: 14px;
-  --min-height: 0;
+
+  /*
+   * La etiqueta va en position="stacked", o sea encima del valor, dentro
+   * de la misma caja. Con min-height en 0 y sin aire arriba, el campo de
+   * texto quedaba pisando la etiqueta: no se notaba mientras el fondo
+   * del campo era transparente, pero saltaba a la vista apenas el
+   * navegador autocompletaba y le pintaba un fondo propio.
+   */
+  --min-height: 58px;
+  --padding-top: 8px;
+  --padding-bottom: 6px;
 
   margin: 0;
   border-radius: 12px;

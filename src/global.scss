@@ -130,6 +130,34 @@
 }
 
 /**
+ * Autocompletado del navegador
+ * -----------------------------------------------------
+ * Chrome le pinta un fondo celeste propio a los campos que rellena solo,
+ * ignorando el tema. Además ese fondo se dibuja sobre el área de la
+ * etiqueta, que queda cortada por la mitad.
+ *
+ * No existe forma de desactivarlo. Lo que sí se puede es congelar la
+ * transición con la que lo aplica: con un retardo absurdo, el color
+ * nunca alcanza a pintarse y el campo conserva el fondo del tema.
+ *
+ * `-webkit-text-fill-color` va aparte porque `color` no manda sobre un
+ * campo autocompletado; sin esto el texto queda negro también en oscuro.
+ *
+ * Va en global.scss y no en cada página porque el input nativo lo crea
+ * Ionic en tiempo de ejecución, y no lleva las marcas con las que
+ * Angular limita los estilos de un componente.
+ */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--app-text) !important;
+  caret-color: var(--app-text);
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+
+/**
  * Estados de validación de formularios
  * -----------------------------------------------------
  * Genéricos a propósito: cualquier formulario de la app puede marcar un
