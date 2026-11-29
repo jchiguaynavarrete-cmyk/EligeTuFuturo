@@ -661,7 +661,7 @@ export class AreasPage implements OnInit {
    * mifuturo informa el ingreso de poco más de doscientos. Rellenar los
    * demás con una estimación sería inventar un sueldo.
    */
-  get titulosPorIngreso(): CarreraMercado[] {
+  get titulosDelArea(): CarreraMercado[] {
     return this.mercado
       .filter(
         (c) =>
@@ -671,10 +671,34 @@ export class AreasPage implements OnInit {
       .sort((a, b) => (a.ingreso as number) - (b.ingreso as number));
   }
 
-  /** Ancho de barra, medido contra el sueldo más alto de la selección. */
+  /** Texto del buscador de carreras del panel de sueldos. */
+  busquedaCarrera = '';
+
+  /** Lo del área elegida que además calza con lo escrito en el buscador. */
+  get titulosPorIngreso(): CarreraMercado[] {
+    const buscado = this.normalizar(this.busquedaCarrera);
+    if (!buscado) return this.titulosDelArea;
+    return this.titulosDelArea.filter((c) =>
+      this.normalizar(this.legible(c.nombre)).includes(buscado)
+    );
+  }
+
+  /** Minúsculas y sin tildes: "enfermeria" encuentra "Enfermería". */
+  private normalizar(texto: string): string {
+    return texto
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
+  /**
+   * Ancho de barra, medido contra el sueldo más alto del ÁREA, no de lo
+   * que dejó el buscador: si no, una carrera sola saldría siempre al 100%.
+   */
   anchoIngreso(c: CarreraMercado): number {
     const mayor = Math.max(
-      ...this.titulosPorIngreso.map((x) => x.ingreso as number),
+      ...this.titulosDelArea.map((x) => x.ingreso as number),
       1
     );
     return ((c.ingreso as number) / mayor) * 100;

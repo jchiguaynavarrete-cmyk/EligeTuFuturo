@@ -262,10 +262,37 @@
             </button>
           </div>
 
+          <div class="buscador-carrera">
+            <label for="buscar-carrera" class="sr-only">Buscar una carrera</label>
+            <input
+              id="buscar-carrera"
+              type="search"
+              list="carreras-con-sueldo"
+              placeholder="Busca una carrera, por ejemplo: Enfermería"
+              autocomplete="off"
+              [value]="busquedaCarrera"
+              (input)="busquedaCarrera = $any($event.target).value" />
+            <button
+              *ngIf="busquedaCarrera"
+              type="button"
+              class="buscador-limpiar"
+              aria-label="Borrar búsqueda"
+              (click)="busquedaCarrera = ''">✕</button>
+            <datalist id="carreras-con-sueldo">
+              <option *ngFor="let c of titulosDelArea; trackBy: trackPorNombre" [value]="legible(c.nombre)"></option>
+            </datalist>
+          </div>
+
           <p class="conteo-titulos">
             {{ titulosPorIngreso.length }}
             {{ titulosPorIngreso.length === 1 ? 'carrera' : 'carreras' }}
             <ng-container *ngIf="areaElegida !== 'TODAS'">en {{ areaElegida }}</ng-container>
+          </p>
+
+          <p class="sin-resultados" *ngIf="busquedaCarrera && !titulosPorIngreso.length">
+            No hay sueldo informado para “{{ busquedaCarrera }}”
+            <ng-container *ngIf="areaElegida !== 'TODAS'"> en {{ areaElegida }}</ng-container>.
+            Prueba con otra palabra<ng-container *ngIf="areaElegida !== 'TODAS'"> o con “Todas las áreas”</ng-container>.
           </p>
 
           <ul class="grafico lista-titulos">

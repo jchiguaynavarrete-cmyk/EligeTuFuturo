@@ -317,6 +317,80 @@
    Barras horizontales: los nombres de carrera son largos y en columnas
    no habria donde escribirlos.
    ===================================================================== */
+/* Buscador de carrera del panel de sueldos */
+.buscador-carrera {
+  position: relative;
+  margin: 0 0 12px;
+}
+
+.buscador-carrera input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 40px 11px 14px;
+
+  border-radius: 12px;
+  border: 1px solid rgba(var(--app-ink), 0.2);
+  background: rgba(var(--app-ink), 0.05);
+
+  font: inherit;
+  font-size: 15px;
+  color: var(--app-text);
+
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.buscador-carrera input::placeholder {
+  color: rgba(var(--app-ink), 0.45);
+}
+
+/* La X propia del navegador duplicaria la nuestra */
+.buscador-carrera input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.buscador-carrera input:focus {
+  outline: none;
+  border-color: rgba(79, 124, 255, 0.85);
+  box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.22);
+}
+
+.buscador-limpiar {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+
+  color: var(--app-text-muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.buscador-limpiar:hover {
+  background: rgba(var(--app-ink), 0.1);
+  color: var(--app-text);
+}
+
+.sin-resultados {
+  margin: 0 2px 12px;
+  font-size: 14px;
+  color: var(--app-text-muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .conteo-titulos {
   margin: 0 2px 12px;
   font-size: 12.5px;
