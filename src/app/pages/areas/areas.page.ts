@@ -60,8 +60,6 @@ interface AreaResumen {
   matriculados: number;
   /** Qué porcentaje de los cupos se llenó. */
   ocupacion: number;
-  /** Cuánto se aparta su arancel del promedio nacional, en pesos. */
-  difArancel: number;
 }
 
 @Component({
@@ -98,9 +96,6 @@ export class AreasPage implements OnInit {
   /** Cupos del sistema, para el titular de la sección de ocupación. */
   totalVacantes = 0;
   totalMatriculados = 0;
-
-  /** Arancel promedio de todo el catálogo: el eje del gráfico de costo. */
-  promedioNacional = 0;
 
   /** El área abierta en el detalle, si hay alguna. */
   areaAbierta: string | null = null;
@@ -240,14 +235,6 @@ export class AreasPage implements OnInit {
       porArea.set(a, fila);
     }
 
-    const todosLosAranceles = carreras
-      .map((c) => this.arancelDe(c))
-      .filter((n): n is number => n !== null);
-
-    this.promedioNacional = todosLosAranceles.length
-      ? todosLosAranceles.reduce((s, x) => s + x, 0) / todosLosAranceles.length
-      : 0;
-
     const totalC = carreras.length || 1;
     const totalF = favoritos.length || 1;
 
@@ -273,7 +260,6 @@ export class AreasPage implements OnInit {
           vacantes: v.vacantes,
           matriculados: v.matriculados,
           ocupacion: v.vacantes ? (v.matriculados / v.vacantes) * 100 : 0,
-          difArancel: arancelMedio ? arancelMedio - this.promedioNacional : 0,
         };
       })
       .sort((a, b) => b.carreras - a.carreras);
@@ -549,19 +535,6 @@ export class AreasPage implements OnInit {
       .reduce((s, c) => s + c.matriculados, 0);
   }
 
-  /** Los cinco extremos de cada lado, para dar escala real. */
-  get masCarasDeTerminar(): CarreraMercado[] {
-    return [...this.titulosConCosto]
-      .sort((a, b) => b.costoTotal - a.costoTotal)
-      .slice(0, 5);
-  }
-
-  get masBaratasDeTerminar(): CarreraMercado[] {
-    return [...this.titulosConCosto]
-      .sort((a, b) => a.costoTotal - b.costoTotal)
-      .slice(0, 5);
-  }
-
   /** "$64,7 millones" se lee mejor que "$64.731.904". */
   millones(n: number): string {
     return '$' + (n / 1e6).toFixed(1).replace('.', ',') + ' millones';
@@ -655,7 +628,7 @@ export class AreasPage implements OnInit {
 
   get ayudaMercado(): string {
     if (this.vistaMercado === 'caras') {
-      return 'Arancel anual promedio, entre las carreras con matrícula relevante.';
+      return 'Lo que cuesta estudiarlas cada año, no lo que pagan después.';
     }
     if (this.vistaMercado === 'vacias') {
       return 'Cupos que quedaron sin llenar: dónde hay espacio aunque parezca saturado.';
@@ -682,16 +655,6 @@ export class AreasPage implements OnInit {
   // COSTO Y OCUPACIÓN
   // =========================
 
-  /**
-   * Áreas ordenadas por cuánto se apartan del promedio: las más caras
-   * arriba, las más baratas abajo.
-   */
-  get porArancel(): AreaResumen[] {
-    return [...this.areas]
-      .filter((a) => a.arancelMedio > 0)
-      .sort((a, b) => b.difArancel - a.difArancel);
-  }
-
   /** Áreas ordenadas por cuántos de sus cupos quedaron sin llenar. */
   get porOcupacion(): AreaResumen[] {
     return [...this.areas]
@@ -707,86 +670,6 @@ export class AreasPage implements OnInit {
     return this.totalVacantes
       ? (this.cuposSinLlenar / this.totalVacantes) * 100
       : 0;
-  }
-
-  /**
-   * Ancho de la barra de costo, medido desde el promedio.
-   *
-   * Antes se medía desde cero y el gráfico quedaba plano: los aranceles
-   * van de 2,8 a 4,6 millones, así que todas las barras caían entre el
-   * 61 % y el 100 % del ancho y ninguna diferencia se notaba. Medido
-   * desde el promedio, la misma información se lee de un vistazo.
-   */
-  anchoDiferencia(a: AreaResumen): number {
-    const mayor = Math.max(
-      ...this.areas.map((x) => Math.abs(x.difArancel)),
-      1
-    );
-    return (Math.abs(a.difArancel) / mayor) * 100;
-  }
-
-  /**
-   * Nombre corto para la etiqueta bajo cada columna.
-   *
-   * "Administración y Comercio" no cabe bajo una columna de 54 píxeles,
-   * y partirlo en tres líneas desalinea todo el pie del gráfico. El
-   * nombre completo sigue en la leyenda del valor.
-   */
-  private readonly ABREVIATURAS: Record<string, string> = {
-    'Administración y Comercio': 'Admin.',
-    'Arte y Arquitectura': 'Arte',
-    'Ciencias Básicas': 'C. Básicas',
-    'Ciencias Sociales': 'C. Sociales',
-    Agropecuaria: 'Agro',
-    Educación: 'Educación',
-    Humanidades: 'Human.',
-    Tecnología: 'Tecnología',
-  };
-
-  abreviar(nombre: string): string {
-    return this.ABREVIATURAS[nombre] ?? nombre;
-  }
-
-  /**
-   * Reparto de altura entre la mitad de arriba y la de abajo.
-   *
-   * Las dos mitades comparten escala: un peso mide lo mismo arriba que
-   * abajo. Como lo que sobresale hacia arriba es mucho mayor que lo que
-   * baja —1,4 millones contra 393 mil—, la línea del promedio no va al
-   * medio sino donde corresponde, o las barras de abajo se verían
-   * infladas.
-   */
-  get altoSobrePromedio(): number {
-    const arriba = Math.max(...this.porArancel.map((a) => Math.max(0, a.difArancel)), 0);
-    const abajo = Math.max(...this.porArancel.map((a) => Math.max(0, -a.difArancel)), 0);
-    const total = arriba + abajo;
-
-    return total ? (arriba / total) * 100 : 50;
-  }
-
-  get altoBajoPromedio(): number {
-    return 100 - this.altoSobrePromedio;
-  }
-
-  /** Alto de la columna dentro de su mitad, en por ciento. */
-  altoColumna(a: AreaResumen): number {
-    const lado = a.difArancel >= 0 ? 1 : -1;
-    const extremo = Math.max(
-      ...this.porArancel
-        .map((x) => x.difArancel * lado)
-        .filter((v) => v > 0),
-      1
-    );
-
-    // Se deja un 18 % de aire arriba: con la columna mayor al 100 %, su
-    // valor no tenía dónde escribirse y desaparecía del gráfico.
-    const TECHO = 82;
-    return (Math.abs(a.difArancel) / extremo) * TECHO;
-  }
-
-  /** Con signo: "+$1.413.731" o "-$392.806". */
-  pesosConSigno(n: number): string {
-    return (n >= 0 ? '+' : '-') + '$' + Math.abs(Math.round(n)).toLocaleString('es-CL');
   }
 
   /** Pesos chilenos sin decimales: $3.047.742. */

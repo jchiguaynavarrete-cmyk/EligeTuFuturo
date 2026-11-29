@@ -222,110 +222,9 @@
             <b>{{ millones(costoPorNivel[0].total) }}</b>.
           </p>
 
-          <!-- Los extremos, para que la cifra promedio tenga escala. -->
-          <div class="extremos">
-            <div class="extremo">
-              <h3>Las más caras de terminar</h3>
-              <ul>
-                <li *ngFor="let c of masCarasDeTerminar; trackBy: trackPorNombre">
-                  <span class="ext-nombre">{{ legible(c.nombre) }}</span>
-                  <span class="ext-valor">
-                    {{ millones(c.costoTotal) }}
-                    <small>{{ anios(c.anios) }}</small>
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="extremo">
-              <h3>Las más baratas</h3>
-              <ul>
-                <li *ngFor="let c of masBaratasDeTerminar; trackBy: trackPorNombre">
-                  <span class="ext-nombre">{{ legible(c.nombre) }}</span>
-                  <span class="ext-valor">
-                    {{ millones(c.costoTotal) }}
-                    <small>{{ anios(c.anios) }}</small>
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
           <p class="nota-fuente">
             No incluye el costo de titulación ni matrícula, y supone que
             la carrera se termina en el tiempo formal.
-          </p>
-        </section>
-
-        <!-- ====================== Cuánto cuesta ====================== -->
-        <!--
-          Gráfico divergente, centrado en el promedio nacional.
-
-          Medido desde cero quedaba plano: los aranceles van de 2,8 a
-          4,6 millones, así que todas las barras caían entre el 61 % y el
-          100 % del ancho y no se distinguía ninguna. Desde el promedio,
-          la misma información salta a la vista.
-        -->
-        <section class="panel" *ngIf="porArancel.length">
-          <h2 class="titulo-panel">Cuánto cuesta cada área</h2>
-          <p class="ayuda-panel">
-            Cuánto se aparta cada área del arancel promedio del país, que
-            es <b>{{ pesos(promedioNacional) }}</b> al año.
-          </p>
-
-          <!--
-            Columnas que suben o bajan desde la línea del promedio.
-
-            Las dos mitades comparten escala, así que la línea no va al
-            centro sino donde el reparto lo pide: hacia arriba sobresale
-            mucho más de lo que baja.
-          -->
-          <div class="columnas-caja">
-            <div class="columnas" role="img"
-                 [attr.aria-label]="'Diferencia del arancel de cada área respecto del promedio nacional de ' + pesos(promedioNacional)">
-              <div class="columna" *ngFor="let a of porArancel; trackBy: trackPorArea">
-
-                <span class="col-mitad arriba" [style.flex-basis.%]="altoSobrePromedio">
-                  <span class="col-valor" *ngIf="a.difArancel >= 0">
-                    {{ pesosConSigno(a.difArancel) }}
-                  </span>
-                  <span
-                    class="col-barra sobre"
-                    *ngIf="a.difArancel >= 0"
-                    [style.height.%]="altoColumna(a)"></span>
-                </span>
-
-                <span class="col-eje" aria-hidden="true"></span>
-
-                <span class="col-mitad abajo" [style.flex-basis.%]="altoBajoPromedio">
-                  <span
-                    class="col-barra bajo"
-                    *ngIf="a.difArancel < 0"
-                    [style.height.%]="altoColumna(a)"></span>
-                  <span class="col-valor" *ngIf="a.difArancel < 0">
-                    {{ pesosConSigno(a.difArancel) }}
-                  </span>
-                </span>
-
-                <span class="col-nombre" [title]="a.nombre">{{ abreviar(a.nombre) }}</span>
-              </div>
-            </div>
-          </div>
-
-          <ul class="leyenda">
-            <li>
-              <span class="muestra sobre-promedio" aria-hidden="true"></span>
-              Sobre el promedio
-            </li>
-            <li>
-              <span class="muestra bajo-promedio" aria-hidden="true"></span>
-              Bajo el promedio
-            </li>
-          </ul>
-
-          <p class="nota-fuente">
-            Es un promedio del área: dentro de cada una hay carreras
-            bastante más caras y más baratas.
           </p>
         </section>
 
@@ -340,8 +239,9 @@
         <section class="panel" *ngIf="mercado.length">
           <h2 class="titulo-panel">Arancel por carrera</h2>
           <p class="ayuda-panel">
-            De la más barata a la más cara. Filtra por área para comparar
-            dentro de una misma categoría.
+            Lo que <b>cuesta estudiar</b> cada año, de la más barata a la
+            más cara. No es el sueldo de la carrera. Filtra por área para
+            comparar dentro de una misma categoría.
           </p>
 
           <div class="selector" role="group" aria-label="Filtrar por área">
@@ -370,7 +270,7 @@
               </span>
               <span class="barra">
                 <span class="relleno titulo" [style.width.%]="anchoTitulo(c)"></span>
-                <span class="dato">{{ pesos(c.arancel) }}</span>
+                <span class="dato">{{ pesos(c.arancel) }} <small>al año</small></span>
               </span>
             </li>
           </ul>

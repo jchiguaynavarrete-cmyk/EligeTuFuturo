@@ -796,118 +796,6 @@
   --bajo-promedio: #0d9488;
 }
 
-.muestra.sobre-promedio { background: var(--sobre-promedio); }
-.muestra.bajo-promedio  { background: var(--bajo-promedio); }
-
-/* =====================================================================
-   COLUMNAS DEL ARANCEL
-
-   Diez columnas de nombre largo no caben en una pantalla de telefono,
-   asi que la caja se desplaza de lado. Cada columna conserva su ancho
-   minimo en vez de encogerse hasta no poder leer su etiqueta.
-   ===================================================================== */
-.columnas-caja {
-  margin: 4px -4px 14px;
-  padding: 0 4px 4px;
-  overflow-x: auto;
-}
-
-.columnas {
-  display: flex;
-  align-items: stretch;
-  gap: 6px;
-  min-width: 100%;
-  height: 300px;
-}
-
-.columna {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  min-width: 56px;
-}
-
-.col-mitad {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex-grow: 0;
-  flex-shrink: 0;
-}
-
-/* Arriba la barra se apoya en el eje: crece desde abajo hacia arriba. */
-.col-mitad.arriba {
-  justify-content: flex-end;
-}
-
-/* Abajo cuelga del eje. */
-.col-mitad.abajo {
-  justify-content: flex-start;
-}
-
-.col-barra {
-  width: 100%;
-  max-width: 34px;
-  min-height: 3px;
-}
-
-.col-barra.sobre {
-  border-radius: 5px 5px 0 0;
-  background: var(--sobre-promedio);
-}
-
-.col-barra.bajo {
-  border-radius: 0 0 5px 5px;
-  background: var(--bajo-promedio);
-}
-
-/* La linea del promedio: gris neutro, marca el cero. */
-.col-eje {
-  flex: 0 0 1px;
-  background: rgba(var(--app-ink), 0.34);
-}
-
-/*
-  El valor sobre cada columna.
-
-  Va en tinta de texto, no en el color de la serie, y existe porque los
-  dos tonos no alcanzan 3:1 de contraste: el numero tiene que poder
-  leerse sin depender del color.
-*/
-.col-valor {
-  padding: 0 2px 4px;
-  font-size: 9.5px;
-  font-weight: 800;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  color: var(--app-text-muted);
-}
-
-.col-mitad.abajo .col-valor {
-  padding: 4px 2px 0;
-}
-
-.col-nombre {
-  margin-top: 8px;
-  padding-top: 7px;
-  border-top: 1px solid rgba(var(--app-ink), 0.1);
-
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.25;
-  text-align: center;
-  color: var(--app-text-muted);
-}
-
-@media (max-width: 560px) {
-  .columnas {
-    height: 260px;
-  }
-
-  .columna {
-    min-width: 62px;
-  }
-}
 
 /* =====================================================================
    ARANCEL POR TITULO
@@ -966,43 +854,6 @@
   color: var(--app-text);
 }
 
-/* ---------------- Los extremos ---------------- */
-.extremos {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(var(--app-ink), 0.12);
-}
-
-.extremo h3 {
-  margin: 0 0 9px;
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--app-text-muted);
-}
-
-.extremo ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.extremo li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(var(--app-ink), 0.08);
-}
-
 .ext-nombre {
   font-size: 12.5px;
   font-weight: 600;
@@ -1028,13 +879,6 @@
   font-size: 10.5px;
   font-weight: 600;
   color: var(--app-text-muted);
-}
-
-@media (max-width: 560px) {
-  .extremos {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
 }
 
 /* =====================================================================
@@ -1271,4 +1115,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .porcion { transition: none; }
+}
+
+/* La unidad junto al valor: sin esto el numero se lee como un sueldo. */
+.dato small {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.75;
 }
