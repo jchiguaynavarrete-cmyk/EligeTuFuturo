@@ -1,0 +1,219 @@
+<!--
+  Cargar carreras desde archivo.
+
+  Tres momentos separados: elegir, revisar y subir. La revisión no es un
+  adorno; es lo que evita duplicar el catálogo entero por subir dos veces
+  el mismo archivo.
+-->
+<ion-header class="cabecera-limpia">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/admin" text=""></ion-back-button>
+    </ion-buttons>
+
+    <ion-buttons slot="end">
+      <app-boton-tema></app-boton-tema>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true" class="pantalla-cargar">
+  <div class="fondo" aria-hidden="true">
+    <img class="foto" src="/assets/estudiantes-biblioteca.jpg" alt="" decoding="async" />
+    <span class="velo"></span>
+  </div>
+
+  <div class="lienzo">
+    <div class="encabezado">
+      <h1 class="titulo">Cargar carreras</h1>
+      <p class="bajada">
+        Agrega carreras al catálogo desde un archivo JSON o CSV. Antes de
+        escribir nada te mostramos qué trae.
+      </p>
+    </div>
+
+    <!-- ===================== 1 · Elegir archivo ===================== -->
+    <section class="panel" *ngIf="paso === 'elegir'">
+      <h2 class="titulo-panel">Elige el archivo</h2>
+      <p class="ayuda-panel">
+        Acepta <b>JSON</b> (una lista de carreras) o <b>CSV</b> (con la
+        primera fila de títulos). Cada carrera necesita al menos su
+        <b>código</b> y su <b>nombre</b>.
+      </p>
+
+      <label class="zona-archivo">
+        <input
+          type="file"
+          accept=".json,.csv,application/json,text/csv"
+          (change)="onArchivo($event)"
+          [disabled]="leyendo" />
+
+        <span class="zona-icono" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 16V4" />
+            <path d="m7 9 5-5 5 5" />
+            <path d="M4 20h16" />
+          </svg>
+        </span>
+
+        <span class="zona-texto">
+          <strong>{{ leyendo ? 'Leyendo…' : 'Buscar un archivo' }}</strong>
+          <small>JSON o CSV</small>
+        </span>
+      </label>
+
+      <p class="campo-error" *ngIf="error">{{ error }}</p>
+
+      <p class="nota-fuente">
+        No hace falta incluir <code>id</code>, <code>arancel_num</code> ni
+        <code>duracion_num</code>: la base los resuelve sola. Si vienen en el
+        archivo, se ignoran.
+      </p>
+    </section>
+
+    <!-- ======================= 2 · Revisión ======================= -->
+    <ng-container *ngIf="paso === 'revision' && revision as r">
+      <section class="panel">
+        <h2 class="titulo-panel">Qué trae {{ nombreArchivo }}</h2>
+        <p class="ayuda-panel">{{ r.total }} registros leídos.</p>
+
+        <div class="cifras">
+          <div class="cifra buena">
+            <span class="cifra-valor">{{ r.nuevas.length }}</span>
+            <span class="cifra-nombre">se van a subir</span>
+          </div>
+
+          <div class="cifra" [class.ojo]="r.repetidas.length">
+            <span class="cifra-valor">{{ r.repetidas.length }}</span>
+            <span class="cifra-nombre">ya están en el catálogo</span>
+          </div>
+
+          <div class="cifra" [class.ojo]="r.duplicadasEnArchivo.length">
+            <span class="cifra-valor">{{ r.duplicadasEnArchivo.length }}</span>
+            <span class="cifra-nombre">repetidas dentro del archivo</span>
+          </div>
+
+          <div class="cifra" [class.mala]="r.invalidas.length">
+            <span class="cifra-valor">{{ r.invalidas.length }}</span>
+            <span class="cifra-nombre">sin código o sin nombre</span>
+          </div>
+        </div>
+
+        <p class="nota-fuente" *ngIf="r.columnasIgnoradas.length">
+          Columnas del archivo que la tabla no tiene y se ignoran:
+          <b>{{ r.columnasIgnoradas.join(', ') }}</b>
+        </p>
+      </section>
+
+      <!-- Las primeras que entrarían, para reconocer el archivo. -->
+      <section class="panel" *ngIf="r.nuevas.length">
+        <h2 class="titulo-panel">Las primeras que entran</h2>
+
+        <ul class="lista">
+          <li *ngFor="let c of r.nuevas.slice(0, 8)">
+            <span class="lista-nombre">{{ c['carrera'] }}</span>
+            <span class="lista-detalle">
+              {{ c['nombre_institucion'] || 'Sin institución' }}
+              <ng-container *ngIf="c['region_sede']"> · {{ c['region_sede'] }}</ng-container>
+            </span>
+          </li>
+        </ul>
+
+        <p class="nota-fuente" *ngIf="r.nuevas.length > 8">
+          y {{ r.nuevas.length - 8 }} más.
+        </p>
+      </section>
+
+      <section class="panel" *ngIf="r.repetidas.length">
+        <h2 class="titulo-panel">Ya estaban</h2>
+        <p class="ayuda-panel">
+          Estas no se vuelven a subir: su código ya existe en el catálogo.
+        </p>
+
+        <ul class="lista">
+          <li *ngFor="let c of r.repetidas.slice(0, 5)">
+            <span class="lista-nombre">{{ c.carrera }}</span>
+            <span class="lista-detalle">{{ c.codigo }}</span>
+          </li>
+        </ul>
+
+        <p class="nota-fuente" *ngIf="r.repetidas.length > 5">
+          y {{ r.repetidas.length - 5 }} más.
+        </p>
+      </section>
+
+      <section class="panel" *ngIf="r.invalidas.length">
+        <h2 class="titulo-panel">No se pueden cargar</h2>
+
+        <ul class="lista">
+          <li *ngFor="let m of r.invalidas.slice(0, 5)">
+            <span class="lista-nombre">Fila {{ m.fila }}</span>
+            <span class="lista-detalle">{{ m.motivo }}</span>
+          </li>
+        </ul>
+
+        <p class="nota-fuente" *ngIf="r.invalidas.length > 5">
+          y {{ r.invalidas.length - 5 }} más.
+        </p>
+      </section>
+
+      <div class="botones">
+        <button
+          type="button"
+          class="btn-principal"
+          [disabled]="!r.nuevas.length"
+          (click)="confirmarSubida()">
+          Subir {{ r.nuevas.length }} carreras
+        </button>
+
+        <button type="button" class="btn-secundario" (click)="volverAElegir()">
+          Elegir otro
+        </button>
+      </div>
+
+      <p class="nota-fuente" *ngIf="!r.nuevas.length">
+        No hay nada nuevo que subir en este archivo.
+      </p>
+    </ng-container>
+
+    <!-- ======================== 3 · Subiendo ======================== -->
+    <section class="panel" *ngIf="paso === 'subiendo'">
+      <h2 class="titulo-panel">Subiendo…</h2>
+      <p class="ayuda-panel">{{ hechas }} de {{ totalASubir }}. No cierres esta pantalla.</p>
+
+      <div class="barra">
+        <div class="barra-relleno" [style.width.%]="porcentaje"></div>
+      </div>
+    </section>
+
+    <!-- ========================= 4 · Listo ========================= -->
+    <ng-container *ngIf="paso === 'listo' && resultado as res">
+      <section class="destacado" [class.vacio]="res.fallidas">
+        <p class="destacado-rotulo">
+          {{ res.fallidas ? 'Subida con problemas' : 'Carga terminada' }}
+        </p>
+        <h2 class="destacado-cuenta">{{ res.subidas }}</h2>
+        <p class="destacado-pie">
+          carreras agregadas al catálogo<ng-container *ngIf="totalCatalogo">,
+          que ahora tiene {{ totalCatalogo }}</ng-container>
+        </p>
+      </section>
+
+      <section class="panel" *ngIf="res.fallidas">
+        <h2 class="titulo-panel">No entraron {{ res.fallidas }}</h2>
+        <p class="ayuda-panel">{{ res.error || 'La base las rechazó.' }}</p>
+      </section>
+
+      <div class="botones">
+        <button type="button" class="btn-principal" (click)="volverAElegir()">
+          Cargar otro archivo
+        </button>
+
+        <a class="btn-secundario" routerLink="/tabs/admin/carreras">
+          Ver el catálogo
+        </a>
+      </div>
+    </ng-container>
+  </div>
+</ion-content>

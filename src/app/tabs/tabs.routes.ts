@@ -95,6 +95,13 @@ export const routes: Routes = [
             .then(m => m.AdminCarrerasPage),
       },
       {
+        path: 'admin/carreras/cargar',
+        canActivate: [adminGuard],
+        loadComponent: () =>
+          import('../pages/admin-cargar-carreras/admin-cargar-carreras.page')
+            .then(m => m.AdminCargarCarrerasPage),
+      },
+      {
         path: 'admin/usuarios',
         canActivate: [adminGuard],
         loadComponent: () =>
