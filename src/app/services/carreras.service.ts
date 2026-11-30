@@ -130,6 +130,10 @@ export class CarrerasService {
     region?: string;
     institucion?: string;
     horario?: string;
+    /** 'tecnica' o 'profesional'; sin valor (o 'todas') no filtra. */
+    nivel?: 'todas' | 'tecnica' | 'profesional';
+    /** true deja fuera los programas de continuidad (ver más abajo). */
+    ocultarContinuidad?: boolean;
     orden?: 'nombre' | 'arancel' | 'duracion';
     /** Acota a lo cargado hace poco. Ver más abajo. */
     subidas?: 'todas' | 'hoy' | 'semana' | 'con-fecha';
@@ -189,6 +193,36 @@ export class CarrerasService {
     }
     if (opts.horario && opts.horario !== 'TODOS') {
       consulta = consulta.eq('horario', opts.horario);
+    }
+
+    // es_tecnico viene como texto: '1' técnica, '0' profesional.
+    if (opts.nivel === 'tecnica') consulta = consulta.eq('es_tecnico', '1');
+    if (opts.nivel === 'profesional') consulta = consulta.eq('es_tecnico', '0');
+
+    /*
+     * Programas de continuidad: carreras profesionales para quienes ya
+     * tienen un título técnico (vespertinas o a distancia la mayoría). A
+     * un estudiante que sale del colegio no le sirven, porque no puede
+     * entrar, y confundían: "Ingeniería en Construcción, 2 semestres".
+     *
+     * Se reconocen de dos formas:
+     * - Profesional de 5 semestres o menos. Se salvan los bachilleratos y
+     *   los planes comunes, que sí reciben alumnos nuevos.
+     * - El nombre lo dice (continuidad, advance, plan especial, etc.).
+     *
+     * Los datos no se tocan: solo se filtran en esta consulta.
+     */
+    if (opts.ocultarContinuidad) {
+      consulta = consulta
+        .or('es_tecnico.eq.1,duracion_num.gt.5,carrera.ilike.*BACHILLER*,carrera.ilike.*PLAN COMUN*')
+        .not('carrera', 'ilike', '%CONTINUIDAD%')
+        .not('carrera', 'ilike', '%ADVANCE%')
+        .not('carrera', 'ilike', '%PROSECUCION%')
+        .not('carrera', 'ilike', '%PLAN ESPECIAL%')
+        .not('carrera', 'ilike', '%PLAN COMPLEMENTARIO%')
+        .not('carrera', 'ilike', '%SEGUNDA TITULACION%')
+        .not('carrera', 'ilike', '%PARA TECNICOS%')
+        .not('carrera', 'ilike', '%LICENCIADOS%');
     }
 
     const termino = (opts.busqueda ?? '').trim();

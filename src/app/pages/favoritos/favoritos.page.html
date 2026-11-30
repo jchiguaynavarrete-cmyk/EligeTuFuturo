@@ -82,7 +82,7 @@
 
               <ion-item slot="header" lines="none">
                 <ion-label>
-                  <h2>{{ c.carrera }}</h2>
+                  <h2>{{ nombreCarrera(c) }}</h2>
                   <p>{{ c.nombre_institucion }} · {{ c.region_sede }}</p>
                   <span class="insignia" [class.tecnica]="esTecnica(c)" [class.profesional]="!esTecnica(c)">
                     {{ esTecnica(c) ? 'TÉCNICA' : 'PROFESIONAL' }}

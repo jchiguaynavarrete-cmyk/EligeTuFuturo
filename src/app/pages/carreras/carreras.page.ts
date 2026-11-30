@@ -22,6 +22,7 @@ import {
 
 import { CarrerasService, CarreraDoc } from '../../services/carreras.service';
 import { FavoritosService } from '../../services/favoritos.service';
+import { nombreCarrera } from 'src/app/models/nombre-carrera.model';
 import { descripcionCarrera, DescripcionCarrera } from 'src/app/models/descripciones-carreras.model';
 import { UsoService } from '../../services/uso.service';
 
@@ -49,6 +50,9 @@ import { UsoService } from '../../services/uso.service';
   ],
 })
 export class CarrerasPage implements OnInit {
+  /** Nombre a mostrar: a las técnicas que no lo dicen se les antepone "TECNICO EN". */
+  readonly nombreCarrera = nombreCarrera;
+
   private carrerasService = inject(CarrerasService);
   private favoritosService = inject(FavoritosService);
   private uso = inject(UsoService);
@@ -65,6 +69,24 @@ export class CarrerasPage implements OnInit {
   filtroInstitucion = 'TODAS';
   filtroHorario = 'TODOS';
   searchTerm = '';
+
+  /** Técnicas, profesionales o todas. Va siempre a la vista, fuera del panel. */
+  filtroNivel: 'todas' | 'tecnica' | 'profesional' = 'todas';
+
+  readonly niveles: { valor: 'todas' | 'tecnica' | 'profesional'; texto: string }[] = [
+    { valor: 'todas', texto: 'Todas' },
+    { valor: 'profesional', texto: 'Profesionales' },
+    { valor: 'tecnica', texto: 'Técnicas' },
+  ];
+
+  /** Si el panel con el resto de los filtros está desplegado. */
+  filtrosAbiertos = false;
+
+  /**
+   * Programas de continuidad (para quienes ya tienen un título técnico).
+   * Ocultos por defecto: quien sale del colegio no puede postular a ellos.
+   */
+  mostrarContinuidad = false;
 
   orden: 'nombre' | 'arancel' | 'duracion' = 'nombre';
 
@@ -201,6 +223,8 @@ export class CarrerasPage implements OnInit {
         region: this.filtroRegion,
         institucion: this.filtroInstitucion,
         horario: this.filtroHorario,
+        nivel: this.filtroNivel,
+        ocultarContinuidad: !this.mostrarContinuidad,
         orden: this.orden,
         pagina: this.pagina - 1,
         tamano: this.porPagina,
@@ -246,9 +270,32 @@ export class CarrerasPage implements OnInit {
     this.filtroRegion = 'TODAS';
     this.filtroInstitucion = 'TODAS';
     this.filtroHorario = 'TODOS';
+    this.filtroNivel = 'todas';
+    this.mostrarContinuidad = false;
     this.searchTerm = '';
     this.orden = 'nombre';
     this.aplicarFiltros();
+  }
+
+  elegirNivel(nivel: 'todas' | 'tecnica' | 'profesional'): void {
+    if (this.filtroNivel === nivel) return;
+    this.filtroNivel = nivel;
+    this.aplicarFiltros();
+  }
+
+  /**
+   * Cuántos filtros del panel están puestos. Se muestra en el botón para
+   * que, con el panel cerrado, se note que la lista está filtrada.
+   */
+  get filtrosActivos(): number {
+    return [
+      this.filtroArea !== 'TODAS',
+      this.filtroRegion !== 'TODAS',
+      this.filtroInstitucion !== 'TODAS',
+      this.filtroHorario !== 'TODOS',
+      this.orden !== 'nombre',
+      this.mostrarContinuidad,
+    ].filter(Boolean).length;
   }
 
   get totalPaginas(): number {

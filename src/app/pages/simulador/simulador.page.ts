@@ -25,6 +25,7 @@ import { AuthService } from 'src/app/services/auth.service';
 import { UsuarioService } from 'src/app/services/usuario.service';
 import { AvisoSinConvenioComponent } from 'src/app/components/aviso-sin-convenio/aviso-sin-convenio.component';
 import { FavoritosService } from '../../services/favoritos.service';
+import { nombreCarrera } from 'src/app/models/nombre-carrera.model';
 import {
   notaAPuntajeNem,
   MODALIDADES_NEM,
@@ -126,6 +127,9 @@ interface AporteDePrueba {
   ],
 })
 export class SimuladorPage implements OnInit {
+  /** Nombre a mostrar: a las técnicas que no lo dicen se les antepone "TECNICO EN". */
+  readonly nombreCarrera = nombreCarrera;
+
   private authService = inject(AuthService);
   private usuarioService = inject(UsuarioService);
   private carrerasService = inject(CarrerasService);

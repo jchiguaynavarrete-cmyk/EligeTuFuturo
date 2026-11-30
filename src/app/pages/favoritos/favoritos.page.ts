@@ -16,6 +16,7 @@ import {
 
 import { CarreraDoc } from '../../services/carreras.service';
 import { FavoritosService } from '../../services/favoritos.service';
+import { nombreCarrera } from 'src/app/models/nombre-carrera.model';
 
 @Component({
   selector: 'app-favoritos',
@@ -36,6 +37,9 @@ import { FavoritosService } from '../../services/favoritos.service';
   ],
 })
 export class FavoritosPage implements OnInit {
+  /** Nombre a mostrar: a las técnicas que no lo dicen se les antepone "TECNICO EN". */
+  readonly nombreCarrera = nombreCarrera;
+
   private favoritosService = inject(FavoritosService);
   private cdr = inject(ChangeDetectorRef);
   private router = inject(Router);

@@ -70,15 +70,48 @@
 
     <!-- ===================== Buscador y filtros ===================== -->
     <section class="panel">
-      <ion-searchbar
-        class="buscador"
-        [(ngModel)]="searchTerm"
-        (ionInput)="aplicarFiltros()"
-        debounce="350"
-        placeholder="Buscar carrera, institución o región">
-      </ion-searchbar>
+      <!-- Buscador y, al lado, el botón que despliega los filtros. -->
+      <div class="buscador-fila">
+        <ion-searchbar
+          class="buscador"
+          [(ngModel)]="searchTerm"
+          (ionInput)="aplicarFiltros()"
+          debounce="350"
+          placeholder="Buscar carrera, institución o región">
+        </ion-searchbar>
 
-      <div class="filtros">
+        <button
+          type="button"
+          class="btn-filtros"
+          [class.abierto]="filtrosAbiertos"
+          [attr.aria-expanded]="filtrosAbiertos"
+          aria-controls="panel-filtros"
+          (click)="filtrosAbiertos = !filtrosAbiertos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 5h18l-7 8.5V19l-4 2v-7.5Z" />
+          </svg>
+          <span>Filtros</span>
+          <span class="btn-filtros-cuenta" *ngIf="filtrosActivos > 0"
+                [attr.aria-label]="filtrosActivos + ' activos'">{{ filtrosActivos }}</span>
+        </button>
+      </div>
+
+      <!-- Técnicas o profesionales: siempre a la vista, es la primera decisión. -->
+      <div class="nivel" role="radiogroup" aria-label="Tipo de carrera">
+        <button
+          *ngFor="let n of niveles"
+          type="button"
+          role="radio"
+          class="nivel-opcion"
+          [class.activa]="filtroNivel === n.valor"
+          [attr.aria-checked]="filtroNivel === n.valor"
+          (click)="elegirNivel(n.valor)">
+          {{ n.texto }}
+        </button>
+      </div>
+
+      <div class="filtros" id="panel-filtros" *ngIf="filtrosAbiertos">
         <label class="filtro" [class.activo]="filtroArea !== 'TODAS'">
           <span class="filtro-etiqueta">Área</span>
           <ion-select
@@ -140,6 +173,18 @@
           </ion-select>
         </label>
 
+        <!-- Continuidad: ocultos por defecto, quien sale del colegio no puede postular. -->
+        <label class="continuidad">
+          <input
+            type="checkbox"
+            [checked]="mostrarContinuidad"
+            (change)="mostrarContinuidad = $any($event.target).checked; aplicarFiltros()" />
+          <span>
+            <b>Mostrar programas para quienes ya tienen un título</b>
+            <small>Carreras de continuidad: requieren un título técnico previo.</small>
+          </span>
+        </label>
+
         <button type="button" class="limpiar" (click)="limpiarFiltros()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
@@ -172,7 +217,7 @@
             }">
 
             <ion-label>
-              <h2>{{ carrera.carrera }}</h2>
+              <h2>{{ nombreCarrera(carrera) }}</h2>
               <p>{{ carrera.nombre_institucion }} · {{ carrera.region_sede }}</p>
             </ion-label>
 

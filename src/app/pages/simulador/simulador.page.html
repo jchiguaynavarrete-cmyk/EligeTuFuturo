@@ -399,7 +399,7 @@
           <ul class="sugerencias" *ngIf="sugerenciasObjetivo.length">
             <li *ngFor="let cs of sugerenciasObjetivo; trackBy: trackById">
               <button type="button" class="sugerencia" (click)="elegirObjetivo(cs)">
-                <span class="sugerencia-carrera">{{ cs.carrera.carrera }}</span>
+                <span class="sugerencia-carrera">{{ nombreCarrera(cs.carrera) }}</span>
                 <span class="sugerencia-institucion">
                   {{ cs.carrera.nombre_institucion }}
                   <ng-container *ngIf="cs.carrera.sede"> · {{ cs.carrera.sede }}</ng-container>
@@ -419,7 +419,7 @@
         <div class="comparacion" *ngIf="objetivo as o">
           <div class="comparacion-top">
             <div>
-              <h3 class="comparacion-carrera">{{ o.carrera.carrera }}</h3>
+              <h3 class="comparacion-carrera">{{ nombreCarrera(o.carrera) }}</h3>
               <p class="comparacion-institucion">
                 {{ o.carrera.nombre_institucion }}
                 <ng-container *ngIf="o.carrera.sede"> · {{ o.carrera.sede }}</ng-container>
@@ -571,7 +571,7 @@
 
             <ion-item slot="header" lines="none" detail="false">
               <ion-label>
-                <h2>{{ cs.carrera.carrera }}</h2>
+                <h2>{{ nombreCarrera(cs.carrera) }}</h2>
                 <p class="institucion">
                   {{ cs.carrera.nombre_institucion }} · {{ cs.carrera.region_sede }}
                 </p>
