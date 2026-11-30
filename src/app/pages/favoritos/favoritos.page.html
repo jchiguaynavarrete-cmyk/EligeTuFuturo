@@ -169,6 +169,17 @@
                     <div class="bar"><div class="fill" [style.width.%]="pesoNum(c.psu_historia)"></div></div>
                   </div>
                 </div>
+
+                <!-- Promedio, no corte: el corte es más bajo y la base no lo trae. -->
+                <div class="promedio-ingreso" *ngIf="promedioIngreso(c) as prom">
+                  <p>
+                    Puntaje promedio de quienes entraron: <b>{{ prom }} puntos</b>.
+                    <span class="promedio-nota">El último en entrar suele tener menos.</span>
+                  </p>
+                  <button type="button" class="promedio-enlace" (click)="irASimulador()">
+                    Calcula el tuyo en el Simulador →
+                  </button>
+                </div>
               </div>
 
             </ion-accordion>

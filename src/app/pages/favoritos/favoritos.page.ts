@@ -157,6 +157,22 @@ export class FavoritosPage implements OnInit {
     return this.pPeso(c.psu_historia ?? c.historia);
   }
 
+  /**
+   * Promedio PAES de quienes se matricularon en primer año, o null.
+   *
+   * NO es el puntaje de corte (el del último que entró, siempre más bajo):
+   * por eso la pantalla dice "promedio de quienes entraron".
+   */
+  promedioIngreso(c: any): number | null {
+    const n = parseFloat(String(c?.promedio_psu_1er_anyo ?? '').trim());
+    if (!isFinite(n) || n < 100 || n > 1000) return null;
+    return Math.round(n);
+  }
+
+  irASimulador(): void {
+    this.router.navigateByUrl('/tabs/simulador');
+  }
+
   // ======================
   // IMPRIMIR
   // ======================
