@@ -450,6 +450,70 @@
   }
 }
 
+.btn-google {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--app-link);
+  text-decoration: none;
+
+  &:hover {
+    background: rgba(var(--app-ink), 0.06);
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-link);
+    outline-offset: 2px;
+  }
+}
+
+/* --------------------------- Recordatorios --------------------------- */
+.recordatorios {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+
+  margin-bottom: 26px;
+  padding: 18px 22px;
+
+  border-radius: 18px;
+  border: 1px solid rgba(126, 179, 255, 0.3);
+  background: rgba(var(--app-velo-rgb), 0.62);
+  backdrop-filter: blur(14px);
+}
+
+.recordatorios-texto {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.recordatorios-titulo {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--app-text);
+}
+
+.recordatorios-ayuda {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+}
+
+.btn-todas {
+  flex-shrink: 0;
+}
+
 /* ------------------------------- Vacío ------------------------------- */
 .vacio {
   padding: 44px 24px;

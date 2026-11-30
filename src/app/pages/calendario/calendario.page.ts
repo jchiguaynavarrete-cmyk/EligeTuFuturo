@@ -21,7 +21,6 @@ interface HitoPaes extends FechaPaes {
   estado: 'pasada' | 'hoy' | 'proxima' | 'futura';
 }
 
-const SALTO = String.fromCharCode(10);
 
 @Component({
   selector: 'app-calendario',
@@ -128,62 +127,145 @@ export class CalendarioPage {
     return `Hace ${Math.abs(h.dias)} días`;
   }
 
+  /** Las que todavía no ocurren: las únicas que vale la pena agendar. */
+  get pendientes(): HitoPaes[] {
+    return this.hitos.filter((h) => h.dias >= 0);
+  }
+
   /**
-   * Descarga el hito como archivo de calendario.
+   * Descarga el hito como archivo de calendario (.ics).
    *
-   * Antes el botón decía "Recibir aviso" y solo mostraba un cartel: no
-   * enviaba nada ni quedaba registrado en ninguna parte. Un archivo .ics
-   * lo agrega al calendario del teléfono o del computador de verdad, y
-   * no necesita permisos ni servidor.
+   * El archivo lo agrega al calendario del teléfono o del computador, y
+   * es ese calendario el que avisa (una semana antes y el día anterior),
+   * aunque la estudiante no vuelva a abrir la app. No necesita permisos
+   * ni servidor.
    */
   async agendar(h: HitoPaes): Promise<void> {
+    await this.descargarIcs([h], this.aNombreArchivo(h.titulo));
+  }
+
+  /** Todas las fechas pendientes en un solo archivo. */
+  async agendarTodas(): Promise<void> {
+    const pendientes = this.pendientes;
+    if (!pendientes.length) return;
+    await this.descargarIcs(pendientes, 'calendario-paes');
+  }
+
+  /**
+   * Enlace para agregar el hito directo en Google Calendar.
+   *
+   * En Android el .ics suele quedar en Descargas sin abrir el calendario;
+   * este enlace evita ese paso. Google no acepta recordatorios por enlace:
+   * usa los avisos que la persona tenga configurados por defecto.
+   */
+  enlaceGoogle(h: HitoPaes): string {
+    const params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: h.titulo,
+      dates: `${this.aIcsDia(h.cuando)}/${this.aIcsDia(this.diaSiguiente(h.cuando))}`,
+      details: h.descripcion ?? '',
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }
+
+  private async descargarIcs(hitos: HitoPaes[], nombre: string): Promise<void> {
     try {
-      const ics = this.construirIcs(h);
+      const ics = this.construirIcs(hitos);
       const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
       const url = URL.createObjectURL(blob);
 
       const enlace = document.createElement('a');
       enlace.href = url;
-      enlace.download = `${this.aNombreArchivo(h.titulo)}.ics`;
+      enlace.download = `${nombre}.ics`;
+      document.body.appendChild(enlace);
       enlace.click();
+      enlace.remove();
 
-      URL.revokeObjectURL(url);
-      await this.avisar('Listo. Abre el archivo para agregarlo a tu calendario.');
+      // Safari y Firefox cancelan la descarga si el enlace se revoca en el
+      // mismo instante del clic.
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+
+      await this.avisar(
+        hitos.length === 1
+          ? 'Listo. Abre el archivo para agregarlo a tu calendario.'
+          : `Listo. Abre el archivo para agregar las ${hitos.length} fechas a tu calendario.`
+      );
     } catch (err) {
       console.error('No se pudo generar el archivo:', err);
       await this.avisar('No pudimos generar el archivo de calendario.');
     }
   }
 
-  private construirIcs(h: HitoPaes): string {
-    const dia = h.fecha.replace(/-/g, '');
+  /**
+   * Arma el archivo según el estándar iCalendar (RFC 5545).
+   *
+   * Detalles que los calendarios exigen y que antes faltaban: saltos de
+   * línea CRLF, DTSTAMP en cada evento y comas, puntos y comas y saltos
+   * escapados en los textos (si no, Outlook e iPhone cortan o rechazan
+   * el evento).
+   *
+   * Recordatorios: un evento de día completo empieza a las 00:00, así que
+   * "-P1D" sonaba a medianoche. Se restan horas para que suenen a las
+   * 9:00: -P6DT15H es 7 días antes a las 9:00 y -PT15H, el día anterior.
+   */
+  private construirIcs(hitos: HitoPaes[]): string {
+    const sello = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
-    // Un evento de día completo termina al día siguiente, según el formato.
-    const siguiente = new Date(h.cuando);
-    siguiente.setDate(siguiente.getDate() + 1);
-    const finDia =
-      siguiente.getFullYear().toString() +
-      String(siguiente.getMonth() + 1).padStart(2, '0') +
-      String(siguiente.getDate()).padStart(2, '0');
+    const eventos: string[] = [];
+    for (const h of hitos) eventos.push(
+      'BEGIN:VEVENT',
+      `UID:paes-${h.id}-${h.fecha}@eligetufuturo`,
+      `DTSTAMP:${sello}`,
+      `DTSTART;VALUE=DATE:${this.aIcsDia(h.cuando)}`,
+      `DTEND;VALUE=DATE:${this.aIcsDia(this.diaSiguiente(h.cuando))}`,
+      `SUMMARY:${this.escaparIcs(h.titulo)}`,
+      `DESCRIPTION:${this.escaparIcs(h.descripcion ?? '')}`,
+      'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM',
+      'TRIGGER:-P6DT15H',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${this.escaparIcs(`En una semana: ${h.titulo}`)}`,
+      'END:VALARM',
+      'BEGIN:VALARM',
+      'TRIGGER:-PT15H',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${this.escaparIcs(`Mañana: ${h.titulo}`)}`,
+      'END:VALARM',
+      'END:VEVENT',
+    );
 
     return [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
       'PRODID:-//EligeTuFuturo//Calendario PAES//ES',
-      'BEGIN:VEVENT',
-      `UID:paes-${h.id}@eligetufuturo`,
-      `DTSTART;VALUE=DATE:${dia}`,
-      `DTEND;VALUE=DATE:${finDia}`,
-      `SUMMARY:${h.titulo}`,
-      `DESCRIPTION:${h.descripcion ?? ''}`,
-      'BEGIN:VALARM',
-      'TRIGGER:-P1D',
-      'ACTION:DISPLAY',
-      `DESCRIPTION:Mañana: ${h.titulo}`,
-      'END:VALARM',
-      'END:VEVENT',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      ...eventos,
       'END:VCALENDAR',
-    ].join(SALTO);
+    ].join('\r\n') + '\r\n';
+  }
+
+  private escaparIcs(texto: string): string {
+    return texto
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\r?\n/g, '\\n');
+  }
+
+  private aIcsDia(d: Date): string {
+    return (
+      d.getFullYear().toString() +
+      String(d.getMonth() + 1).padStart(2, '0') +
+      String(d.getDate()).padStart(2, '0')
+    );
+  }
+
+  /** Un evento de día completo termina al día siguiente, según el formato. */
+  private diaSiguiente(d: Date): Date {
+    const s = new Date(d);
+    s.setDate(s.getDate() + 1);
+    return s;
   }
 
   private aNombreArchivo(titulo: string): string {
