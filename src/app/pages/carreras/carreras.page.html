@@ -264,6 +264,33 @@
               </div>
             </div>
 
+            <!-- Qué es la carrera, qué se hace y dónde se trabaja. -->
+            <section class="sobre-carrera" *ngIf="infoCarrera(carrera) as info">
+              <h3 class="titulo-seccion">Sobre la carrera</h3>
+              <p class="sobre-resumen">{{ info.resumen }}</p>
+
+              <div class="sobre-columnas">
+                <div class="sobre-bloque">
+                  <h4>Qué se hace</h4>
+                  <ul>
+                    <li *ngFor="let t of info.tareas">{{ t }}</li>
+                  </ul>
+                </div>
+                <div class="sobre-bloque">
+                  <h4>Dónde se trabaja</h4>
+                  <ul>
+                    <li *ngFor="let l of info.lugares">{{ l }}</li>
+                  </ul>
+                </div>
+              </div>
+
+              <p class="sobre-nota">
+                {{ info.general
+                  ? 'Descripción general del área. El plan de estudios exacto depende de cada institución.'
+                  : 'Descripción orientativa. El plan de estudios exacto depende de cada institución.' }}
+              </p>
+            </section>
+
             <!-- Promedio, no corte: el corte es más bajo y la base no lo trae. -->
             <div class="promedio-ingreso" *ngIf="promedioIngreso(carrera) as prom">
               <p>

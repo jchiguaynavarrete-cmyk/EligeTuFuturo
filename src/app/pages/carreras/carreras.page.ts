@@ -22,6 +22,7 @@ import {
 
 import { CarrerasService, CarreraDoc } from '../../services/carreras.service';
 import { FavoritosService } from '../../services/favoritos.service';
+import { descripcionCarrera, DescripcionCarrera } from 'src/app/models/descripciones-carreras.model';
 import { UsoService } from '../../services/uso.service';
 
 @Component({
@@ -135,6 +136,18 @@ export class CarrerasPage implements OnInit {
 
   irAlSimulador() {
     this.router.navigateByUrl('/tabs/simulador');
+  }
+
+  /** Descripciones ya calculadas, por nombre y área: la plantilla las pide en cada repintado. */
+  private cacheDescripciones = new Map<string, DescripcionCarrera | null>();
+
+  /** En qué consiste la carrera, qué se hace y dónde se trabaja. */
+  infoCarrera(c: any): DescripcionCarrera | null {
+    const clave = `${c?.carrera ?? ''}|${c?.area_cineunesco ?? ''}`;
+    if (!this.cacheDescripciones.has(clave)) {
+      this.cacheDescripciones.set(clave, descripcionCarrera(c?.carrera, c?.area_cineunesco));
+    }
+    return this.cacheDescripciones.get(clave) ?? null;
   }
 
   /**

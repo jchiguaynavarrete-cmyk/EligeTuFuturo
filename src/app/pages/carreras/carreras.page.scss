@@ -694,3 +694,64 @@ ion-accordion ion-label {
     outline-offset: 2px;
   }
 }
+
+/* Sobre la carrera: en qué consiste, qué se hace y dónde se trabaja */
+.sobre-carrera {
+  margin-top: 4px;
+}
+
+.sobre-resumen {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--app-text);
+}
+
+.sobre-columnas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 700px) {
+  .sobre-columnas {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+  }
+}
+
+.sobre-bloque {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--app-ink), 0.12);
+  background: rgba(var(--app-ink), 0.04);
+
+  h4 {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--app-text);
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  li {
+    margin: 0 0 4px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--app-text-muted);
+  }
+
+  li:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.sobre-nota {
+  margin: 10px 2px 0;
+  font-size: 12px;
+  color: rgba(var(--app-ink), 0.5);
+}
