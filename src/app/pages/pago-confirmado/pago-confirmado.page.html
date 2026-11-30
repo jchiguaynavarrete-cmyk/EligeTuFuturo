@@ -100,7 +100,10 @@
 
       <!-- ====================== Próximos pasos ====================== -->
       <section class="panel pasos" *ngIf="autorizado">
-        <h2 class="pasos-titulo">Tu plan ya está activo</h2>
+        <h2 class="pasos-titulo">
+          <ng-container *ngIf="nombrePlan">Tu {{ nombrePlan }} ya está activo</ng-container>
+          <ng-container *ngIf="!nombrePlan">Tu plan ya está activo</ng-container>
+        </h2>
         <p class="pasos-intro">
           No queda nada pendiente: puedes empezar a usarlo ahora.
         </p>
@@ -117,7 +120,17 @@
             <span class="numero" aria-hidden="true">2</span>
             <div class="paso-texto">
               <strong>Plan activado</strong>
-              <p>Tu institución quedó habilitada con el plan contratado.</p>
+              <p>
+                <ng-container *ngIf="solicitud?.nombreInstitucion">
+                  {{ solicitud?.nombreInstitucion }}
+                </ng-container>
+                <ng-container *ngIf="!solicitud?.nombreInstitucion">
+                  Tu institución
+                </ng-container>
+                quedó habilitada con el
+                <b *ngIf="nombrePlan">{{ nombrePlan }}</b><ng-container *ngIf="!nombrePlan">plan contratado</ng-container>.
+              </p>
+              <p class="paso-detalle" *ngIf="plan?.cobertura">{{ plan?.cobertura }}</p>
             </div>
           </li>
           <li class="paso">
@@ -127,6 +140,9 @@
               <p>
                 Desde el panel institucional puedes revisar la vigencia del plan
                 y la cobertura contratada.
+              </p>
+              <p class="paso-detalle" *ngIf="vigenciaHasta">
+                Vigente hasta el {{ vigenciaHasta }}.
               </p>
             </div>
           </li>

@@ -8,7 +8,8 @@ import { firstValueFrom } from 'rxjs';
 
 import { PagosService, ResultadoRetorno } from 'src/app/services/pagos.service';
 import { SolicitudesService } from 'src/app/services/solicitudes.service';
-import { Pago, Solicitud } from 'src/app/models/planes.model';
+import { PlanesService } from 'src/app/services/planes.service';
+import { Pago, Plan, Solicitud } from 'src/app/models/planes.model';
 
 @Component({
   selector: 'app-pago-confirmado',
@@ -20,12 +21,21 @@ import { Pago, Solicitud } from 'src/app/models/planes.model';
 export class PagoConfirmadoPage {
   private pagosService = inject(PagosService);
   private solicitudesService = inject(SolicitudesService);
+  private planesService = inject(PlanesService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
 
   resultado: ResultadoRetorno = 'error';
   pago: Pago | null = null;
   solicitud: Solicitud | null = null;
+
+  /**
+   * El plan contratado, con su cobertura y duración.
+   *
+   * La pantalla decía "el plan contratado" sin nombrarlo: quien acaba de
+   * pagar quiere leer qué compró, no una fórmula.
+   */
+  plan: Plan | null = null;
 
   cargando = true;
   motivo = '';
@@ -54,6 +64,14 @@ export class PagoConfirmadoPage {
         this.solicitud = await firstValueFrom(
           this.solicitudesService.getSolicitud(this.pago.solicitudId)
         );
+      }
+
+      // El detalle del plan es un adorno: si falla, la confirmación del
+      // pago —que es lo que importa— se muestra igual.
+      if (this.solicitud?.planId) {
+        this.plan = await firstValueFrom(
+          this.planesService.getPlan(this.solicitud.planId)
+        ).catch(() => null);
       }
     } catch (err) {
       console.error(err);
@@ -86,6 +104,36 @@ export class PagoConfirmadoPage {
     return this.motivo
       ? this.pagosService.mensajeDeError(this.motivo)
       : 'Ocurrió un problema al verificar el pago. Si el cobro se realizó, contáctanos.';
+  }
+
+  /** "Plan Territorial" si se conoce; "plan" a secas si no llegó el dato. */
+  get nombrePlan(): string {
+    return this.solicitud?.planNombre || this.plan?.nombre || '';
+  }
+
+  /**
+   * Hasta cuándo rige: la fecha del pago más la duración del plan.
+   *
+   * Se cuenta desde la transacción y no desde hoy, porque esta pantalla
+   * se puede volver a abrir meses después —el enlace queda en el
+   * historial— y entonces diría una vigencia que se corre sola.
+   */
+  get vigenciaHasta(): string {
+    const meses = this.plan?.duracionMeses;
+    if (!meses) return '';
+
+    const pagado = this.pago?.transactionDate
+      ? new Date(this.pago.transactionDate as any)
+      : null;
+
+    const hasta =
+      pagado && !isNaN(pagado.getTime()) ? new Date(pagado) : new Date();
+    hasta.setMonth(hasta.getMonth() + meses);
+    return hasta.toLocaleDateString('es-CL', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
   }
 
   irAlPanel(): void {

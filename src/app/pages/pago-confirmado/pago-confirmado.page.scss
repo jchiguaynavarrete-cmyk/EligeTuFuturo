@@ -418,3 +418,12 @@
   line-height: 1.55;
   color: rgba(var(--app-ink), 0.46);
 }
+
+/* Dato concreto bajo un paso: cobertura, vigencia. */
+.paso-detalle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--app-link);
+  font-weight: 700;
+}
