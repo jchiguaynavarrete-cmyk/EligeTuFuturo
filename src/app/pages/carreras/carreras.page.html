@@ -200,9 +200,28 @@
               <span class="dato"><span>Arancel</span><b>{{ carrera.valor_arancel || '—' }}</b></span>
             </div>
 
-            <h3 class="titulo-seccion">Ponderaciones</h3>
+            <!--
+              Sin ninguna ponderación la carrera no pide PAES: se dice eso
+              en vez de dibujar seis barras en cero, que se leen como si
+              el dato faltara.
+            -->
+            <div class="admision-directa" *ngIf="!pidePaes(carrera)">
+              <span class="admision-icono" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+              <p>
+                <b>Admisión directa.</b> Esta carrera no selecciona por PAES:
+                se postula con la licencia de enseñanza media y los
+                requisitos que pida la institución.
+              </p>
+            </div>
 
-            <div class="ponderaciones">
+            <h3 class="titulo-seccion" *ngIf="pidePaes(carrera)">Ponderaciones</h3>
+
+            <div class="ponderaciones" *ngIf="pidePaes(carrera)">
               <div class="pond">
                 <div class="pond-top">
                   <span>Lenguaje</span>

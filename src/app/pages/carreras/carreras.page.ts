@@ -138,6 +138,25 @@ export class CarrerasPage implements OnInit {
     this.router.navigateByUrl('/tabs/simulador');
   }
 
+  /**
+   * Si la carrera selecciona por PAES.
+   *
+   * No hay una columna que lo diga: se deduce de las ponderaciones. Si
+   * ninguna pesa, no hay nada que ponderar, y esas 2.356 carreras
+   * —casi todas de CFT e IP— son de admisión directa.
+   */
+  pidePaes(c: any): boolean {
+    const n = (v: any) => parseFloat(String(v ?? '').trim()) || 0;
+    return (
+      n(c?.psu_lenguaje) > 0 ||
+      n(c?.psu_matematicas) > 0 ||
+      n(c?.psu_historia) > 0 ||
+      n(c?.psu_ciencias) > 0 ||
+      n(c?.ranking) > 0 ||
+      n(c?.notas_em) > 0
+    );
+  }
+
   /** Descripciones ya calculadas, por nombre y área: la plantilla las pide en cada repintado. */
   private cacheDescripciones = new Map<string, DescripcionCarrera | null>();
 
