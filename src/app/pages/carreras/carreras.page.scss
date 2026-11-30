@@ -266,8 +266,10 @@
     border-color: rgba(79, 124, 255, 0.8);
     background: rgba(79, 124, 255, 0.16);
 
+    /* El texto del color normal de la app (negro en modo claro, blanco en
+       oscuro): el celeste se perdía sobre el fondo iluminado. */
     .filtro-etiqueta {
-      color: #9ec1ff;
+      color: var(--app-text);
     }
   }
 
@@ -278,6 +280,7 @@
     --placeholder-opacity: 1;
 
     max-width: 180px;
+    font-family: inherit;
     font-size: 14px;
     font-weight: 700;
     color: var(--app-text);

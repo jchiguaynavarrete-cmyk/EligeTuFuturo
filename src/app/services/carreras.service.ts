@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, from } from 'rxjs';
 
 import { SupabaseClientService } from '../core/supabase.client';
+import { PATRONES_ESTATALES, TipoInstitucion } from '../models/tipo-institucion.model';
 
 export interface Carrera {
   // ====== BÁSICOS (UI) ======
@@ -134,6 +135,8 @@ export class CarrerasService {
     nivel?: 'todas' | 'tecnica' | 'profesional';
     /** true deja fuera los programas de continuidad (ver más abajo). */
     ocultarContinuidad?: boolean;
+    /** 'estatal' o 'privada'; sin valor (o 'todas') no filtra. */
+    tipoInstitucion?: TipoInstitucion;
     orden?: 'nombre' | 'arancel' | 'duracion';
     /** Acota a lo cargado hace poco. Ver más abajo. */
     subidas?: 'todas' | 'hoy' | 'semana' | 'con-fecha';
@@ -223,6 +226,18 @@ export class CarrerasService {
         .not('carrera', 'ilike', '%SEGUNDA TITULACION%')
         .not('carrera', 'ilike', '%PARA TECNICOS%')
         .not('carrera', 'ilike', '%LICENCIADOS%');
+    }
+
+    // Estatal o privada: la lista de estatales está en tipo-institucion.model.
+    if (opts.tipoInstitucion === 'estatal') {
+      consulta = consulta.or(
+        PATRONES_ESTATALES.map((p) => `nombre_institucion.ilike.${p}`).join(',')
+      );
+    }
+    if (opts.tipoInstitucion === 'privada') {
+      for (const p of PATRONES_ESTATALES) {
+        consulta = consulta.not('nombre_institucion', 'ilike', p);
+      }
     }
 
     const termino = (opts.busqueda ?? '').trim();

@@ -23,6 +23,7 @@ import {
 import { CarrerasService, CarreraDoc } from '../../services/carreras.service';
 import { FavoritosService } from '../../services/favoritos.service';
 import { nombreCarrera } from 'src/app/models/nombre-carrera.model';
+import { esEstatal, TipoInstitucion } from 'src/app/models/tipo-institucion.model';
 import { descripcionCarrera, DescripcionCarrera } from 'src/app/models/descripciones-carreras.model';
 import { UsoService } from '../../services/uso.service';
 
@@ -69,6 +70,51 @@ export class CarrerasPage implements OnInit {
   filtroInstitucion = 'TODAS';
   filtroHorario = 'TODOS';
   searchTerm = '';
+
+  /** Siglas que se dejan en mayúscula al mostrar nombres de instituciones. */
+  private static readonly SIGLAS = new Set([
+    'CFT', 'IP', 'UC', 'UCN', 'PUCV', 'DUOC', 'INACAP', 'AIEP', 'IACC', 'IPG', 'SEK',
+    'UNIACC', 'ENAC', 'CEDUC', 'CENCO', 'EATRI', 'IPLACEX', 'TNS', 'DR.', 'G.',
+  ]);
+  private static readonly MINUSCULAS = new Set(['DE', 'DEL', 'LA', 'LAS', 'LOS', 'Y', 'E', 'EN', 'EL']);
+
+  /**
+   * Texto de las opciones de los filtros. La base trae algunos valores en
+   * MAYÚSCULAS ("TODAS", "UNIVERSIDAD DE CHILE") y otros no ("Valparaíso"),
+   * y mezclados se veían disparejos. Solo cambia lo que se muestra.
+   */
+  etiqueta(valor: string): string {
+    if (valor === 'TODAS') return 'Todas';
+    if (valor === 'TODOS') return 'Todos';
+    if (!valor || valor !== valor.toUpperCase()) return valor;
+
+    return valor
+      .split(' ')
+      .map((palabra, i) => {
+        if (CarrerasPage.SIGLAS.has(palabra)) return palabra;
+        if (i > 0 && CarrerasPage.MINUSCULAS.has(palabra)) return palabra.toLowerCase();
+        return palabra.charAt(0) + palabra.slice(1).toLowerCase();
+      })
+      .join(' ');
+  }
+
+  /** Estatales (Universidades del Estado y CFT regionales), privadas o todas. */
+  filtroTipoInstitucion: TipoInstitucion = 'todas';
+
+  /** Instituciones del selector, acotadas al tipo elegido. */
+  get institucionesVisibles(): string[] {
+    if (this.filtroTipoInstitucion === 'todas') return this.instituciones;
+    const quiereEstatal = this.filtroTipoInstitucion === 'estatal';
+    return this.instituciones.filter((i) => i === 'TODAS' || esEstatal(i) === quiereEstatal);
+  }
+
+  elegirTipoInstitucion(): void {
+    // Si la institución elegida no es del tipo nuevo, la lista quedaría vacía.
+    if (!this.institucionesVisibles.includes(this.filtroInstitucion)) {
+      this.filtroInstitucion = 'TODAS';
+    }
+    this.aplicarFiltros();
+  }
 
   /** Técnicas, profesionales o todas. Va siempre a la vista, fuera del panel. */
   filtroNivel: 'todas' | 'tecnica' | 'profesional' = 'todas';
@@ -225,6 +271,7 @@ export class CarrerasPage implements OnInit {
         horario: this.filtroHorario,
         nivel: this.filtroNivel,
         ocultarContinuidad: !this.mostrarContinuidad,
+        tipoInstitucion: this.filtroTipoInstitucion,
         orden: this.orden,
         pagina: this.pagina - 1,
         tamano: this.porPagina,
@@ -270,6 +317,7 @@ export class CarrerasPage implements OnInit {
     this.filtroRegion = 'TODAS';
     this.filtroInstitucion = 'TODAS';
     this.filtroHorario = 'TODOS';
+    this.filtroTipoInstitucion = 'todas';
     this.filtroNivel = 'todas';
     this.mostrarContinuidad = false;
     this.searchTerm = '';
@@ -291,6 +339,7 @@ export class CarrerasPage implements OnInit {
     return [
       this.filtroArea !== 'TODAS',
       this.filtroRegion !== 'TODAS',
+      this.filtroTipoInstitucion !== 'todas',
       this.filtroInstitucion !== 'TODAS',
       this.filtroHorario !== 'TODOS',
       this.orden !== 'nombre',
