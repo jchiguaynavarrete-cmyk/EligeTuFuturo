@@ -13,11 +13,14 @@ export interface FilaUso {
 export interface ResumenUso {
   vistas: number;
   busquedas: number;
+  clics_admision: number;
   personas: number;
   favoritos: number;
   mas_vistas: FilaUso[];
   mas_buscado: FilaUso[];
   mas_guardadas: FilaUso[];
+  mas_admision: FilaUso[];
+  mas_regiones: FilaUso[];
 }
 
 /**
@@ -60,6 +63,28 @@ export class UsoService {
       carrera_id: Number(c.id) || null,
       carrera: c.carrera ?? null,
       institucion: c.nombre_institucion ?? null,
+      region: c.region_sede ?? null,
+    });
+  }
+
+  /**
+   * Tocó "Ir al sitio de admisión".
+   *
+   * Es el registro que más vale: mide intención de postular, no
+   * curiosidad. Es lo que se le muestra a una institución cuando se le
+   * ofrece el servicio —"te llegaron 40 visitas este mes"—, y por eso no
+   * se descarta la repetición como en las vistas: dos clics en días
+   * distintos son dos intenciones.
+   */
+  registrarClicAdmision(c: CarreraDoc): void {
+    if (!c) return;
+
+    void this.guardar({
+      tipo: 'clic_admision',
+      carrera_id: Number(c.id) || null,
+      carrera: c.carrera ?? null,
+      institucion: c.nombre_institucion ?? null,
+      region: c.region_sede ?? null,
     });
   }
 
@@ -120,11 +145,14 @@ export class UsoService {
     return {
       vistas: r.vistas ?? 0,
       busquedas: r.busquedas ?? 0,
+      clics_admision: r.clics_admision ?? 0,
       personas: r.personas ?? 0,
       favoritos: r.favoritos ?? 0,
       mas_vistas: r.mas_vistas ?? [],
       mas_buscado: r.mas_buscado ?? [],
       mas_guardadas: r.mas_guardadas ?? [],
+      mas_admision: r.mas_admision ?? [],
+      mas_regiones: r.mas_regiones ?? [],
     };
   }
 }

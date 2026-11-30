@@ -212,9 +212,32 @@
 
 /* ----------------------------- Rankings ----------------------------- */
 /*
- * Una barra por fila, medida contra la primera. Con diez filas y un
- * numero al lado se compara mas rapido que con cualquier grafico.
+ * Puesto, nombre con su barra, y el numero a la derecha. La barra se
+ * mide contra el primero: con diez filas se compara de un vistazo, sin
+ * tener que leer los numeros uno por uno.
  */
+.bloque-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+
+  .titulo-panel {
+    margin: 0;
+  }
+}
+
+.bloque-icono {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgba(79, 124, 255, 0.16);
+  color: #7ea6ff;
+}
+
 .ranking {
   margin: 0;
   padding: 0;
@@ -222,43 +245,94 @@
 
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
+  gap: 4px;
 
-.fila-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 5px;
-}
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border-radius: 12px;
+    transition: background 140ms ease;
 
-.fila-nombre {
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--app-text);
-
-  small {
-    font-weight: 600;
-    color: var(--app-text-muted);
+    &:hover {
+      background: rgba(var(--app-ink), 0.06);
+    }
   }
 }
 
-.fila-nombre.termino {
-  font-style: italic;
+.puesto {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(var(--app-ink), 0.08);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--app-text-muted);
+}
+
+.puesto.primero {
+  background: #4f7cff;
+  color: #fff;
+}
+
+.fila {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fila-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.fila-nombre {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--app-text);
+  overflow-wrap: anywhere;
+}
+
+.fila-detalle {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--app-text-muted);
+  overflow-wrap: anywhere;
 }
 
 .fila-veces {
   flex-shrink: 0;
-  font-size: 14px;
-  font-weight: 800;
-  color: var(--app-text);
+  min-width: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.1;
+
+  b {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--app-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  small {
+    font-size: 11px;
+    color: var(--app-text-muted);
+  }
 }
 
 .barra {
-  height: 9px;
-  border-radius: 999px;
+  display: block;
+  height: 6px;
+  border-radius: 3px;
   overflow: hidden;
   background: rgba(var(--app-ink), 0.1);
 }
@@ -266,16 +340,39 @@
 .relleno {
   display: block;
   height: 100%;
-  border-radius: 999px;
+  min-width: 6px;
+  border-radius: 3px;
   background: linear-gradient(100deg, #8b5cf6, #4f7cff 70%);
 }
 
-.relleno.buscado {
-  background: linear-gradient(100deg, #4f7cff, #22d3ee 70%);
+.sin-datos {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(var(--app-ink), 0.2);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
 }
 
-.relleno.guardado {
-  background: linear-gradient(100deg, #f97316, #f59e0b 70%);
+/* La cifra lleva su icono a la izquierda. */
+.cifra {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+}
+
+.cifra-icono {
+  grid-row: span 2;
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(79, 124, 255, 0.16);
+  color: #7ea6ff;
 }
 
 /* ------------------------------ Atajo ------------------------------ */

@@ -53,21 +53,15 @@
     <ng-container *ngIf="!cargando && !error && datos as d">
       <!-- ========================= Cifras ========================= -->
       <section class="cifras">
-        <div class="cifra">
-          <span class="cifra-valor">{{ d.vistas }}</span>
-          <span class="cifra-nombre">carreras abiertas</span>
-        </div>
-        <div class="cifra">
-          <span class="cifra-valor">{{ d.busquedas }}</span>
-          <span class="cifra-nombre">búsquedas</span>
-        </div>
-        <div class="cifra">
-          <span class="cifra-valor">{{ d.favoritos }}</span>
-          <span class="cifra-nombre">guardadas en favoritos</span>
-        </div>
-        <div class="cifra">
-          <span class="cifra-valor">{{ d.personas }}</span>
-          <span class="cifra-nombre">personas distintas</span>
+        <div class="cifra" *ngFor="let k of cifras">
+          <span class="cifra-icono" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path [attr.d]="k.icono" />
+            </svg>
+          </span>
+          <span class="cifra-valor">{{ k.valor }}</span>
+          <span class="cifra-nombre">{{ k.texto }}</span>
         </div>
       </section>
 
@@ -77,78 +71,46 @@
         <p class="ayuda-panel">
           Esta pantalla se llena sola a medida que la gente usa la
           aplicación. Para verla funcionando, entra a <b>Carreras</b>,
-          busca algo y abre un par de carreras: al volver aquí ya
-          aparecen.
+          busca algo, abre un par de carreras y toca
+          “Ir al sitio de admisión”: al volver aquí ya aparecen.
         </p>
       </section>
 
-      <!-- ====================== Más abiertas ====================== -->
-      <section class="panel" *ngIf="d.mas_vistas.length">
-        <h2 class="titulo-panel">Las carreras más abiertas</h2>
-        <p class="ayuda-panel">
-          Cuántas veces alguien desplegó el detalle para verle las
-          ponderaciones, el arancel y las vacantes.
-        </p>
+      <!-- ======================== Rankings ======================== -->
+      <section class="panel bloque" *ngFor="let b of bloques" [class.ancho]="b.ancho">
+        <header class="bloque-cabecera">
+          <span class="bloque-icono" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path [attr.d]="b.icono" />
+            </svg>
+          </span>
+          <h2 class="titulo-panel">{{ b.titulo }}</h2>
+        </header>
+        <p class="ayuda-panel">{{ b.ayuda }}</p>
 
-        <ol class="ranking">
-          <li *ngFor="let f of d.mas_vistas; trackBy: trackPorNombre">
-            <div class="fila-top">
-              <span class="fila-nombre">
-                {{ f.nombre }}
-                <small *ngIf="f.institucion"> · {{ f.institucion }}</small>
+        <ol class="ranking" *ngIf="b.datos.length">
+          <li *ngFor="let f of b.datos; let i = index; trackBy: trackPorNombre">
+            <span class="puesto" [class.primero]="i === 0">{{ i + 1 }}</span>
+
+            <span class="fila">
+              <span class="fila-texto">
+                <span class="fila-nombre">{{ bonito(f.nombre) }}</span>
+                <span class="fila-detalle" *ngIf="f.institucion">{{ bonito(f.institucion) }}</span>
               </span>
-              <b class="fila-veces">{{ f.veces }}</b>
-            </div>
-            <div class="barra">
-              <span class="relleno" [style.width.%]="ancho(f, d.mas_vistas)"></span>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <!-- ====================== Más buscado ====================== -->
-      <section class="panel" *ngIf="d.mas_buscado.length">
-        <h2 class="titulo-panel">Lo que más se busca</h2>
-        <p class="ayuda-panel">
-          Lo que la gente escribe en el buscador del catálogo. Si algo se
-          busca mucho y no aparece, falta en la base.
-        </p>
-
-        <ol class="ranking">
-          <li *ngFor="let f of d.mas_buscado; trackBy: trackPorNombre">
-            <div class="fila-top">
-              <span class="fila-nombre termino">“{{ f.nombre }}”</span>
-              <b class="fila-veces">{{ f.veces }}</b>
-            </div>
-            <div class="barra">
-              <span class="relleno buscado" [style.width.%]="ancho(f, d.mas_buscado)"></span>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <!-- ===================== Más guardadas ===================== -->
-      <section class="panel" *ngIf="d.mas_guardadas.length">
-        <h2 class="titulo-panel">Las más guardadas en favoritos</h2>
-        <p class="ayuda-panel">
-          Mirar una carrera es curiosidad; guardarla es interés. Este es
-          el único ranking con historia anterior a hoy.
-        </p>
-
-        <ol class="ranking">
-          <li *ngFor="let f of d.mas_guardadas; trackBy: trackPorNombre">
-            <div class="fila-top">
-              <span class="fila-nombre">
-                {{ f.nombre }}
-                <small *ngIf="f.institucion"> · {{ f.institucion }}</small>
+              <span class="barra" aria-hidden="true">
+                <span class="relleno" [style.width.%]="ancho(f, b.datos)"></span>
               </span>
-              <b class="fila-veces">{{ f.veces }}</b>
-            </div>
-            <div class="barra">
-              <span class="relleno guardado" [style.width.%]="ancho(f, d.mas_guardadas)"></span>
-            </div>
+            </span>
+
+            <span class="fila-veces">
+              <b>{{ f.veces }}</b>
+              <small>{{ f.veces === 1 ? 'vez' : 'veces' }}</small>
+            </span>
           </li>
         </ol>
+
+        <p class="sin-datos" *ngIf="!b.datos.length">{{ b.vacio }}</p>
       </section>
 
       <a class="atajo" routerLink="/tabs/carreras">
@@ -163,8 +125,8 @@
       </a>
 
       <p class="nota-fuente">
-        Se registra qué carrera se abrió y qué se escribió en el buscador,
-        junto a la cuenta que lo hizo. Nada más.
+        Se registra qué se busca, qué carrera se abre y a qué institución
+        se sale, junto a la cuenta que lo hizo. Ningún dato personal más.
       </p>
     </ng-container>
   </div>

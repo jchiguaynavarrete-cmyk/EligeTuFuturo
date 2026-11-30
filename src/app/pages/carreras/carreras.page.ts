@@ -57,7 +57,8 @@ export class CarrerasPage implements OnInit {
 
   private carrerasService = inject(CarrerasService);
   private favoritosService = inject(FavoritosService);
-  private uso = inject(UsoService);
+  /** Público: la plantilla registra desde aquí el clic a admisión. */
+  readonly uso = inject(UsoService);
   private router = inject(Router);
 
   carreras: CarreraDoc[] = [];
