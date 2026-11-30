@@ -24,6 +24,7 @@ import { CarrerasService, CarreraDoc } from '../../services/carreras.service';
 import { FavoritosService } from '../../services/favoritos.service';
 import { nombreCarrera } from 'src/app/models/nombre-carrera.model';
 import { esEstatal, TipoInstitucion } from 'src/app/models/tipo-institucion.model';
+import { enlaceAdmision } from 'src/app/models/sitios-instituciones.model';
 import { descripcionCarrera, DescripcionCarrera } from 'src/app/models/descripciones-carreras.model';
 import { UsoService } from '../../services/uso.service';
 
@@ -69,6 +70,9 @@ export class CarrerasPage implements OnInit {
   filtroRegion = 'TODAS';
   filtroInstitucion = 'TODAS';
   filtroHorario = 'TODOS';
+
+  /** Botón "Ir al sitio de admisión" de cada carrera. */
+  readonly enlaceAdmision = enlaceAdmision;
   searchTerm = '';
 
   /** Siglas que se dejan en mayúscula al mostrar nombres de instituciones. */

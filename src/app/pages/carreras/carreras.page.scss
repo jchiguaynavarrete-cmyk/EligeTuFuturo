@@ -927,3 +927,57 @@ ion-accordion ion-label {
     color: var(--app-text-muted);
   }
 }
+
+/* Ir al sitio de admisión de la institución */
+.ir-admision {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(var(--app-ink), 0.1);
+}
+
+.btn-admision {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: #4f7cff;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+
+  &:hover {
+    background: #3d6af0;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-link);
+    outline-offset: 3px;
+  }
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ir-admision-nota {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--app-text-muted);
+}

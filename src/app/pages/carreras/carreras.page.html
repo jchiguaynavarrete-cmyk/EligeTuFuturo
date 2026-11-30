@@ -372,6 +372,26 @@
                 Calcula el tuyo en el Simulador →
               </button>
             </div>
+
+            <!-- Enlace a la institución. Lleva código de origen para que ella
+                 vea las visitas que le llegan desde la app. -->
+            <div class="ir-admision" *ngIf="enlaceAdmision(carrera.nombre_institucion) as enlace">
+              <a
+                class="btn-admision"
+                [href]="enlace.url"
+                target="_blank"
+                rel="noopener">
+                {{ enlace.directo ? 'Ir al sitio de admisión' : 'Buscar el sitio de admisión' }}
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                </svg>
+                <span class="sr-only">(se abre en una pestaña nueva)</span>
+              </a>
+              <p class="ir-admision-nota">
+                Postulación, becas y fechas de matrícula de {{ etiqueta(carrera.nombre_institucion) }}.
+              </p>
+            </div>
           </div>
 
         </ion-accordion>
