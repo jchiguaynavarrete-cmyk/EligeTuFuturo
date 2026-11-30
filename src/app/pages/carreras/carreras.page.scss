@@ -758,39 +758,22 @@ ion-accordion ion-label {
 
 /* Admisión directa: la carrera no selecciona por PAES */
 .admision-directa {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-
-  margin: 4px 0 2px;
-  padding: 12px 14px;
+  margin: 14px 0 2px;
+  padding: 13px 16px;
 
   border-radius: 12px;
-  border: 1px solid rgba(16, 185, 129, 0.4);
+  border: 1px solid rgba(16, 185, 129, 0.45);
   background: rgba(16, 185, 129, 0.12);
 
   p {
     margin: 0;
-    font-size: 13.5px;
+    font-size: 14px;
     line-height: 1.5;
-    color: var(--app-text-muted);
+    color: var(--app-text);
   }
 
   b {
+    font-weight: 800;
     color: var(--app-text);
   }
-}
-
-.admision-icono {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-
-  color: #ffffff;
-  background: #10b981;
 }

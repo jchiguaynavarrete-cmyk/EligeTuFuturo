@@ -979,17 +979,17 @@ const FAMILIAS: Familia[] = [
     patron: /ADMINISTRACION/,
     info: {
       resumen:
-        'Hace que una empresa funcione por dentro: que las cuentas estén al día, que los proveedores cobren y que el equipo tenga con qué trabajar.',
+        'Prepara para organizar y dirigir los recursos de una organización: personas, dinero y procesos.',
       tareas: [
-        'Llevar cuentas por pagar y cobrar',
-        'Coordinar compras y proveedores',
-        'Preparar informes para la jefatura',
-        'Organizar al equipo y los turnos',
+        'Planificar y controlar la gestión de un área',
+        'Manejar presupuestos y recursos',
+        'Coordinar equipos de trabajo',
+        'Apoyar la toma de decisiones',
       ],
       lugares: [
-        'Empresas de todo tamaño',
+        'Empresas de todos los rubros',
+        'Bancos y servicios',
         'Instituciones públicas',
-        'Pymes y negocio familiar',
         'Emprendimiento propio',
       ],
     },
