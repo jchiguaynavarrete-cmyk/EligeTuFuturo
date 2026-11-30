@@ -1100,15 +1100,17 @@ export class SimuladorPage implements OnInit {
       if (peso > 0) parts.push(`${etiqueta} ${Math.round(peso * f)}%`);
     };
 
-    poner('L', w.leng);
-    poner('M', w.mat);
+    // Los nombres completos, no las iniciales: "Rk 37%" no se entiende a
+    // los diecisiete años, y es el dato que decide dónde postular.
+    poner('Lenguaje', w.leng);
+    poner('Matemáticas', w.mat);
     if (w.electivaLibre) {
-      poner('C o H', w.electiva);
+      poner('Ciencias o Historia', w.electiva);
     } else {
-      poner('C', w.cie);
-      poner('H', w.his);
+      poner('Ciencias', w.cie);
+      poner('Historia', w.his);
     }
-    poner('Rk', w.rank);
+    poner('Ranking', w.rank);
     poner('NEM', w.nem);
 
     return parts.join(' · ');

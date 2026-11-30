@@ -609,7 +609,7 @@
                 <span class="dato"><span>Área</span><b>{{ cs.carrera.area_cineunesco || '—' }}</b></span>
                 <span class="dato"><span>Sede</span><b>{{ cs.carrera.sede || '—' }}</b></span>
                 <span class="dato"><span>Jornada</span><b>{{ getCampo(cs.carrera, 'horario') || '—' }}</b></span>
-                <span class="dato"><span>Duración</span><b>{{ getCampo(cs.carrera, 'duracion_formal') || '—' }}</b></span>
+                <span class="dato"><span>Duración</span><b>{{ getCampo(cs.carrera, 'duracion_formal') ? getCampo(cs.carrera, 'duracion_formal') + ' semestres' : '—' }}</b></span>
                 <span class="dato"><span>Arancel</span><b>{{ getCampo(cs.carrera, 'valor_arancel') || '—' }}</b></span>
                 <span class="dato"><span>Titulación</span><b>{{ getCampo(cs.carrera, 'costo_titulacion') || '—' }}</b></span>
               </div>
