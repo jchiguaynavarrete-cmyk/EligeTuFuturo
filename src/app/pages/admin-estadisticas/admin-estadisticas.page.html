@@ -113,6 +113,89 @@
         <p class="sin-datos" *ngIf="!b.datos.length">{{ b.vacio }}</p>
       </section>
 
+      <!-- ===================== Reporte en Excel ===================== -->
+      <div class="acciones">
+        <button
+          type="button"
+          class="btn-excel"
+          [class.activo]="reporteAbierto"
+          [attr.aria-expanded]="reporteAbierto"
+          aria-controls="panel-reporte"
+          (click)="alternarReporte()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+            <path d="M14 3v6h6" />
+            <path d="m9 13 4 5M13 13l-4 5" />
+          </svg>
+          Extraer Excel
+        </button>
+      </div>
+
+      <div class="reporte" id="panel-reporte" *ngIf="reporteAbierto">
+        <h3 class="reporte-titulo">Descargar reporte en Excel</h3>
+
+        <div class="reporte-tipo" role="radiogroup" aria-label="Tipo de reporte">
+          <button type="button" role="radio" class="reporte-opcion"
+                  [class.activa]="tipoReporte === 'diario'"
+                  [attr.aria-checked]="tipoReporte === 'diario'"
+                  (click)="elegirTipoReporte('diario')">
+            <b>Diario</b>
+            <small>Un día, con la actividad hora a hora</small>
+          </button>
+          <button type="button" role="radio" class="reporte-opcion"
+                  [class.activa]="tipoReporte === 'mensual'"
+                  [attr.aria-checked]="tipoReporte === 'mensual'"
+                  (click)="elegirTipoReporte('mensual')">
+            <b>Mensual</b>
+            <small>Un mes completo, con la actividad día a día</small>
+          </button>
+        </div>
+
+        <label class="reporte-campo" *ngIf="tipoReporte === 'diario'">
+          <span>Día del reporte</span>
+          <input type="date" [value]="fechaReporte" [max]="hoy"
+                 (change)="cambiarFecha($any($event.target).value)" />
+        </label>
+
+        <label class="reporte-campo" *ngIf="tipoReporte === 'mensual'">
+          <span>Mes del reporte</span>
+          <input type="month" [value]="mesReporte" [max]="mesActual"
+                 (change)="cambiarFecha($any($event.target).value, true)" />
+        </label>
+
+        <p class="reporte-aviso" *ngIf="registrosDelPeriodo !== null && !errorReporte">
+          <ng-container *ngIf="registrosDelPeriodo > 0">
+            Se incluirán <b>{{ registrosDelPeriodo }}</b>
+            {{ registrosDelPeriodo === 1 ? 'registro' : 'registros' }} de {{ textoPeriodoReporte }}.
+          </ng-container>
+          <ng-container *ngIf="registrosDelPeriodo === 0">
+            No hay registros para {{ textoPeriodoReporte }}.
+          </ng-container>
+        </p>
+        <p class="reporte-error" *ngIf="errorReporte" role="alert">{{ errorReporte }}</p>
+
+        <div class="reporte-acciones">
+          <button type="button" class="btn-excel descargar"
+                  [disabled]="generandoReporte || registrosDelPeriodo === 0"
+                  (click)="descargarReporte()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+            </svg>
+            {{ generandoReporte ? 'Generando…' : 'Descargar Excel' }}
+          </button>
+          <button type="button" class="btn-cancelar" (click)="reporteAbierto = false">
+            Cancelar
+          </button>
+        </div>
+
+        <p class="reporte-nota">
+          El archivo trae dos hojas: un resumen con cifras y rankings, y el detalle
+          de cada registro con filtros. Sin datos personales.
+        </p>
+      </div>
+
       <a class="atajo" routerLink="/tabs/carreras">
         <span class="atajo-texto">
           <strong>Ir al catálogo</strong>

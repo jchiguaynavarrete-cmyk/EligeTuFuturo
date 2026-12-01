@@ -12,6 +12,14 @@ import {
 
 import { FilaUso, ResumenUso, UsoService } from 'src/app/services/uso.service';
 import { nombreBonito } from 'src/app/models/nombre-bonito.model';
+import {
+  TipoReporte,
+  PeriodoReporte,
+  periodoDiario,
+  periodoMensual,
+  textoPeriodo,
+  descargarReporteExcel,
+} from 'src/app/services/reporte-interes';
 
 /**
  * Estadísticas de uso.
@@ -161,6 +169,107 @@ export class AdminEstadisticasPage implements OnInit {
   get hayAlgo(): boolean {
     if (!this.datos) return false;
     return this.bloques.some((b) => b.datos.length > 0);
+  }
+
+  // ---------------- Reporte en Excel (diario o mensual) ----------------
+  reporteAbierto = false;
+  tipoReporte: TipoReporte = 'diario';
+  /** "AAAA-MM-DD" y "AAAA-MM": el formato de los campos de fecha y mes. */
+  fechaReporte = AdminEstadisticasPage.hoyISO();
+  mesReporte = AdminEstadisticasPage.hoyISO().slice(0, 7);
+  generandoReporte = false;
+  errorReporte = '';
+  registrosDelPeriodo: number | null = null;
+
+  private static hoyISO(): string {
+    const d = new Date();
+    const dd = (n: number) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${dd(d.getMonth() + 1)}-${dd(d.getDate())}`;
+  }
+
+  /** Para no dejar elegir fechas futuras en los campos. */
+  readonly hoy = AdminEstadisticasPage.hoyISO();
+  readonly mesActual = AdminEstadisticasPage.hoyISO().slice(0, 7);
+
+  get periodoReporte(): PeriodoReporte | null {
+    if (this.tipoReporte === 'diario') {
+      return /^\d{4}-\d{2}-\d{2}$/.test(this.fechaReporte) ? periodoDiario(this.fechaReporte) : null;
+    }
+    return /^\d{4}-\d{2}$/.test(this.mesReporte) ? periodoMensual(this.mesReporte) : null;
+  }
+
+  get textoPeriodoReporte(): string {
+    const p = this.periodoReporte;
+    return p ? textoPeriodo(p) : '';
+  }
+
+  /**
+   * Cuántos registros entrarían, para avisar antes de descargar.
+   *
+   * Se pregunta a la base, así que es una consulta: se dispara al abrir
+   * el panel y al cambiar la fecha, no en cada repintado.
+   */
+  async contarDelPeriodo(): Promise<void> {
+    const p = this.periodoReporte;
+    if (!p) {
+      this.registrosDelPeriodo = null;
+      return;
+    }
+
+    try {
+      const filas = await this.uso.eventosEntre(p.desde, p.hasta);
+      this.registrosDelPeriodo = filas.length;
+    } catch (err) {
+      console.error('No se pudo contar el período:', err);
+      this.registrosDelPeriodo = null;
+    }
+  }
+
+  async alternarReporte(): Promise<void> {
+    this.reporteAbierto = !this.reporteAbierto;
+    this.errorReporte = '';
+    if (this.reporteAbierto) await this.contarDelPeriodo();
+  }
+
+  async elegirTipoReporte(tipo: TipoReporte): Promise<void> {
+    this.tipoReporte = tipo;
+    this.errorReporte = '';
+    await this.contarDelPeriodo();
+  }
+
+  async cambiarFecha(valor: string, mes = false): Promise<void> {
+    if (mes) this.mesReporte = valor;
+    else this.fechaReporte = valor;
+    this.errorReporte = '';
+    await this.contarDelPeriodo();
+  }
+
+  async descargarReporte(): Promise<void> {
+    const p = this.periodoReporte;
+    if (!p) {
+      this.errorReporte = this.tipoReporte === 'diario' ? 'Elige un día.' : 'Elige un mes.';
+      return;
+    }
+
+    this.errorReporte = '';
+    this.generandoReporte = true;
+
+    try {
+      const eventos = await this.uso.eventosEntre(p.desde, p.hasta);
+      this.registrosDelPeriodo = eventos.length;
+
+      if (!eventos.length) {
+        this.errorReporte = `No hay registros para ${textoPeriodo(p)}. Prueba con otra fecha.`;
+        return;
+      }
+
+      await descargarReporteExcel(p, eventos, this.uso.resumenDe(eventos));
+    } catch (err) {
+      console.error('No se pudo generar el Excel:', err);
+      this.errorReporte = 'No pudimos generar el archivo. Intenta nuevamente.';
+    } finally {
+      this.generandoReporte = false;
+    }
   }
 
   trackPorNombre(_: number, f: FilaUso): string {

@@ -10,6 +10,16 @@ export interface FilaUso {
   veces: number;
 }
 
+/** Una fila cruda de `eventos_uso`, como la devuelve la base. */
+export interface EventoUso {
+  tipo: 'vista' | 'busqueda' | 'clic_admision';
+  carrera: string | null;
+  institucion: string | null;
+  region: string | null;
+  termino: string | null;
+  creado_en: string;
+}
+
 export interface ResumenUso {
   vistas: number;
   busquedas: number;
@@ -130,6 +140,81 @@ export class UsoService {
     } catch (err) {
       console.warn('No se pudo registrar el uso:', err);
     }
+  }
+
+  /**
+   * Los registros de un período, para el reporte en Excel.
+   *
+   * Solo el administrador puede leerlos: lo impone la política de la
+   * tabla, no esta función. Se piden por tramos porque PostgREST corta
+   * en mil filas y un mes movido las pasa.
+   */
+  async eventosEntre(desde: Date, hasta: Date): Promise<EventoUso[]> {
+    const acumulado: EventoUso[] = [];
+    const TRAMO = 1000;
+
+    for (let inicio = 0; ; inicio += TRAMO) {
+      const { data, error } = await this.supabase
+        .from('eventos_uso')
+        .select('tipo, carrera, institucion, region, termino, creado_en')
+        .gte('creado_en', desde.toISOString())
+        .lt('creado_en', hasta.toISOString())
+        .order('creado_en', { ascending: true })
+        .range(inicio, inicio + TRAMO - 1);
+
+      if (error) throw error;
+
+      const tramo = (data ?? []) as EventoUso[];
+      acumulado.push(...tramo);
+      if (tramo.length < TRAMO) break;
+    }
+
+    return acumulado;
+  }
+
+  /**
+   * Los rankings de una lista ya traída, sin volver a consultar.
+   *
+   * El resumen de la pantalla lo calcula la base, pero el del reporte se
+   * arma aquí: es de un día o un mes exactos, no de "los últimos N días".
+   */
+  resumenDe(eventos: EventoUso[]): ResumenUso {
+    const de = (tipo: EventoUso['tipo']) => eventos.filter((e) => e.tipo === tipo);
+
+    const contar = (
+      filas: { nombre?: string | null; institucion?: string | null }[]
+    ): FilaUso[] => {
+      const mapa = new Map<string, FilaUso>();
+
+      for (const f of filas) {
+        const nombre = (f.nombre ?? '').trim();
+        if (!nombre) continue;
+
+        const institucion = (f.institucion ?? '').trim() || null;
+        const clave = (nombre + '|' + (institucion ?? '')).toUpperCase();
+        const actual = mapa.get(clave);
+
+        if (actual) actual.veces++;
+        else mapa.set(clave, { nombre, institucion, veces: 1 });
+      }
+
+      return [...mapa.values()].sort((a, b) => b.veces - a.veces);
+    };
+
+    const comoCarrera = (e: EventoUso) => ({ nombre: e.carrera, institucion: e.institucion });
+
+    return {
+      vistas: de('vista').length,
+      busquedas: de('busqueda').length,
+      clics_admision: de('clic_admision').length,
+      personas: 0,
+      favoritos: 0,
+      mas_vistas: contar(de('vista').map(comoCarrera)).slice(0, 20),
+      mas_buscado: contar(de('busqueda').map((e) => ({ nombre: e.termino }))).slice(0, 20),
+      mas_guardadas: [],
+      mas_admision: contar(de('clic_admision').map((e) => ({ nombre: e.institucion }))).slice(0, 20),
+      mas_regiones: contar(eventos.map((e) => ({ nombre: e.region }))).slice(0, 20),
+    };
   }
 
   /** El resumen que dibuja el panel. Lo calcula la base. */

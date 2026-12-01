@@ -34,6 +34,8 @@ const PALABRAS: Record<string, string> = {
   MARIA: 'maría', TECNICA: 'técnica', PUBLICA: 'pública', NUNOA: 'ñuñoa',
   AGUSTIN: 'agustín', JOAQUIN: 'joaquín', MARTIN: 'martín', BELEN: 'belén',
   REGION: 'región', LIMITROFE: 'limítrofe',
+  JOSE: 'josé', ANGEL: 'ángel', PEREZ: 'pérez', GOMEZ: 'gómez', RIOS: 'ríos',
+  ARAUCANIA: 'araucanía', NUBLE: 'ñuble',
 };
 
 const ACENTO: Record<string, string> = { A: 'á', E: 'é', I: 'í', O: 'ó', U: 'ú' };

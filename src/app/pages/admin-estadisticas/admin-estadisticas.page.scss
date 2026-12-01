@@ -433,3 +433,208 @@
     transform: none;
   }
 }
+
+/* ------------------------ Reporte en Excel ------------------------ */
+/* Verde de Excel, para que se reconozca de un vistazo. */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.btn-excel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #1d7a45;
+  cursor: pointer;
+
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff;
+
+  transition: background 160ms ease, box-shadow 160ms ease;
+}
+
+.btn-excel:hover:not(:disabled) {
+  background: #17663a;
+}
+
+.btn-excel.activo {
+  box-shadow: 0 0 0 3px rgba(29, 122, 69, 0.3);
+}
+
+.btn-excel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-excel:focus-visible {
+  outline: 2px solid var(--app-link);
+  outline-offset: 3px;
+}
+
+.btn-cancelar {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--app-ink), 0.28);
+  background: transparent;
+  cursor: pointer;
+
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.btn-cancelar:hover {
+  border-color: rgba(var(--app-ink), 0.55);
+}
+
+.reporte {
+  margin-bottom: 16px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(29, 122, 69, 0.45);
+  background: rgba(29, 122, 69, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.reporte-titulo {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--app-text);
+}
+
+.reporte-tipo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 560px) {
+  .reporte-tipo {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.reporte-opcion {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  text-align: left;
+
+  border-radius: 14px;
+  border: 1px solid rgba(var(--app-ink), 0.16);
+  background: rgba(var(--app-ink), 0.05);
+  cursor: pointer;
+
+  font: inherit;
+  color: var(--app-text);
+  transition: border-color 140ms ease, background 140ms ease;
+
+  b {
+    font-size: 14.5px;
+  }
+
+  small {
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: var(--app-text-muted);
+  }
+
+  &:hover {
+    border-color: rgba(29, 122, 69, 0.5);
+  }
+
+  &.activa {
+    border-color: #1d7a45;
+    background: rgba(29, 122, 69, 0.2);
+    box-shadow: 0 0 0 3px rgba(29, 122, 69, 0.18);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-link);
+    outline-offset: 2px;
+  }
+}
+
+.reporte-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 260px;
+
+  span {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--app-text-muted);
+  }
+
+  input {
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(var(--app-ink), 0.22);
+    background: var(--app-surface);
+    font: inherit;
+    font-size: 15px;
+    color: var(--app-text);
+    color-scheme: light;
+
+    &:focus {
+      outline: none;
+      border-color: #1d7a45;
+      box-shadow: 0 0 0 3px rgba(29, 122, 69, 0.2);
+    }
+  }
+}
+
+/* El calendario que dibuja el navegador sigue el tema de la app. */
+.ion-palette-dark .reporte-campo input {
+  color-scheme: dark;
+}
+
+.reporte-aviso,
+.reporte-error {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+
+  b {
+    color: var(--app-text);
+  }
+}
+
+.reporte-error {
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+.reporte-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.reporte-nota {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+}
