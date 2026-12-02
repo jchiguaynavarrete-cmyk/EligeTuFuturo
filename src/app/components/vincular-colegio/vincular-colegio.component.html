@@ -1,0 +1,80 @@
+<!--
+  Mi colegio.
+
+  Dos estados: vinculado o no. En los dos se dice qué significa estarlo,
+  porque es información del estudiante la que se comparte.
+-->
+<section class="panel mi-colegio">
+  <h2 class="titulo-panel">Mi colegio</h2>
+
+  <p class="cargando" *ngIf="cargando">Buscando…</p>
+
+  <ng-container *ngIf="!cargando">
+    <!-- ===================== Ya está vinculado ===================== -->
+    <ng-container *ngIf="colegio.vinculado">
+      <div class="vinculado">
+        <span class="vinculado-marca" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </span>
+        <div class="vinculado-texto">
+          <b>{{ colegio.institucion }}</b>
+          <small>Estás vinculado a este colegio.</small>
+        </div>
+      </div>
+
+      <p class="aviso-plan" *ngIf="colegio.estado_plan !== 'activo'">
+        El plan de tu colegio no está activo en este momento.
+      </p>
+
+      <p class="explicacion">
+        Tu colegio ve <b>cifras del conjunto</b> de sus estudiantes: cuántos
+        usan la aplicación y qué áreas les interesan. No ve tu nombre, ni qué
+        carreras miraste tú.
+      </p>
+
+      <button type="button" class="btn-salir" (click)="desvincular()">
+        Salir de este colegio
+      </button>
+    </ng-container>
+
+    <!-- ====================== Todavía no ====================== -->
+    <ng-container *ngIf="!colegio.vinculado">
+      <p class="explicacion">
+        Si tu colegio tiene un plan, pídele el código a tu profesor jefe o a
+        orientación. Al vincularte, el colegio ve <b>cifras del conjunto</b> de
+        sus estudiantes; nunca tu nombre ni lo que miraste tú.
+      </p>
+
+      <div class="campo-codigo">
+        <label for="codigo-colegio">Código del colegio</label>
+        <input
+          id="codigo-colegio"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          maxlength="9"
+          placeholder="K7M-Q2P"
+          [value]="codigo"
+          (input)="onCodigo($any($event.target).value)"
+          (keyup.enter)="vincular()" />
+      </div>
+
+      <p class="campo-error" *ngIf="error" role="alert">{{ error }}</p>
+
+      <button
+        type="button"
+        class="btn-vincular"
+        [disabled]="enviando"
+        (click)="vincular()">
+        {{ enviando ? 'Vinculando…' : 'Vincularme a mi colegio' }}
+      </button>
+
+      <p class="nota">
+        No importan las mayúsculas ni el guion: escríbelo como te lo dieron.
+      </p>
+    </ng-container>
+  </ng-container>
+</section>

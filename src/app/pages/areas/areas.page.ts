@@ -17,6 +17,7 @@ import { nombreLegible } from 'src/app/models/nombres.model';
 import { HttpClient } from '@angular/common/http';
 import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
 import { AuthService } from 'src/app/services/auth.service';
+import { InformeInstitucionComponent } from 'src/app/components/informe-institucion/informe-institucion.component';
 
 /** Una carrera vista como producto del mercado, sumando sus sedes. */
 interface CarreraMercado {
@@ -76,6 +77,7 @@ interface AreaResumen {
     IonToolbar,
     IonButtons,
     BotonTemaComponent,
+    InformeInstitucionComponent,
   ],
 })
 export class AreasPage implements OnInit {

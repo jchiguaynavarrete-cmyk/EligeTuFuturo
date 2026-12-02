@@ -13,6 +13,7 @@ import { Observable, of, combineLatest, BehaviorSubject } from 'rxjs';
 import { catchError, map, startWith, switchMap } from 'rxjs/operators';
 
 import { AuthService } from 'src/app/services/auth.service';
+import { CodigoColegioComponent } from 'src/app/components/codigo-colegio/codigo-colegio.component';
 import { SolicitudesService } from 'src/app/services/solicitudes.service';
 import {
   Solicitud,
@@ -49,6 +50,7 @@ type EstadoPanel = {
     IonToolbar,
     BotonTemaComponent,
     IonButtons,
+    CodigoColegioComponent,
   ],
 })
 export class EstadoSolicitudPage {

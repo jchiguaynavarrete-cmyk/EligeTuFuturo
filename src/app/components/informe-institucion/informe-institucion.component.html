@@ -1,0 +1,131 @@
+<!--
+  Informe de orientación para la institución.
+
+  Todo el bloque cuelga de `datos`: si la base no lo entrega —porque
+  quien mira no es una institución, o su plan venció— no se dibuja
+  nada. Un estudiante en Áreas no ve ni rastro de esto.
+-->
+<section class="informe" *ngIf="!cargando && datos as d">
+  <div class="informe-cabecera">
+    <span class="informe-icono" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v18h18" />
+        <path d="m7 15 4-4 3 3 5-6" />
+      </svg>
+    </span>
+
+    <div class="informe-texto">
+      <h2 class="informe-titulo">Así se orientan tus estudiantes</h2>
+      <p class="informe-bajada">
+        {{ d.institucion }} · cifras del conjunto. Sin nombres, sin RUT y sin
+        qué miró cada uno.
+      </p>
+    </div>
+  </div>
+
+  <!-- Período -->
+  <div class="plazos" role="group" aria-label="Período del informe">
+    <button
+      *ngFor="let p of plazos"
+      type="button"
+      class="plazo"
+      [class.activo]="dias === p.dias"
+      [attr.aria-pressed]="dias === p.dias"
+      (click)="cambiarPlazo(p.dias)">
+      {{ p.nombre }}
+    </button>
+  </div>
+
+  <!-- Cifras -->
+  <div class="cifras">
+    <div class="cifra">
+      <span class="cifra-valor">{{ d.estudiantes }}</span>
+      <span class="cifra-nombre">
+        {{ d.estudiantes === 1 ? 'estudiante vinculado' : 'estudiantes vinculados' }}
+      </span>
+    </div>
+    <div class="cifra">
+      <span class="cifra-valor">{{ d.estudiantes_activos }}</span>
+      <span class="cifra-nombre">usaron la app en este período</span>
+    </div>
+    <div class="cifra">
+      <span class="cifra-valor">{{ d.favoritos }}</span>
+      <span class="cifra-nombre">carreras guardadas</span>
+    </div>
+    <div class="cifra">
+      <span class="cifra-valor">{{ d.vistas }}</span>
+      <span class="cifra-nombre">carreras abiertas</span>
+    </div>
+  </div>
+
+  <!-- Sin estudiantes vinculados: se explica cómo empezar -->
+  <div class="informe-vacio" *ngIf="d.estudiantes === 0">
+    <p class="vacio-titulo">Todavía no hay estudiantes vinculados</p>
+    <p class="vacio-texto">
+      Entrega el <b>código de tu colegio</b> a tus estudiantes: está en
+      <b>Mi plan</b>. Cada uno lo escribe una vez en Mi cuenta y desde ahí
+      este informe se llena solo.
+    </p>
+  </div>
+
+  <!-- Vinculados pero sin actividad -->
+  <div class="informe-vacio" *ngIf="d.estudiantes > 0 && !hayMovimiento">
+    <p class="vacio-titulo">Aún no hay actividad en este período</p>
+    <p class="vacio-texto">
+      Tus {{ d.estudiantes }} estudiantes vinculados no han usado la aplicación
+      en el plazo elegido. Prueba con un período más largo.
+    </p>
+  </div>
+
+  <!-- Rankings -->
+  <ng-container *ngIf="hayMovimiento">
+    <article class="bloque" *ngFor="let b of bloques">
+      <h3 class="bloque-titulo">{{ b.titulo }}</h3>
+      <p class="bloque-ayuda">{{ b.ayuda }}</p>
+
+      <ol class="ranking" *ngIf="b.datos.length">
+        <li *ngFor="let f of b.datos.slice(0, 8); let i = index; trackBy: trackPorNombre">
+          <span class="puesto" [class.primero]="i === 0">{{ i + 1 }}</span>
+
+          <span class="fila">
+            <span class="fila-texto">
+              <span class="fila-nombre">{{ bonito(f.nombre) }}</span>
+              <span class="fila-detalle" *ngIf="f.institucion">{{ bonito(f.institucion) }}</span>
+            </span>
+            <span class="barra" aria-hidden="true">
+              <span class="relleno" [style.width.%]="ancho(f, b.datos)"></span>
+            </span>
+          </span>
+
+          <span class="fila-veces">
+            <b>{{ f.veces }}</b>
+            <small>{{ f.veces === 1 ? 'vez' : 'veces' }}</small>
+          </span>
+        </li>
+      </ol>
+
+      <p class="sin-datos" *ngIf="!b.datos.length">{{ b.vacio }}</p>
+    </article>
+  </ng-container>
+
+  <!-- Descarga -->
+  <div class="informe-acciones">
+    <button
+      type="button"
+      class="btn-informe"
+      [disabled]="descargando || d.estudiantes === 0"
+      (click)="descargar()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+      </svg>
+      {{ descargando ? 'Generando…' : 'Descargar informe en Excel' }}
+    </button>
+  </div>
+
+  <p class="informe-nota">
+    El archivo trae cuatro hojas: un resumen, las carreras, las áreas y las
+    búsquedas. Puedes imprimirlo o adjuntarlo tal cual.
+  </p>
+</section>

@@ -1,0 +1,46 @@
+<!--
+  El código para vincular estudiantes.
+
+  Si la base no devuelve código —porque no es una cuenta de institución—
+  no se dibuja nada: más vale ausente que roto.
+-->
+<div class="codigo-colegio" *ngIf="datos as d">
+  <div class="codigo-cabecera">
+    <div>
+      <h3 class="codigo-titulo">Código para tus estudiantes</h3>
+      <p class="codigo-ayuda">
+        Díctalo en clase o pégalo en el diario mural. Cada estudiante lo
+        escribe una vez en <b>Mi cuenta</b> y queda vinculado al colegio.
+      </p>
+    </div>
+
+    <span class="codigo-vinculados">
+      <b>{{ d.vinculados }}</b>
+      <small>{{ d.vinculados === 1 ? 'estudiante vinculado' : 'estudiantes vinculados' }}</small>
+    </span>
+  </div>
+
+  <div class="codigo-caja">
+    <span class="codigo-valor">{{ d.codigo }}</span>
+
+    <button type="button" class="codigo-boton" (click)="copiar()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="9" width="12" height="12" rx="2" />
+        <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+      </svg>
+      Copiar
+    </button>
+  </div>
+
+  <div class="codigo-acciones">
+    <button type="button" class="codigo-enlace" (click)="actualizar()">Actualizar</button>
+    <button type="button" class="codigo-enlace" (click)="renovar()">Cambiar el código</button>
+  </div>
+
+  <p class="codigo-nota">
+    Con este código el colegio solo recibe <b>cifras del conjunto</b>: cuántos
+    estudiantes usan la aplicación y qué áreas les interesan. Nunca qué miró
+    cada uno.
+  </p>
+</div>

@@ -14,6 +14,7 @@ import {
 import { AuthService } from 'src/app/services/auth.service';
 import { UsuarioService, UsuarioPerfil } from 'src/app/services/usuario.service';
 import { TemaService, Tema } from 'src/app/services/tema.service';
+import { VincularColegioComponent } from 'src/app/components/vincular-colegio/vincular-colegio.component';
 import { Observable, of } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 
@@ -32,6 +33,7 @@ const SALTO = String.fromCharCode(10);
     IonToolbar,
     BotonTemaComponent,
     IonButtons,
+    VincularColegioComponent,
   ],
 })
 export class CuentaPage {

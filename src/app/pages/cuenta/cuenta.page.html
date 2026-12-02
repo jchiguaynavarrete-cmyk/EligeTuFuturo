@@ -92,6 +92,9 @@
         </p>
       </section>
 
+      <!-- Mi colegio: solo estudiantes. Se vinculan con el código del colegio. -->
+      <app-vincular-colegio *ngIf="perfil.rol === 'user'"></app-vincular-colegio>
+
       <!-- =========================== Acciones =========================== -->
       <section class="panel">
         <h2 class="titulo-panel">Tu cuenta</h2>

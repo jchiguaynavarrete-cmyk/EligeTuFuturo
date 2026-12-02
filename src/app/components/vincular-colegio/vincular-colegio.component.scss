@@ -1,0 +1,209 @@
+/* =====================================================================
+   Mi colegio
+
+   El panel usa .panel y .titulo-panel, que ya existen en la pantalla de
+   Cuenta: así se ve como una sección más y no como un injerto.
+   ===================================================================== */
+.mi-colegio {
+  margin-bottom: 16px;
+}
+
+.cargando {
+  margin: 0;
+  font-size: 14px;
+  color: var(--app-text-muted);
+}
+
+.explicacion {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--app-text-muted);
+
+  b {
+    color: var(--app-text);
+  }
+}
+
+/* --------------------------- Vinculado --------------------------- */
+.vinculado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.vinculado-marca {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #10b981;
+  color: #fff;
+}
+
+.vinculado-texto {
+  min-width: 0;
+
+  b {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--app-text);
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: var(--app-text-muted);
+  }
+}
+
+.aviso-plan {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(217, 119, 6, 0.45);
+  background: rgba(217, 119, 6, 0.12);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--app-text);
+}
+
+/* ---------------------------- El campo ---------------------------- */
+/*
+ * Grande y con los caracteres separados: se escribe copiando algo que
+ * alguien dictó, no de memoria.
+ */
+.campo-codigo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 260px;
+
+  label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--app-text-muted);
+  }
+
+  input {
+    height: 52px;
+    padding: 0 14px;
+
+    border-radius: 12px;
+    border: 1px solid rgba(var(--app-ink), 0.22);
+    background: rgba(var(--app-ink), 0.05);
+
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--app-text);
+
+    &::placeholder {
+      letter-spacing: 3px;
+      color: rgba(var(--app-ink), 0.35);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: rgba(79, 124, 255, 0.85);
+      box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.22);
+    }
+  }
+}
+
+.campo-error {
+  margin: 10px 2px 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ion-color-danger);
+}
+
+/* ---------------------------- Botones ---------------------------- */
+.btn-vincular {
+  margin-top: 14px;
+  height: 46px;
+  padding: 0 22px;
+
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(100deg, #8b5cf6, #4f7cff 70%);
+  cursor: pointer;
+
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--app-text-sobre-color);
+
+  transition: transform 160ms ease, box-shadow 160ms ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(79, 124, 255, 0.4);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-link);
+    outline-offset: 3px;
+  }
+}
+
+.btn-salir {
+  height: 42px;
+  padding: 0 18px;
+
+  border-radius: 12px;
+  border: 1px solid rgba(var(--app-ink), 0.28);
+  background: transparent;
+  cursor: pointer;
+
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--app-text);
+
+  &:hover {
+    border-color: rgba(var(--app-ink), 0.55);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--app-link);
+    outline-offset: 2px;
+  }
+}
+
+.nota {
+  margin: 10px 2px 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--app-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-vincular,
+  .btn-vincular:hover:not(:disabled) {
+    transition: none;
+    transform: none;
+  }
+}
