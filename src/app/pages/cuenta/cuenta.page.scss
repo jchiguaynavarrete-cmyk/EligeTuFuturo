@@ -119,18 +119,18 @@
   letter-spacing: 0.8px;
   text-transform: uppercase;
 
-  color: #a9ccff;
+  color: var(--tono-azul, #a9ccff);
   background: rgba(59, 130, 246, 0.18);
   border: 1px solid rgba(59, 130, 246, 0.5);
 
   &.institucion {
-    color: #c4b5fd;
+    color: var(--tono-violeta, #c4b5fd);
     background: rgba(139, 92, 246, 0.2);
     border-color: rgba(139, 92, 246, 0.55);
   }
 
   &.admin {
-    color: #fde68a;
+    color: var(--tono-ambar, #fde68a);
     background: rgba(240, 162, 75, 0.18);
     border-color: rgba(240, 162, 75, 0.5);
   }
@@ -252,7 +252,7 @@
   border-radius: 13px;
   background: rgba(79, 124, 255, 0.16);
   border: 1px solid rgba(126, 179, 255, 0.34);
-  color: #9ec1ff;
+  color: var(--tono-azul, #9ec1ff);
 }
 
 .accion-texto {
@@ -302,14 +302,14 @@
   font: inherit;
   font-size: 15.5px;
   font-weight: 700;
-  color: #ff8aa8;
+  color: var(--tono-rosa, #ff8aa8);
 
   transition: background 170ms ease, border-color 170ms ease, color 170ms ease;
 
   &:hover {
     background: rgba(255, 92, 133, 0.2);
     border-color: rgba(255, 92, 133, 0.7);
-    color: #ffa7bd;
+    color: var(--tono-rosa, #ffa7bd);
   }
 }
 

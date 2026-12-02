@@ -418,13 +418,13 @@ ion-accordion ion-label {
   transition: color 160ms ease, border-color 160ms ease, transform 160ms ease;
 
   &:hover {
-    color: #ff7a9a;
+    color: var(--tono-rosa, #ff7a9a);
     border-color: rgba(255, 122, 154, 0.55);
     transform: scale(1.06);
   }
 
   &.marcado {
-    color: #ff5c85;
+    color: var(--tono-rosa, #ff5c85);
     border-color: rgba(255, 92, 133, 0.55);
     background: rgba(255, 92, 133, 0.12);
   }

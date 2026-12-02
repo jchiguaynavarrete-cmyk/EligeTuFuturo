@@ -108,7 +108,7 @@
   margin: 0 0 6px;
   font-size: 16px;
   font-weight: 800;
-  color: #ffb3c4;
+  color: var(--tono-rosa, #ffb3c4);
 }
 
 .error-texto {
@@ -317,7 +317,7 @@
 }
 
 .chip-plan[data-plan='comunal'] {
-  color: #c4b5fd;
+  color: var(--tono-violeta, #c4b5fd);
   background: rgba(139, 92, 246, 0.14);
   border-color: rgba(139, 92, 246, 0.4);
 }
@@ -325,13 +325,13 @@
 /* 'redEducativa' es el plan antiguo; se deja para solicitudes previas */
 .chip-plan[data-plan='territorial'],
 .chip-plan[data-plan='redEducativa'] {
-  color: #86efac;
+  color: var(--tono-verde, #86efac);
   background: rgba(45, 211, 111, 0.14);
   border-color: rgba(45, 211, 111, 0.38);
 }
 
 .chip-plan[data-plan='nacional'] {
-  color: #fcd34d;
+  color: var(--tono-ambar, #fcd34d);
   background: rgba(245, 194, 107, 0.12);
   border-color: rgba(245, 194, 107, 0.38);
 }
@@ -361,19 +361,19 @@
 }
 
 .chip-estado[data-estado='pendiente'] {
-  color: #fde68a;
+  color: var(--tono-ambar, #fde68a);
   background: rgba(245, 158, 11, 0.16);
   border: 1px solid rgba(245, 158, 11, 0.45);
 }
 
 .chip-estado[data-estado='aprobada'] {
-  color: #86efac;
+  color: var(--tono-verde, #86efac);
   background: rgba(45, 211, 111, 0.16);
   border: 1px solid rgba(45, 211, 111, 0.45);
 }
 
 .chip-estado[data-estado='rechazada'] {
-  color: #fca5a5;
+  color: var(--tono-rosa, #fca5a5);
   background: rgba(235, 68, 90, 0.16);
   border: 1px solid rgba(235, 68, 90, 0.45);
 }
@@ -445,7 +445,7 @@
 }
 
 .accion.aprobar {
-  color: #86efac;
+  color: var(--tono-verde, #86efac);
   background: rgba(45, 211, 111, 0.14);
   border: 1px solid rgba(45, 211, 111, 0.45);
 
@@ -457,7 +457,7 @@
 }
 
 .accion.rechazar {
-  color: #ff9db3;
+  color: var(--tono-rosa, #ff9db3);
   background: rgba(255, 92, 133, 0.12);
   border: 1px solid rgba(255, 92, 133, 0.42);
 

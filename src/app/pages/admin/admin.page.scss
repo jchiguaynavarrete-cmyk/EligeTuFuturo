@@ -184,7 +184,7 @@
   border-radius: 13px;
   background: rgba(79, 124, 255, 0.16);
   border: 1px solid rgba(126, 179, 255, 0.34);
-  color: #9ec1ff;
+  color: var(--tono-azul, #9ec1ff);
 }
 
 .opcion-texto {

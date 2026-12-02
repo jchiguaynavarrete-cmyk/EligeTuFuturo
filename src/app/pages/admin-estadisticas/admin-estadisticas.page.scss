@@ -235,7 +235,7 @@
   height: 28px;
   border-radius: 9px;
   background: rgba(79, 124, 255, 0.16);
-  color: #7ea6ff;
+  color: var(--tono-azul, #7ea6ff);
 }
 
 .ranking {
@@ -372,7 +372,7 @@
   height: 38px;
   border-radius: 12px;
   background: rgba(79, 124, 255, 0.16);
-  color: #7ea6ff;
+  color: var(--tono-azul, #7ea6ff);
 }
 
 /* ------------------------------ Atajo ------------------------------ */
@@ -621,7 +621,7 @@
 }
 
 .reporte-error {
-  color: #ff6b6b;
+  color: var(--tono-rosa, #ff6b6b);
   font-weight: 600;
 }
 

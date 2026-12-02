@@ -232,7 +232,7 @@ ion-item.campo-valido {
   font-weight: 800;
   letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: #c4b5fd;
+  color: var(--tono-violeta, #c4b5fd);
 }
 
 .destacado-titulo {
@@ -458,4 +458,25 @@ select option {
 :where(ion-content.con-fondo) > :where(:not(.fondo-comun)) {
   position: relative;
   z-index: 1;
+}
+
+/**
+ * Tonos de texto para el modo claro
+ * -----------------------------------------------------
+ * Etiquetas, chips y avisos se diseñaron con colores pastel que solo se
+ * leen sobre fondo oscuro. En las páginas se escriben así:
+ *
+ *   color: var(--tono-verde, #86efac);
+ *
+ * Estas variables existen SOLO en modo claro: ahí entra el tono oscuro,
+ * con contraste suficiente sobre fondos claros. En modo oscuro no están
+ * definidas y se usa el color original, así que ese modo no cambia.
+ */
+:root:not(.ion-palette-dark) {
+  --tono-violeta: #6d28d9;
+  --tono-verde: #15803d;
+  --tono-ambar: #b45309;
+  --tono-azul: #1d4ed8;
+  --tono-rosa: #be123c;
+  --tono-cian: #0e7490;
 }

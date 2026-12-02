@@ -312,6 +312,16 @@ ion-content.landing {
 }
 
 .tarjeta-plan.destacado {
+  /* .destacado también es la tarjeta de global.scss: se anula para que
+     mida y se alinee igual que las otras. */
+  margin: 0;
+  padding: 24px 20px 20px 20px;
+  border-radius: 18px;
+  text-align: left;
+  background: var(--app-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
   border-color: #7c5cff;
   box-shadow: 0 0 0 1px #7c5cff, 0 16px 34px rgba(var(--app-sombra), 0.42);
 }
@@ -471,5 +481,29 @@ ion-content.landing {
   .boton-volver {
     padding: 8px 12px;
     font-size: 12.5px;
+  }
+}
+
+/* Al pasar el cursor, la tarjeta del plan se enciende. */
+.tarjeta-plan {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(124, 92, 255, 0.8);
+    box-shadow:
+      0 0 0 1px rgba(124, 92, 255, 0.55),
+      0 0 28px rgba(124, 92, 255, 0.35),
+      0 18px 34px rgba(var(--app-sombra), 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta-plan,
+  .tarjeta-plan:hover,
+  .tarjeta-plan:focus-within {
+    transition: none;
+    transform: none;
   }
 }

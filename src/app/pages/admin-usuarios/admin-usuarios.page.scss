@@ -106,7 +106,7 @@
   margin: 0 0 6px;
   font-size: 16px;
   font-weight: 800;
-  color: #ffb3c4;
+  color: var(--tono-rosa, #ffb3c4);
 }
 
 .error-texto {
@@ -266,18 +266,18 @@
   letter-spacing: 0.7px;
   text-transform: uppercase;
 
-  color: #a9ccff;
+  color: var(--tono-azul, #a9ccff);
   background: rgba(59, 130, 246, 0.16);
   border: 1px solid rgba(59, 130, 246, 0.45);
 
   &[data-rol='admin'] {
-    color: #fde68a;
+    color: var(--tono-ambar, #fde68a);
     background: rgba(240, 162, 75, 0.16);
     border-color: rgba(240, 162, 75, 0.48);
   }
 
   &[data-rol='institucion'] {
-    color: #c4b5fd;
+    color: var(--tono-violeta, #c4b5fd);
     background: rgba(139, 92, 246, 0.18);
     border-color: rgba(139, 92, 246, 0.5);
   }
@@ -359,7 +359,7 @@
   transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
 
   &:hover:not([disabled]) {
-    color: #ff9db3;
+    color: var(--tono-rosa, #ff9db3);
     background: rgba(255, 92, 133, 0.16);
     border-color: rgba(255, 92, 133, 0.6);
   }
@@ -485,7 +485,7 @@
   font: inherit;
   font-size: 13.5px;
   font-weight: 700;
-  color: #bcd6ff;
+  color: var(--tono-azul, #bcd6ff);
 
   transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
 

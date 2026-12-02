@@ -166,7 +166,7 @@
   ion-icon {
     position: relative;
     font-size: 42px;
-    color: #a5f3fc;
+    color: var(--tono-cian, #a5f3fc);
   }
 }
 
@@ -215,7 +215,7 @@
 
   strong {
     font-weight: 700;
-    color: #a5f3fc;
+    color: var(--tono-cian, #a5f3fc);
     overflow-wrap: anywhere;
   }
 }
@@ -240,7 +240,7 @@
     flex-shrink: 0;
     margin-top: 1px;
     font-size: 18px;
-    color: #a5f3fc;
+    color: var(--tono-cian, #a5f3fc);
   }
 }
 
@@ -301,7 +301,7 @@
 }
 
 .enlace:hover {
-  color: #a9ccff;
+  color: var(--tono-azul, #a9ccff);
 }
 
 @media (prefers-reduced-motion: reduce) {

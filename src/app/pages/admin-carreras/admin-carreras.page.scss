@@ -259,7 +259,7 @@
   border: 1px solid rgba(var(--app-ink), 0.18);
 
   &.si {
-    color: #86efac;
+    color: var(--tono-verde, #86efac);
     background: rgba(45, 211, 111, 0.16);
     border-color: rgba(45, 211, 111, 0.45);
   }
@@ -338,7 +338,7 @@
   font-size: 14px;
   font-weight: 700;
 
-  color: #86efac;
+  color: var(--tono-verde, #86efac);
   background: rgba(45, 211, 111, 0.14);
   border: 1px solid rgba(45, 211, 111, 0.45);
 
@@ -352,7 +352,7 @@
 
   /* Desactivar es la acción destructiva de esta pantalla */
   &.apagar {
-    color: #ff9db3;
+    color: var(--tono-rosa, #ff9db3);
     background: rgba(255, 92, 133, 0.12);
     border-color: rgba(255, 92, 133, 0.42);
 

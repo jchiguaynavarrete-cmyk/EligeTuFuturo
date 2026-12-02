@@ -519,7 +519,7 @@ ion-datetime {
 }
 
 .enlace:hover {
-  color: #a9ccff;
+  color: var(--tono-azul, #a9ccff);
 }
 
 .enlace-olvido {
