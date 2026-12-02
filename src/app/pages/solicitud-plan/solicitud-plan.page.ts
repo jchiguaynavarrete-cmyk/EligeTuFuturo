@@ -20,6 +20,60 @@ type CampoSolicitud =
   | 'telefono'
   | 'cantidadEstudiantes';
 
+/** Qué clase de institución pide el plan. Define qué campos se piden. */
+export type TipoInstitucion = 'colegio' | 'municipalidad' | 'slep' | 'red';
+
+interface OpcionTipo {
+  valor: TipoInstitucion;
+  titulo: string;
+  detalle: string;
+  /** Rótulo del campo de nombre en el formulario. */
+  rotuloNombre: string;
+  ejemploNombre: string;
+}
+
+const TIPOS: Record<TipoInstitucion, OpcionTipo> = {
+  colegio: {
+    valor: 'colegio',
+    titulo: 'Colegio o liceo',
+    detalle: 'Un establecimiento, identificado por su RBD.',
+    rotuloNombre: 'Nombre del colegio o liceo',
+    ejemploNombre: 'Ej: Liceo Bicentenario de La Serena',
+  },
+  municipalidad: {
+    valor: 'municipalidad',
+    titulo: 'Municipalidad o corporación',
+    detalle: 'DAEM, DEM o corporación municipal de educación.',
+    rotuloNombre: 'Nombre de la municipalidad o corporación',
+    ejemploNombre: 'Ej: DAEM de Coquimbo',
+  },
+  slep: {
+    valor: 'slep',
+    titulo: 'SLEP',
+    detalle: 'Servicio Local de Educación Pública: colegios públicos de varias comunas.',
+    rotuloNombre: 'Nombre del SLEP',
+    ejemploNombre: 'Ej: SLEP Puerto Cordillera',
+  },
+  red: {
+    valor: 'red',
+    titulo: 'Red educativa',
+    detalle: 'Fundación o corporación privada con varios colegios.',
+    rotuloNombre: 'Nombre de la red o fundación',
+    ejemploNombre: 'Ej: Fundación Educacional ...',
+  },
+};
+
+/**
+ * Qué tipos tienen sentido para cada plan. Así quien eligió el Plan
+ * Territorial solo ve SLEP y Red educativa, en vez de un formulario
+ * pensado para un colegio (con RBD, que un SLEP no tiene).
+ */
+const TIPOS_POR_PLAN: Partial<Record<PlanId, TipoInstitucion[]>> = {
+  escolar: ['colegio'],
+  comunal: ['municipalidad'],
+  territorial: ['slep', 'red'],
+};
+
 @Component({
   selector: 'app-solicitud-plan',
   standalone: true,
@@ -46,6 +100,29 @@ export class SolicitudPlanPage {
   correo = '';
   telefono = '';
   cantidadEstudiantes: number | null = null;
+
+  /** Paso 1: la categoría de la institución. Hasta elegirla no se muestra el formulario. */
+  tipoInstitucion: TipoInstitucion | null = null;
+
+  /** Categorías que corresponden al plan elegido (todas si el plan no las acota). */
+  get tiposDisponibles(): OpcionTipo[] {
+    const ids = (this.plan && TIPOS_POR_PLAN[this.plan.id]) || (Object.keys(TIPOS) as TipoInstitucion[]);
+    return ids.map((t) => TIPOS[t]);
+  }
+
+  get tipoElegido(): OpcionTipo | null {
+    return this.tipoInstitucion ? TIPOS[this.tipoInstitucion] : null;
+  }
+
+  /** El RBD identifica a UN establecimiento: solo se pide a colegios y liceos. */
+  get pideRbd(): boolean {
+    return this.tipoInstitucion === 'colegio';
+  }
+
+  elegirTipo(tipo: TipoInstitucion): void {
+    this.tipoInstitucion = tipo;
+    if (!this.pideRbd) this.rbd = '';
+  }
 
   /**
    * Mismo criterio que en el registro: el campo solo muestra su resultado
@@ -80,6 +157,9 @@ export class SolicitudPlanPage {
         this.errorCarga = 'Este plan no está disponible.';
       } else {
         this.plan = plan;
+        // Si el plan admite una sola categoría, no tiene sentido preguntarla.
+        const tipos = this.tiposDisponibles;
+        if (tipos.length === 1) this.elegirTipo(tipos[0].valor);
       }
     } catch (err) {
       console.error(err);
@@ -132,13 +212,14 @@ export class SolicitudPlanPage {
     switch (campo) {
       case 'nombreInstitucion': {
         const v = this.nombreInstitucion.trim();
-        if (!v) return 'Ingresa el nombre de la institución.';
+        if (!v) return `Ingresa el ${this.tipoElegido?.rotuloNombre.toLowerCase() ?? 'nombre de la institución'}.`;
         if (v.length < 3) return 'El nombre es demasiado corto.';
         if (v.length > 80) return 'El nombre es demasiado largo.';
         return '';
       }
 
       case 'rbd': {
+        if (!this.pideRbd) return '';
         const v = this.rbd.trim();
         if (!v) return 'Ingresa el RBD.';
         // El RBD chileno tiene entre 3 y 6 dígitos.
@@ -207,6 +288,11 @@ export class SolicitudPlanPage {
 
     if (!this.plan) return;
 
+    if (!this.tipoElegido) {
+      await this.mostrarToast('Elige el tipo de institución.');
+      return;
+    }
+
     if (!this.formularioValido) {
       await this.mostrarToast('Revisa los campos marcados en rojo.');
       return;
@@ -224,8 +310,8 @@ export class SolicitudPlanPage {
 
     try {
       const solicitudId = await this.solicitudesService.crearSolicitud(uid, this.plan, {
-        nombreInstitucion: this.nombreInstitucion,
-        rbd: this.rbd,
+        nombreInstitucion: this.nombreConTipo(),
+        rbd: this.pideRbd ? this.rbd : '',
         encargado: this.encargado,
         correo: this.correo,
         telefono: this.telefono,
@@ -244,6 +330,24 @@ export class SolicitudPlanPage {
       await loading.dismiss();
       await this.mostrarToast('No pudimos enviar la solicitud. Intenta nuevamente.');
     }
+  }
+
+  /**
+   * La base no tiene una columna para el tipo, así que viaja en el nombre
+   * para que administración lo vea: "Puerto Cordillera (SLEP)". Si el
+   * nombre ya lo dice ("SLEP Puerto Cordillera"), no se repite.
+   */
+  private nombreConTipo(): string {
+    const nombre = this.nombreInstitucion.trim();
+    if (!this.tipoElegido || this.tipoInstitucion === 'colegio') return nombre;
+
+    const rotulo = this.tipoElegido.titulo;
+    const yaLoDice =
+      (this.tipoInstitucion === 'slep' && /\bSLEP\b|SERVICIO LOCAL/i.test(nombre)) ||
+      nombre.toLowerCase().includes(rotulo.toLowerCase());
+    const conTipo = `${nombre} (${rotulo})`;
+    // La base acepta hasta 80 caracteres: si no cabe, va solo el nombre.
+    return yaLoDice || conTipo.length > 80 ? nombre : conTipo;
   }
 
   private async mostrarToast(message: string): Promise<void> {

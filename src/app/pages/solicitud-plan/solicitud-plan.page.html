@@ -41,18 +41,49 @@
       </aside>
     </div>
 
-    <form (ngSubmit)="enviar()" class="formulario">
+    <!-- Paso 1: categoría. Si el plan admite una sola, ya viene elegida y no se muestra. -->
+    <section class="paso-tipo" *ngIf="tiposDisponibles.length > 1">
+      <h2 class="paso-titulo">
+        <span class="paso-numero">1</span>
+        ¿Qué tipo de institución eres?
+      </h2>
+
+      <div class="tipos" role="radiogroup" aria-label="Tipo de institución">
+        <button
+          *ngFor="let t of tiposDisponibles"
+          type="button"
+          role="radio"
+          class="tipo"
+          [class.activo]="tipoInstitucion === t.valor"
+          [attr.aria-checked]="tipoInstitucion === t.valor"
+          (click)="elegirTipo(t.valor)">
+          <span class="tipo-marca" aria-hidden="true"></span>
+          <span class="tipo-texto">
+            <b>{{ t.titulo }}</b>
+            <small>{{ t.detalle }}</small>
+          </span>
+        </button>
+      </div>
+
+      <h2 class="paso-titulo" *ngIf="tipoElegido">
+        <span class="paso-numero">2</span>
+        Datos de la institución
+      </h2>
+    </section>
+
+    <!-- Paso 2: el formulario aparece al elegir la categoría. -->
+    <form (ngSubmit)="enviar()" class="formulario" *ngIf="tipoElegido as tipo">
       <div class="campos">
         <!-- INSTITUCIÓN -->
         <div class="campo">
           <ion-item
             [class.campo-invalido]="errorDe('nombreInstitucion')"
             [class.campo-valido]="campoCorrecto('nombreInstitucion')">
-            <ion-label position="stacked">Institución *</ion-label>
+            <ion-label position="stacked">{{ tipo.rotuloNombre }} *</ion-label>
             <ion-input
               [(ngModel)]="nombreInstitucion"
               name="nombreInstitucion"
-              placeholder="Nombre de la institución"
+              [placeholder]="tipo.ejemploNombre"
               autocomplete="off"
               maxlength="80"
               required
@@ -65,8 +96,8 @@
           </p>
         </div>
 
-        <!-- RBD -->
-        <div class="campo">
+        <!-- RBD: solo colegios y liceos; un SLEP o una red no tiene uno solo. -->
+        <div class="campo" *ngIf="pideRbd">
           <ion-item
             [class.campo-invalido]="errorDe('rbd')"
             [class.campo-valido]="campoCorrecto('rbd')">
@@ -159,7 +190,9 @@
           <ion-item
             [class.campo-invalido]="errorDe('cantidadEstudiantes')"
             [class.campo-valido]="campoCorrecto('cantidadEstudiantes')">
-            <ion-label position="stacked">Cantidad de estudiantes *</ion-label>
+            <ion-label position="stacked">
+              {{ pideRbd ? 'Cantidad de estudiantes' : 'Estudiantes en total (todos los establecimientos)' }} *
+            </ion-label>
             <ion-input
               [(ngModel)]="cantidadEstudiantes"
               name="cantidadEstudiantes"
