@@ -1,49 +1,65 @@
 /* =====================================================================
    Informe de orientación para la institución
 
-   Vive dentro de Áreas, así que usa el mismo panel traslúcido del resto
-   de esa pantalla: tiene que leerse como una sección más, no como un
-   bloque pegado encima.
+   El panel tiene color propio —violeta hacia azul— porque no es una
+   sección más de Áreas: es lo que la institución paga. Que se distinga
+   del resto de la pantalla es la intención.
+
+   Los dos modos usan el mismo violeta, con distinta intensidad: en
+   oscuro el degradado va por encima del fondo, y en claro se aclara
+   para que el texto negro se lea. Todo lo demás sale de los tokens de
+   la app, así que sigue al tema sin reglas repetidas.
    ===================================================================== */
 .informe {
+  position: relative;
   margin-bottom: 26px;
-  padding: 20px 22px;
+  padding: 22px;
+  overflow: hidden;
 
   border-radius: 20px;
-  border: 1px solid rgba(79, 124, 255, 0.35);
-  background: rgba(var(--app-ink), 0.06);
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  background:
+    linear-gradient(135deg, rgba(139, 92, 246, 0.26) 0%, rgba(79, 124, 255, 0.2) 55%, rgba(34, 211, 238, 0.12) 100%),
+    rgba(var(--app-ink), 0.06);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 
+/* En modo claro el mismo violeta, más suave: si no, el texto se pierde. */
+:root:not(.ion-palette-dark) .informe {
+  border-color: rgba(109, 40, 217, 0.3);
+  background:
+    linear-gradient(135deg, rgba(139, 92, 246, 0.16) 0%, rgba(79, 124, 255, 0.12) 55%, rgba(34, 211, 238, 0.08) 100%),
+    rgba(255, 255, 255, 0.72);
+}
+
+/* ---------------------------- Cabecera ---------------------------- */
 .informe-cabecera {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 16px;
-}
-
-.informe-icono {
-  flex-shrink: 0;
-  display: inline-grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 14px;
-
-  color: var(--app-text-sobre-color);
-  background: linear-gradient(135deg, #4f7cff, #7b5cff);
-  box-shadow: 0 10px 24px rgba(79, 124, 255, 0.35);
+  justify-content: space-between;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
 }
 
 .informe-texto {
-  flex: 1;
+  flex: 1 1 260px;
   min-width: 0;
 }
 
+.informe-rotulo {
+  margin: 0 0 5px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--tono-violeta, #c4b5fd);
+}
+
 .informe-titulo {
-  margin: 2px 0 4px;
-  font-size: 19px;
+  margin: 0 0 5px;
+  font-size: 23px;
   font-weight: 800;
   line-height: 1.2;
   color: var(--app-text);
@@ -56,38 +72,62 @@
   color: var(--app-text-muted);
 }
 
-/* ---------------------------- Período ---------------------------- */
-.plazos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-bottom: 16px;
+.chip-plan {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.16);
+
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: var(--tono-verde, #86efac);
+  white-space: nowrap;
 }
 
-.plazo {
-  padding: 8px 14px;
+/* ----------------------------- Período ----------------------------- */
+.periodo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
 
-  border-radius: 999px;
-  border: 1px solid rgba(var(--app-ink), 0.18);
-  background: rgba(var(--app-ink), 0.05);
+.periodo-tipo {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+
+  border-radius: 12px;
+  border: 1px solid rgba(var(--app-ink), 0.16);
+  background: rgba(var(--app-ink), 0.06);
+}
+
+.periodo-opcion {
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
   cursor: pointer;
 
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--app-text-muted);
 
-  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  transition: background 0.16s ease, color 0.16s ease;
 
   &:hover {
-    background: rgba(var(--app-ink), 0.1);
     color: var(--app-text);
   }
 
-  &.activo {
-    border-color: rgba(79, 124, 255, 0.6);
-    background: rgba(79, 124, 255, 0.2);
+  &.activa {
+    background: rgba(var(--app-ink), 0.14);
     color: var(--app-text);
+    box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.45);
   }
 
   &:focus-visible {
@@ -96,15 +136,41 @@
   }
 }
 
-/* ----------------------------- Cifras ----------------------------- */
+.periodo-campo {
+  height: 40px;
+  min-width: 150px;
+  padding: 0 12px;
+
+  border-radius: 12px;
+  border: 1px solid rgba(var(--app-ink), 0.2);
+  background: var(--app-surface);
+
+  font: inherit;
+  font-size: 14px;
+  color: var(--app-text);
+  color-scheme: light;
+
+  &:focus {
+    outline: none;
+    border-color: rgba(139, 92, 246, 0.8);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
+  }
+}
+
+/* El calendario que dibuja el navegador sigue el tema de la app. */
+.ion-palette-dark .periodo-campo {
+  color-scheme: dark;
+}
+
+/* ------------------------------ Cifras ------------------------------ */
 .cifras {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 760px) {
   .cifras {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -114,183 +180,239 @@
   padding: 14px;
   border-radius: 14px;
   border: 1px solid rgba(var(--app-ink), 0.14);
-  background: rgba(var(--app-ink), 0.05);
+  background: rgba(var(--app-ink), 0.06);
 }
 
 .cifra-valor {
   display: block;
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.05;
   color: var(--app-text);
   font-variant-numeric: tabular-nums;
 }
 
-.cifra-nombre {
+.cifra-titulo {
   display: block;
-  margin-top: 4px;
-  font-size: 12px;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--app-text);
+}
+
+.cifra-detalle {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
   line-height: 1.35;
   color: var(--app-text-muted);
 }
 
-/* ----------------------------- Vacío ----------------------------- */
-.informe-vacio {
-  padding: 18px;
+/* ---------------------------- Tarjetas ---------------------------- */
+.tarjetas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
   margin-bottom: 16px;
-
-  border-radius: 16px;
-  border: 1px dashed rgba(var(--app-ink), 0.22);
 }
 
-.vacio-titulo {
-  margin: 0 0 6px;
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--app-text);
-}
-
-.vacio-texto {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--app-text-muted);
-
-  b {
-    color: var(--app-text);
+@media (min-width: 760px) {
+  .tarjetas {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-/* ---------------------------- Rankings ---------------------------- */
-.bloque {
-  margin-bottom: 16px;
+.tarjeta,
+.hallazgos {
   padding: 16px;
-
   border-radius: 16px;
-  border: 1px solid rgba(var(--app-ink), 0.12);
-  background: rgba(var(--app-ink), 0.04);
+  border: 1px solid rgba(var(--app-ink), 0.14);
+  background: rgba(var(--app-ink), 0.05);
 }
 
-.bloque-titulo {
-  margin: 0 0 3px;
+.hallazgos {
+  margin-bottom: 16px;
+}
+
+.tarjeta-titulo {
+  margin: 0 0 12px;
   font-size: 15px;
   font-weight: 800;
   color: var(--app-text);
 }
 
-.bloque-ayuda {
-  margin: 0 0 12px;
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--app-text-muted);
-}
-
-.ranking {
+/* ------------------------------ Áreas ------------------------------ */
+.areas {
   margin: 0;
   padding: 0;
   list-style: none;
 
   display: flex;
   flex-direction: column;
-  gap: 4px;
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px;
-    border-radius: 12px;
-    transition: background 140ms ease;
-
-    &:hover {
-      background: rgba(var(--app-ink), 0.06);
-    }
-  }
+  gap: 11px;
 }
 
-.puesto {
-  flex-shrink: 0;
-  display: inline-grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-
-  background: rgba(var(--app-ink), 0.08);
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--app-text-muted);
-}
-
-.puesto.primero {
-  background: #4f7cff;
-  color: #fff;
-}
-
-.fila {
-  flex: 1;
-  min-width: 0;
+.area-fila {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 5px;
 }
 
-.fila-texto {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.fila-nombre {
-  font-size: 14px;
+.area-nombre {
+  font-size: 13.5px;
   font-weight: 700;
   line-height: 1.3;
   color: var(--app-text);
   overflow-wrap: anywhere;
 }
 
-.fila-detalle {
-  font-size: 12.5px;
-  line-height: 1.3;
-  color: var(--app-text-muted);
-  overflow-wrap: anywhere;
+.area-pct {
+  flex-shrink: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--app-text);
+  font-variant-numeric: tabular-nums;
 }
 
 .barra {
   display: block;
-  height: 6px;
-  border-radius: 3px;
+  height: 7px;
+  border-radius: 4px;
   overflow: hidden;
-  background: rgba(var(--app-ink), 0.1);
+  background: rgba(var(--app-ink), 0.12);
 }
 
 .relleno {
   display: block;
   height: 100%;
   min-width: 6px;
-  border-radius: 3px;
+  border-radius: 4px;
   background: linear-gradient(100deg, #8b5cf6, #4f7cff 70%);
 }
 
-.fila-veces {
+/* ---------------------------- Carreras ---------------------------- */
+.carreras {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.carreras li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.puesto {
   flex-shrink: 0;
-  min-width: 44px;
+  display: inline-grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+
+  background: rgba(139, 92, 246, 0.28);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--app-text);
+}
+
+.carrera-texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.carrera-nombre {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--app-text);
+  overflow-wrap: anywhere;
+}
+
+.carrera-texto small {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--app-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.carrera-veces {
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   line-height: 1.1;
 
   b {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     color: var(--app-text);
     font-variant-numeric: tabular-nums;
   }
 
   small {
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--app-text-muted);
   }
+}
+
+/* ---------------------------- Hallazgos ---------------------------- */
+/*
+ * Una línea de color a la izquierda, no un bloque relleno: son cuatro
+ * seguidos y con fondo fuerte el panel se vuelve un semáforo.
+ */
+.hallazgo {
+  padding: 11px 14px;
+  margin-bottom: 9px;
+
+  border-radius: 12px;
+  border-left: 3px solid rgba(var(--app-ink), 0.3);
+  background: rgba(var(--app-ink), 0.05);
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.hallazgo[data-tono='bueno'] {
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.hallazgo[data-tono='dato'] {
+  border-left-color: #4f7cff;
+  background: rgba(79, 124, 255, 0.12);
+}
+
+.hallazgo[data-tono='ojo'] {
+  border-left-color: #d97706;
+  background: rgba(217, 119, 6, 0.12);
+}
+
+.hallazgo-titulo {
+  margin: 0 0 3px;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--app-text);
+}
+
+.hallazgo-detalle {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--app-text-muted);
 }
 
 .sin-datos {
@@ -345,8 +467,8 @@
 }
 
 .informe-nota {
-  margin: 10px 2px 0;
-  font-size: 12.5px;
-  line-height: 1.45;
+  margin: 12px 2px 0;
+  font-size: 12px;
+  line-height: 1.5;
   color: var(--app-text-muted);
 }
