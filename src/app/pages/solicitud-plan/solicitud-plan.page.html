@@ -1,5 +1,5 @@
-<ion-header>
-  <ion-toolbar color="primary">
+<ion-header class="cabecera-limpia">
+  <ion-toolbar>
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/tabs/planes"></ion-back-button>
     </ion-buttons>
@@ -12,7 +12,13 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content fullscreen="true" class="ion-padding con-fondo">
+
+  <!-- Mismo fondo que el resto de la app (estilos en global.scss). -->
+  <div class="fondo-comun" aria-hidden="true">
+    <img class="foto" src="/assets/estudiantes-biblioteca.jpg" alt="" decoding="async" />
+    <span class="velo"></span>
+  </div>
   <div class="estado-centro" *ngIf="cargando">
     <ion-spinner></ion-spinner>
     <p>Cargando...</p>

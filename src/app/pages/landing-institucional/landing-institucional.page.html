@@ -1,4 +1,10 @@
-<ion-content class="landing">
+<ion-content class="landing con-fondo">
+
+  <!-- Mismo fondo que el resto de la app (estilos en global.scss). -->
+  <div class="fondo-comun" aria-hidden="true">
+    <img class="foto" src="/assets/estudiantes-biblioteca.jpg" alt="" decoding="async" />
+    <span class="velo"></span>
+  </div>
   <!-- Barra simple: la landing es pública, no lleva la barra de pestañas -->
   <header class="barra">
     <button type="button" class="marca" (click)="volver()">
