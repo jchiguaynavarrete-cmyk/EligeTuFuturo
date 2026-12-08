@@ -750,12 +750,27 @@ export class SimuladorPage implements OnInit {
     return this.carrerasSimuladas.filter((cs) => cs.referencia != null && cs.exigePuntaje);
   }
 
-  /** Promedio simple de las pruebas rendidas. No incluye NEM ni Ranking. */
+  /**
+   * Promedio de las pruebas rendidas. No incluye NEM ni Ranking.
+   *
+   * Ciencias e Historia cuentan UNA vez, con la mejor de las dos, igual
+   * que en el cálculo de cada carrera: la electiva de la PAES es una
+   * sola y el postulante usa la que le fue mejor.
+   *
+   * Antes se promediaban las cuatro, y entonces este número contradecía
+   * a las tarjetas de abajo: quien rindió las dos electivas con
+   * distinto resultado veía aquí un promedio hundido por una prueba que
+   * ninguna carrera le cuenta.
+   */
   get promedioPaes(): number | null {
     const p = this.puntajes;
-    const rendidas = [p.lenguaje, p.matematicas, p.ciencias, p.historia].filter(
+
+    const rendidas = [p.lenguaje, p.matematicas].filter(
       (v): v is number => v != null
     );
+
+    const electivas = [p.ciencias, p.historia].filter((v): v is number => v != null);
+    if (electivas.length) rendidas.push(Math.max(...electivas));
 
     if (!rendidas.length) return null;
     return Math.round(rendidas.reduce((a, b) => a + b, 0) / rendidas.length);
