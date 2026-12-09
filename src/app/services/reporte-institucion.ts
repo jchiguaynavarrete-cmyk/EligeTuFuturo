@@ -287,5 +287,7 @@ function hojaTabla(
   intro.alignment = { vertical: 'middle', wrapText: true };
   hoja.getRow(2).height = 32;
 
-  tabla(hoja, 4, nombre, colNombre, colDetalle, datos, 100);
+  // 200: lo que ahora devuelve la base. Antes el tope de aquí no
+  // importaba, porque la función nunca mandaba más de 15 filas.
+  tabla(hoja, 4, nombre, colNombre, colDetalle, datos, 200);
 }
