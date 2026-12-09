@@ -1,10 +1,25 @@
 /*
- * Botón redondo y discreto. Va en la esquina de las pantallas públicas,
- * así que no debe competir con la marca ni con la acción principal.
- *
- * Usa los mismos tokens que el resto: en claro queda un círculo oscuro
- * translúcido, en oscuro uno claro, sin escribir dos veces los estilos.
+ * Controles de pantalla: contraste, tamaño del texto y claro/oscuro.
+ * Botones redondos y discretos, con los mismos tokens que el resto: en
+ * claro quedan oscuros translúcidos, en oscuro claros.
  */
+:host {
+  display: inline-block;
+}
+
+.controles {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.opciones {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .btn-tema {
   display: inline-flex;
   align-items: center;
@@ -18,6 +33,7 @@
   border: 1px solid rgba(var(--app-ink), 0.18);
   background: rgba(var(--app-ink), 0.08);
 
+  font: inherit;
   color: var(--app-text);
   cursor: pointer;
   padding: 0;
@@ -30,12 +46,12 @@
     transform 0.18s ease;
 }
 
-.btn-tema:hover {
+.btn-tema:hover:not(:disabled) {
   background: rgba(var(--app-ink), 0.16);
   border-color: rgba(var(--app-ink), 0.3);
 }
 
-.btn-tema:active {
+.btn-tema:active:not(:disabled) {
   transform: scale(0.93);
 }
 
@@ -44,8 +60,98 @@
   outline-offset: 2px;
 }
 
-/* El ícono entra con un giro corto: deja claro que algo cambió. */
-.btn-tema svg {
+.btn-tema:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Contraste activado: el botón queda "encendido". */
+.btn-tema.activo {
+  background: var(--app-text);
+  color: var(--app-surface);
+  border-color: var(--app-text);
+}
+
+/* A− y A+ */
+.btn-texto {
+  gap: 1px;
+  font-weight: 800;
+  line-height: 1;
+
+  .letra {
+    font-size: 17px;
+  }
+
+  .letra.chica {
+    font-size: 13px;
+  }
+
+  .signo {
+    font-size: 12px;
+    margin-top: -6px;
+  }
+}
+
+/* Nivel del texto: cuatro puntos. */
+.nivel {
+  /* Se llenan de abajo hacia arriba. */
+  display: inline-flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  gap: 2px;
+  height: 38px;
+
+  i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(var(--app-ink), 0.22);
+  }
+
+  i.lleno {
+    background: var(--app-text);
+  }
+}
+
+/* El botón "Aa" solo aparece en pantallas angostas. */
+.btn-aa {
+  display: none;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+@media (max-width: 600px) {
+  .btn-aa {
+    display: inline-flex;
+  }
+
+  .btn-aa.activo {
+    background: var(--app-text);
+    color: var(--app-surface);
+  }
+
+  /* Las opciones se despliegan bajo el botón "Aa". */
+  .opciones {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 50;
+    padding: 8px;
+    border-radius: 16px;
+    border: 1px solid rgba(var(--app-ink), 0.18);
+    background: var(--app-surface);
+    box-shadow: 0 10px 26px rgba(var(--app-sombra), 0.25);
+  }
+
+  .opciones.abierto {
+    display: inline-flex;
+  }
+}
+
+/* El ícono de tema entra con un giro corto: deja claro que algo cambió. */
+.icono-tema {
   animation: gira-tema 0.28s ease;
 }
 
@@ -60,9 +166,23 @@
   }
 }
 
+/* Solo para lectores de pantalla. */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* Quien pidió menos movimiento en su sistema no recibe el giro. */
 @media (prefers-reduced-motion: reduce) {
-  .btn-tema svg {
+  .icono-tema {
     animation: none;
+  }
+
+  .btn-tema {
+    transition: none;
   }
 }

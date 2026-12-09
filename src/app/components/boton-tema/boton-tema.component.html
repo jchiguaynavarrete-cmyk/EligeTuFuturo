@@ -1,24 +1,90 @@
-<button
-  type="button"
-  class="btn-tema"
-  (click)="alternar()"
-  [attr.aria-label]="etiqueta"
-  [title]="etiqueta">
+<div class="controles" role="group" aria-label="Opciones de pantalla">
 
-  <!-- Sol: aparece cuando la app está oscura, porque lleva al modo claro -->
-  <svg
-    *ngIf="oscuro()"
-    width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="4.2" />
-    <path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" />
-  </svg>
+  <!-- Solo en pantallas angostas: agrupa las tres opciones de accesibilidad -->
+  <button
+    type="button"
+    class="btn-tema btn-aa"
+    [class.activo]="abierto"
+    (click)="abierto = !abierto"
+    [attr.aria-expanded]="abierto"
+    aria-controls="opciones-accesibilidad"
+    aria-label="Opciones de accesibilidad: contraste y tamaño del texto"
+    title="Contraste y tamaño del texto">
+    Aa
+  </button>
 
-  <!-- Luna: aparece cuando la app está clara -->
-  <svg
-    *ngIf="!oscuro()"
-    width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8z" />
-  </svg>
-</button>
+  <div class="opciones" id="opciones-accesibilidad" [class.abierto]="abierto">
+    <!-- Alto contraste -->
+    <button
+      type="button"
+      class="btn-tema"
+      [class.activo]="a11y.contraste()"
+      [attr.aria-pressed]="a11y.contraste()"
+      (click)="contraste()"
+      [attr.aria-label]="a11y.contraste() ? 'Desactivar alto contraste' : 'Activar alto contraste'"
+      [title]="a11y.contraste() ? 'Desactivar alto contraste' : 'Alto contraste'">
+      <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+      </svg>
+    </button>
+
+    <!-- Achicar texto -->
+    <button
+      type="button"
+      class="btn-tema btn-texto"
+      (click)="achicar()"
+      [disabled]="!a11y.puedeAchicar()"
+      [attr.aria-label]="'Achicar el texto. Ahora al ' + a11y.porcentaje() + ' %'"
+      [title]="'Achicar texto (' + a11y.porcentaje() + ' %)'">
+      <span class="letra chica">A</span><span class="signo">−</span>
+    </button>
+
+    <!-- Agrandar texto -->
+    <button
+      type="button"
+      class="btn-tema btn-texto"
+      (click)="agrandar()"
+      [disabled]="!a11y.puedeAgrandar()"
+      [attr.aria-label]="'Agrandar el texto. Ahora al ' + a11y.porcentaje() + ' %'"
+      [title]="'Agrandar texto (' + a11y.porcentaje() + ' %)'">
+      <span class="letra">A</span><span class="signo">+</span>
+    </button>
+
+    <!-- Nivel actual: cuatro puntos, uno por tamaño -->
+    <span class="nivel" aria-hidden="true" [title]="'Texto al ' + a11y.porcentaje() + ' %'">
+      <i *ngFor="let n of [0, 1, 2, 3]" [class.lleno]="n <= a11y.nivelTexto()"></i>
+    </span>
+  </div>
+
+  <!-- Claro / oscuro -->
+  <button
+    type="button"
+    class="btn-tema"
+    (click)="alternar()"
+    [attr.aria-label]="etiqueta"
+    [title]="etiqueta">
+
+    <!-- Sol: aparece cuando la app está oscura, porque lleva al modo claro -->
+    <svg
+      *ngIf="oscuro()"
+      class="icono-tema"
+      width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.2" />
+      <path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" />
+    </svg>
+
+    <!-- Luna: aparece cuando la app está clara -->
+    <svg
+      *ngIf="!oscuro()"
+      class="icono-tema"
+      width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8z" />
+    </svg>
+  </button>
+
+  <!-- Aviso para lectores de pantalla -->
+  <span class="solo-lector" aria-live="polite">{{ anuncio }}</span>
+</div>

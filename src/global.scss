@@ -480,3 +480,65 @@ select option {
   --tono-rosa: #be123c;
   --tono-cian: #0e7490;
 }
+
+/**
+ * Accesibilidad: tamaño del texto y alto contraste
+ * -----------------------------------------------------
+ * Los aplica AccesibilidadService sobre <html> (botones Aa / A− / A+ y
+ * contraste, junto al de claro/oscuro).
+ *
+ * Tamaño: la app escribe sus tamaños en píxeles, así que cambiar el
+ * tamaño de letra base no tendría efecto. Se agranda el CONTENIDO de cada
+ * página con zoom (como el zoom del navegador: todo crece parejo y se
+ * reacomoda). La barra superior y las pestañas quedan igual. La foto de
+ * fondo no se agranda.
+ */
+html[data-texto] ion-content > :not(.fondo):not(.fondo-comun) {
+  zoom: var(--a11y-zoom, 1);
+}
+
+/*
+ * Alto contraste: texto negro puro sobre blanco (o blanco sobre negro),
+ * textos secundarios igual de fuertes, bordes marcados, enlaces
+ * subrayados y la foto de fondo casi oculta para que nada compita con
+ * el texto.
+ */
+html.contraste-alto {
+  --app-text-muted: var(--app-text);
+  --app-border: rgba(var(--app-ink), 0.65);
+  --app-border-strong: rgba(var(--app-ink), 0.9);
+}
+
+html.contraste-alto:not(.ion-palette-dark) {
+  --app-text: #000000;
+  --app-link: #0033cc;
+  --app-velo-rgb: 255, 255, 255;
+  --app-surface: #ffffff;
+  --tono-violeta: #4c1d95;
+  --tono-verde: #065f2c;
+  --tono-ambar: #7c2d12;
+  --tono-azul: #1e3a8a;
+  --tono-rosa: #9f1239;
+  --tono-cian: #164e63;
+}
+
+html.contraste-alto.ion-palette-dark {
+  --app-text: #ffffff;
+  --app-link: #ffe14d;
+  --app-velo-rgb: 0, 0, 0;
+  --app-surface: #000000;
+}
+
+html.contraste-alto img.foto {
+  opacity: 0.08;
+}
+
+html.contraste-alto a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.contraste-alto :focus-visible {
+  outline: 3px solid var(--app-link) !important;
+  outline-offset: 2px !important;
+}
