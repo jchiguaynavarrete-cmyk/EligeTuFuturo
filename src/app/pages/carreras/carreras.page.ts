@@ -1,5 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
+import { ComoFinanciarComponent } from 'src/app/components/como-financiar/como-financiar.component';
 import { CommonModule } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 import { FormsModule } from '@angular/forms';
@@ -49,6 +50,7 @@ import { UsoService } from '../../services/uso.service';
     IonButton,
     BotonTemaComponent,
     IonButtons,
+    ComoFinanciarComponent,
   ],
 })
 export class CarrerasPage implements OnInit {

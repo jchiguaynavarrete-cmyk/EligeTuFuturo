@@ -1,0 +1,74 @@
+<!-- ===================== Versión completa (Áreas) ===================== -->
+<section class="financiar completo" *ngIf="modo === 'completo'" aria-labelledby="titulo-financiar">
+  <header class="cabeza">
+    <span class="icono" aria-hidden="true">🎓</span>
+    <div>
+      <h3 id="titulo-financiar">¿Cómo pagar tu carrera?</h3>
+      <p>
+        Que tu familia no pueda pagarla no significa que no puedas estudiar.
+        El Estado tiene ayudas, y casi todas se piden en <b>un solo formulario</b>.
+      </p>
+    </div>
+  </header>
+
+  <ul class="ayudas">
+    <li class="ayuda" *ngFor="let a of ayudas; trackBy: trackPorClave" [attr.data-ayuda]="a.clave">
+      <div class="ayuda-top">
+        <h4>{{ a.titulo }}</h4>
+        <span class="etiqueta">{{ a.etiqueta }}</span>
+      </div>
+      <p class="resumen">{{ a.resumen }}</p>
+      <ul class="detalle">
+        <li *ngFor="let d of a.detalle">{{ d }}</li>
+      </ul>
+    </li>
+  </ul>
+
+  <h4 class="titulo-pasos">Cómo postular, paso a paso</h4>
+  <ol class="pasos">
+    <li *ngFor="let p of pasos; let i = index">
+      <span class="numero" aria-hidden="true">{{ i + 1 }}</span>
+      <div>
+        <b>{{ p.titulo }}</b>
+        <p>
+          {{ p.texto }}
+          <a *ngIf="p.enlace" [href]="p.enlace" target="_blank" rel="noopener">{{ p.textoEnlace }}</a>
+        </p>
+      </div>
+    </li>
+  </ol>
+
+  <p class="nota">
+    Información general revisada en diciembre de 2026. Los requisitos y las fechas
+    pueden cambiar cada año: confírmalos en
+    <a href="https://portal.beneficiosestudiantiles.cl" target="_blank" rel="noopener">beneficiosestudiantiles.cl</a>.
+  </p>
+</section>
+
+<!-- ===================== Versión compacta (ficha de carrera) ===================== -->
+<details class="financiar compacto" *ngIf="modo === 'compacto'">
+  <summary>
+    <span class="icono" aria-hidden="true">🎓</span>
+    <span class="summary-texto">
+      <b>¿Cómo pagar esta carrera?</b>
+      <span>Gratuidad, becas y créditos del Estado</span>
+    </span>
+    <span class="flecha" aria-hidden="true">›</span>
+  </summary>
+
+  <ul class="ayudas-cortas">
+    <li *ngFor="let a of ayudas; trackBy: trackPorClave" [attr.data-ayuda]="a.clave">
+      <b>{{ a.titulo }}</b>
+      <span class="etiqueta">{{ a.etiqueta }}</span>
+      <p>{{ a.resumen }}</p>
+    </li>
+  </ul>
+
+  <p class="como-postular">
+    <b>Para postular:</b> completa el FUAS en
+    <a href="https://fuas.cl" target="_blank" rel="noopener">fuas.cl</a>
+    (suele abrirse en octubre) y revisa tus resultados en
+    <a href="https://portal.beneficiosestudiantiles.cl" target="_blank" rel="noopener">beneficiosestudiantiles.cl</a>.
+    Confirma ahí si esta institución tiene Gratuidad o está acreditada.
+  </p>
+</details>

@@ -16,6 +16,7 @@ import { FavoritosService } from '../../services/favoritos.service';
 import { nombreLegible } from 'src/app/models/nombres.model';
 import { HttpClient } from '@angular/common/http';
 import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.component';
+import { ComoFinanciarComponent } from 'src/app/components/como-financiar/como-financiar.component';
 import { AuthService } from 'src/app/services/auth.service';
 import { InformeInstitucionComponent } from 'src/app/components/informe-institucion/informe-institucion.component';
 
@@ -78,6 +79,7 @@ interface AreaResumen {
     IonButtons,
     BotonTemaComponent,
     InformeInstitucionComponent,
+    ComoFinanciarComponent,
   ],
 })
 export class AreasPage implements OnInit {

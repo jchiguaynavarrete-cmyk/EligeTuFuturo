@@ -1,0 +1,287 @@
+/*
+ * "¿Cómo pagar tu carrera?". Usa los mismos tokens que el resto de la app:
+ * en claro los tonos son oscuros (contraste AA) y en oscuro, claros.
+ */
+:host {
+  display: block;
+}
+
+.financiar {
+  --c-gratuidad: var(--tono-verde, #4ade80);
+  --c-becas: var(--tono-violeta, #c4b5fd);
+  --c-cae: var(--tono-azul, #93c5fd);
+  --c-fscu: var(--tono-cian, #67e8f9);
+  color: var(--app-text);
+}
+
+[data-ayuda='gratuidad'] { --c: var(--c-gratuidad); }
+[data-ayuda='becas'] { --c: var(--c-becas); }
+[data-ayuda='cae'] { --c: var(--c-cae); }
+[data-ayuda='fscu'] { --c: var(--c-fscu); }
+
+/* ===================== Completo ===================== */
+.completo {
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(var(--app-ink), 0.14);
+  background: rgba(var(--app-velo-rgb, 255, 255, 255), 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cabeza {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+
+  .icono {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.5;
+    color: var(--app-text-muted, var(--app-text));
+  }
+}
+
+.ayudas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* 2 × 2: con cuatro ayudas, tres columnas dejaban una sola abajo. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .ayudas {
+    grid-template-columns: 1fr;
+  }
+
+  .completo {
+    padding: 16px;
+  }
+}
+
+.ayuda {
+  position: relative;
+  padding: 14px 14px 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(var(--app-ink), 0.12);
+  background: var(--app-surface);
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+
+  /* Franja de color a la izquierda: identifica cada ayuda. */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: var(--c);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--c) 30%, transparent);
+  }
+
+  h4 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .resumen {
+    margin: 6px 0 8px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .detalle {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--app-text-muted, var(--app-text));
+
+    li + li {
+      margin-top: 4px;
+    }
+  }
+}
+
+.ayuda-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--c);
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+
+.titulo-pasos {
+  margin: 20px 0 10px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.pasos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+
+  li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .numero {
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--app-surface);
+    background: var(--app-text);
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--app-text-muted, var(--app-text));
+  }
+}
+
+a {
+  color: var(--app-link);
+  font-weight: 600;
+}
+
+.nota {
+  margin: 16px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--app-text-muted, var(--app-text));
+}
+
+/* ===================== Compacto ===================== */
+.compacto {
+  margin: 14px 0 4px;
+  border-radius: 14px;
+  border: 1px solid rgba(var(--app-ink), 0.14);
+  background: rgba(var(--app-ink), 0.04);
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    list-style: none;
+    border-radius: 14px;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--app-link);
+      outline-offset: 2px;
+    }
+  }
+
+  .icono {
+    font-size: 20px;
+  }
+
+  .summary-texto {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    span {
+      font-size: 13px;
+      color: var(--app-text-muted, var(--app-text));
+    }
+  }
+
+  .flecha {
+    font-size: 22px;
+    transition: transform 0.18s ease;
+  }
+
+  &[open] .flecha {
+    transform: rotate(90deg);
+  }
+}
+
+.ayudas-cortas {
+  list-style: none;
+  margin: 0;
+  padding: 0 14px;
+  display: grid;
+  gap: 8px;
+
+  li {
+    padding: 8px 0 8px 12px;
+    border-left: 4px solid var(--c);
+  }
+
+  b {
+    margin-right: 6px;
+  }
+
+  p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--app-text-muted, var(--app-text));
+  }
+}
+
+.como-postular {
+  margin: 10px 14px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ayuda,
+  .compacto .flecha {
+    transition: none;
+  }
+
+  .ayuda:hover {
+    transform: none;
+  }
+}

@@ -243,7 +243,11 @@ export class CarrerasService {
     const termino = (opts.busqueda ?? '').trim();
     if (termino) {
       // El índice de trigramas hace eficiente esta búsqueda por fragmento.
-      const patron = `%${termino}%`;
+      // El catálogo viene en mayúsculas y sin tildes ("ENFERMERIA"), pero
+      // las regiones sí las llevan ("Biobío"). Cada letra con tilde pasa a
+      // ser "_" (un carácter cualquiera en ilike): así "enfermería" encuentra
+      // ENFERMERIA y "biobío" encuentra Biobío. Antes, con tilde, daba 0.
+      const patron = `%${termino.replace(/[áéíóúüñÁÉÍÓÚÜÑ]/g, '_')}%`;
       consulta = consulta.or(
         `carrera.ilike.${patron},nombre_institucion.ilike.${patron},region_sede.ilike.${patron}`
       );
