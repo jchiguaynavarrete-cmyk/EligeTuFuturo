@@ -90,6 +90,31 @@
             placeholder="Buscar institución, correo o RBD"
             [debounce]="200">
           </ion-searchbar>
+
+          <!--
+            La descarga va aquí y no arriba: primero se mira la lista y
+            recién después se decide llevársela. Baja todas, no solo las
+            filtradas, y el texto lo dice para que no haya sorpresa.
+          -->
+          <div class="acciones-excel">
+            <button
+              type="button"
+              class="btn-excel"
+              [disabled]="descargando || estado.solicitudes.length === 0"
+              (click)="descargarExcel(estado.solicitudes)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+              </svg>
+              {{ descargando ? 'Generando…' : 'Descargar Excel' }}
+            </button>
+
+            <p class="nota-excel">
+              Las {{ estado.solicitudes.length }} solicitudes, con el interés por
+              plan y los montos. Lleva datos de contacto: no lo compartas fuera
+              de la administración.
+            </p>
+          </div>
         </section>
 
         <!-- ========================= Solicitudes ========================= -->

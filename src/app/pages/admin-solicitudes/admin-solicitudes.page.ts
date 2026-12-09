@@ -11,6 +11,7 @@ import {
   SolicitudesService,
   CredencialesInstitucion,
 } from 'src/app/services/solicitudes.service';
+import { descargarSolicitudesExcel } from 'src/app/services/reporte-solicitudes';
 import { PlanesService } from 'src/app/services/planes.service';
 import { AuthService } from 'src/app/services/auth.service';
 import {
@@ -55,6 +56,9 @@ export class AdminSolicitudesPage {
 
   /** Id de la solicitud que se está guardando, para bloquear sus botones. */
   procesando: string | null = null;
+
+  /** Mientras se arma el Excel, para que no se pida dos veces. */
+  descargando = false;
 
   filtro: Filtro = 'todas';
   busqueda = '';
@@ -123,6 +127,28 @@ export class AdminSolicitudesPage {
 
   cambiarFiltro(filtro: Filtro): void {
     this.filtro = filtro;
+  }
+
+  /**
+   * Baja todas las solicitudes en Excel.
+   *
+   * A propósito van TODAS, no las que dejó ver el filtro de la
+   * pantalla: el archivo se usa para mirar el interés completo por cada
+   * plan, y un resumen calculado sobre media lista engañaría. Para
+   * mirar un subconjunto está el filtro de Excel, que viene puesto.
+   */
+  async descargarExcel(solicitudes: Solicitud[]): Promise<void> {
+    if (this.descargando || !solicitudes.length) return;
+
+    this.descargando = true;
+    try {
+      await descargarSolicitudesExcel(solicitudes);
+    } catch (err) {
+      console.error('No se pudo generar el Excel de solicitudes:', err);
+      await this.mostrarToast('No pudimos generar el archivo. Intenta nuevamente.');
+    } finally {
+      this.descargando = false;
+    }
   }
 
   // ---------------- Acciones ----------------
