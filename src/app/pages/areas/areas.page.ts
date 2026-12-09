@@ -19,6 +19,24 @@ import { BotonTemaComponent } from 'src/app/components/boton-tema/boton-tema.com
 import { ComoFinanciarComponent } from 'src/app/components/como-financiar/como-financiar.component';
 import { AuthService } from 'src/app/services/auth.service';
 import { InformeInstitucionComponent } from 'src/app/components/informe-institucion/informe-institucion.component';
+import {
+  ClaseInstitucion,
+  NOMBRE_CLASE,
+  ORDEN_CLASES,
+  claseInstitucion,
+  nombreCanonico,
+} from 'src/app/models/carrera-canonica.model';
+
+/** Costo de la carrera completa, del más bajo al más alto, en una clase de institución. */
+export interface RangoCosto {
+  clase: ClaseInstitucion;
+  /** "U. estatales", "Institutos (IP)", "CFT privados"... */
+  etiqueta: string;
+  min: number;
+  max: number;
+  /** En cuántas sedes. */
+  sedes: number;
+}
 
 /** Una carrera vista como producto del mercado, sumando sus sedes. */
 interface CarreraMercado {
@@ -36,8 +54,17 @@ interface CarreraMercado {
   semestres: number;
   /** Años, para la cuenta del costo total. */
   anios: number;
-  /** Arancel por los años que dura: lo que cuesta titularse. */
+  /** Arancel por los años que dura, más la titulación: lo que cuesta titularse. */
   costoTotal: number;
+  /** Costo de titulación promedio (pago único al final). */
+  titulacion: number;
+  /** El costo total más bajo y más alto entre sus instituciones. */
+  costoMin: number;
+  costoMax: number;
+  /** Costo total y alumnos de primer año de cada sede, para repartir por tramo. */
+  sedes: { costo: number; alumnos: number; arancel: number }[];
+  /** Rango del costo completo por clase de institución (U. estatal, IP, CFT...). */
+  rangos: RangoCosto[];
   /** Si es de nivel técnico. */
   esTecnica: boolean;
   /** Ingreso mensual promedio de los titulados, o null si no hay dato. */
@@ -370,6 +397,8 @@ export class AreasPage implements OnInit {
       semestres: number[];
       tecnicas: number;
       total: number;
+      /** Cada sede con arancel: su arancel, titulación, duración y alumnos. */
+      fichas: { arancel: number; titulacion: number; semestres: number; alumnos: number; clase: ClaseInstitucion }[];
     }
 
     const porNombre = new Map<string, Acum>();
@@ -378,7 +407,9 @@ export class AreasPage implements OnInit {
       const nombre = String(c.carrera ?? '').trim();
       if (!nombre) continue;
 
-      const clave = nombre.toUpperCase();
+      // La misma carrera con distintos nombres ("TECNICO DE NIVEL SUPERIOR EN
+      // ENFERMERIA" = "TECNICO EN ENFERMERIA") se cuenta como una sola.
+      const clave = nombreCanonico(nombre);
       const fila =
         porNombre.get(clave) ??
         {
@@ -390,6 +421,7 @@ export class AreasPage implements OnInit {
           semestres: [],
           tecnicas: 0,
           total: 0,
+          fichas: [],
         };
 
       fila.total++;
@@ -409,13 +441,66 @@ export class AreasPage implements OnInit {
       const mat = this.aNumero((c as any).total_matriculados_primer_anyo);
       if (mat) fila.matriculados += mat;
 
+      if (arancel && dur) {
+        fila.fichas.push({
+          arancel,
+          titulacion: this.aNumero((c as any).costo_titulacion) ?? 0,
+          semestres: dur,
+          alumnos: mat ?? 0,
+          clase: claseInstitucion(c.nombre_institucion),
+        });
+      }
+
       porNombre.set(clave, fila);
     }
 
     return [...porNombre.entries()].map(([nombre, v]) => {
-      const arancel = v.aranceles.length
-        ? v.aranceles.reduce((s, x) => s + x, 0) / v.aranceles.length
-        : 0;
+      /*
+       * Promedio PONDERADO por alumnos de primer año: una sede con 500
+       * alumnos pesa más que una con ninguno. El promedio simple contaba
+       * igual una sede vacía que la más grande del país. Si ninguna sede
+       * informa alumnos, se usa el promedio simple.
+       */
+      const alumnosFichas = v.fichas.reduce((s, f) => s + f.alumnos, 0);
+      const ponderado = (campo: 'arancel' | 'titulacion') =>
+        alumnosFichas > 0
+          ? v.fichas.reduce((s, f) => s + f[campo] * f.alumnos, 0) / alumnosFichas
+          : v.fichas.length
+            ? v.fichas.reduce((s, f) => s + f[campo], 0) / v.fichas.length
+            : 0;
+
+      const arancel = v.fichas.length
+        ? ponderado('arancel')
+        : v.aranceles.length
+          ? v.aranceles.reduce((s, x) => s + x, 0) / v.aranceles.length
+          : 0;
+      const titulacion = ponderado('titulacion');
+
+      // Costo completo de cada sede, con SU arancel y SU duración.
+      const sedes = v.fichas.map((f) => ({
+        costo: f.arancel * (f.semestres / 2) + f.titulacion,
+        alumnos: f.alumnos,
+        arancel: f.arancel,
+      }));
+      const costos = sedes.map((s) => s.costo);
+
+      // Rangos por tipo de institución: el precio cambia mucho entre una
+      // universidad estatal y una privada, y un solo número no lo muestra.
+      const rangos: RangoCosto[] = [];
+      for (const clase of ORDEN_CLASES) {
+        const lista = v.fichas
+          .filter((f) => f.clase === clase)
+          .map((f) => f.arancel * (f.semestres / 2) + f.titulacion);
+        if (lista.length) {
+          rangos.push({
+            clase,
+            etiqueta: NOMBRE_CLASE[clase],
+            min: Math.min(...lista),
+            max: Math.max(...lista),
+            sedes: lista.length,
+          });
+        }
+      }
 
       // Duración más común entre las instituciones, no el promedio: una
       // misma carrera dura 4 semestres en unas sedes y 5 en otras, y el
@@ -434,7 +519,12 @@ export class AreasPage implements OnInit {
         vacios: Math.max(0, v.vacantes - v.matriculados),
         semestres,
         anios,
-        costoTotal: arancel * anios,
+        costoTotal: anios > 0 && arancel > 0 ? arancel * anios + titulacion : 0,
+        titulacion,
+        costoMin: costos.length ? Math.min(...costos) : 0,
+        costoMax: costos.length ? Math.max(...costos) : 0,
+        sedes,
+        rangos,
         // Se decide por mayoría: un título que en la mayoría de sus
         // sedes es técnico, es técnico.
         esTecnica: v.tecnicas > v.total / 2,
@@ -541,16 +631,22 @@ export class AreasPage implements OnInit {
       this.LIMITES[i][1],
     ]);
 
-    const conCosto = this.mercado.filter((c) => c.costoTotal > 0 && c.matriculados > 0);
-    const total = conCosto.reduce((s, c) => s + c.matriculados, 0);
+    /*
+     * Se reparte SEDE por SEDE: cada una cae en el tramo de su propio
+     * costo, con sus propios alumnos. Antes la carrera entera caía en un
+     * solo tramo según el promedio, y los alumnos de las sedes más
+     * baratas (o más caras) quedaban en el tramo equivocado.
+     */
+    const sedes = this.sedesConCosto;
+    const total = sedes.reduce((s, x) => s + x.alumnos, 0);
     if (!total) return [];
 
     let acumulado = 0;
 
     return TRAMOS.map(([nombre, desde, hasta], indice) => {
-      const alumnos = conCosto
-        .filter((c) => c.costoTotal >= desde && c.costoTotal < hasta)
-        .reduce((s, c) => s + c.matriculados, 0);
+      const alumnos = sedes
+        .filter((x) => x.costo >= desde && x.costo < hasta)
+        .reduce((s, x) => s + x.alumnos, 0);
 
       const parte = (alumnos / total) * 100;
 
@@ -562,6 +658,19 @@ export class AreasPage implements OnInit {
 
       return { nombre, alumnos, parte, indice, largo, desfase };
     }).filter((t) => t.alumnos > 0);
+  }
+
+  /** Todas las sedes con costo calculado y alumnos de primer año. */
+  private get sedesConCosto(): { nombre: string; costo: number; alumnos: number; anios: number; arancel: number }[] {
+    const lista: { nombre: string; costo: number; alumnos: number; anios: number; arancel: number }[] = [];
+    for (const c of this.mercado) {
+      for (const s of c.sedes) {
+        if (s.costo > 0 && s.alumnos > 0) {
+          lista.push({ nombre: c.nombre, costo: s.costo, alumnos: s.alumnos, anios: c.anios, arancel: s.arancel });
+        }
+      }
+    }
+    return lista;
   }
 
   /** Tramo encendido en la rosca, o null si no hay ninguno. */
@@ -579,7 +688,14 @@ export class AreasPage implements OnInit {
    * de más de veinte millones están Medicina y Odontología es lo que
    * hace entender la cifra.
    */
-  get carrerasDelTramo(): CarreraMercado[] {
+  get carrerasDelTramo(): {
+    nombre: string;
+    costoTotal: number;
+    arancel: number;
+    matriculados: number;
+    anios: number;
+    rangos: RangoCosto[];
+  }[] {
     if (this.tramoActivo === null) return [];
 
     const t = this.tramosDeCosto.find((x) => x.indice === this.tramoActivo);
@@ -587,11 +703,28 @@ export class AreasPage implements OnInit {
 
     const [desde, hasta] = this.LIMITES[this.tramoActivo];
 
-    return this.mercado
-      .filter(
-        (c) =>
-          c.costoTotal >= desde && c.costoTotal < hasta && c.matriculados > 0
-      )
+    // Solo las sedes de este tramo: el costo mostrado cae dentro de él.
+    const porCarrera = new Map<string, { nombre: string; suma: number; sumaArancel: number; matriculados: number; anios: number }>();
+    for (const s of this.sedesConCosto) {
+      if (s.costo < desde || s.costo >= hasta) continue;
+      const fila = porCarrera.get(s.nombre) ?? { nombre: s.nombre, suma: 0, sumaArancel: 0, matriculados: 0, anios: s.anios };
+      fila.suma += s.costo * s.alumnos;
+      fila.sumaArancel += s.arancel * s.alumnos;
+      fila.matriculados += s.alumnos;
+      porCarrera.set(s.nombre, fila);
+    }
+
+    const porNombre = new Map(this.mercado.map((c) => [c.nombre, c]));
+
+    return [...porCarrera.values()]
+      .map((f) => ({
+        nombre: f.nombre,
+        costoTotal: f.suma / f.matriculados,
+        arancel: f.sumaArancel / f.matriculados,
+        matriculados: f.matriculados,
+        anios: f.anios,
+        rangos: porNombre.get(f.nombre)?.rangos ?? [],
+      }))
       .sort((a, b) => b.matriculados - a.matriculados)
       .slice(0, 6);
   }
@@ -615,9 +748,15 @@ export class AreasPage implements OnInit {
   readonly PERIMETRO = 2 * Math.PI * 70;
 
   get alumnosConCosto(): number {
-    return this.mercado
-      .filter((c) => c.costoTotal > 0 && c.matriculados > 0)
-      .reduce((s, c) => s + c.matriculados, 0);
+    return this.sedesConCosto.reduce((s, x) => s + x.alumnos, 0);
+  }
+
+  /** Rango corto para las tarjetas: "$21 a $25 M" (o un solo valor si coinciden). */
+  rangoCorto(r: RangoCosto): string {
+    const m = (n: number) => '$' + (Math.round(n / 1e5) / 10).toFixed(1).replace('.', ',').replace(',0', '');
+    const a = m(r.min);
+    const b = m(r.max);
+    return a === b ? `${a} M` : `${a} a ${b} M`;
   }
 
   /** "$64,7 millones" se lee mejor que "$64.731.904". */
@@ -796,7 +935,7 @@ export class AreasPage implements OnInit {
     return nombreLegible(nombre);
   }
 
-  trackPorNombre(_: number, c: CarreraMercado): string {
+  trackPorNombre(_: number, c: { nombre: string }): string {
     return c.nombre;
   }
 

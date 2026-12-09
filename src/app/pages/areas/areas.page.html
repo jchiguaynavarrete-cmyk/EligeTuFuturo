@@ -145,8 +145,8 @@
         <section class="panel" *ngIf="costoPorNivel.length === 2">
           <h2 class="titulo-panel">El valor total de tu carrera</h2>
           <p class="ayuda-panel">
-            El arancel anual multiplicado por los años que dura la
-            carrera. Es lo que se paga hasta tener el título en la mano.
+            Arancel anual por los años que dura la carrera, más el costo de
+            titulación. Es el precio de lista, antes de becas o Gratuidad.
           </p>
 
           <!--
@@ -207,18 +207,50 @@
             </ul>
           </div>
 
-          <!-- Qué hay dentro del tramo encendido. -->
-          <div class="tramo-detalle" *ngIf="carrerasDelTramo.length">
+          <!--
+            Qué hay dentro del tramo encendido: tarjetas con el color del
+            tramo. El total es lo que cuesta la carrera completa; debajo,
+            de dónde sale (arancel al año × duración + titulación).
+          -->
+          <div class="tramo-detalle" *ngIf="carrerasDelTramo.length" [attr.data-tramo]="tramoActivo">
             <p class="tramo-detalle-titulo">
               Las más elegidas de <b>{{ nombreTramoActivo }}</b>
             </p>
 
-            <ul>
-              <li *ngFor="let c of carrerasDelTramo; trackBy: trackPorNombre">
-                <span class="ext-nombre">{{ legible(c.nombre) }}</span>
-                <span class="ext-valor">
-                  {{ millones(c.costoTotal) }}
-                  <small>{{ entero(c.matriculados) }} alumnos · {{ anios(c.anios) }}</small>
+            <ul class="tramo-tarjetas">
+              <li
+                class="tramo-tarjeta"
+                *ngFor="let c of carrerasDelTramo; let i = index; trackBy: trackPorNombre"
+                [style.animation-delay.ms]="i * 60"
+                tabindex="0">
+                <span class="tt-puesto" aria-hidden="true">{{ i + 1 }}</span>
+
+                <span class="tt-cuerpo">
+                  <b class="tt-nombre">{{ legible(c.nombre) }}</b>
+                  <span class="tt-desglose">
+                    aprox. {{ millones(c.arancel) }} al año × {{ anios(c.anios) }} + titulación
+                  </span>
+
+                  <!--
+                    Dónde se imparte y cuánto cuesta en cada clase de
+                    institución: universidades estatales y privadas,
+                    institutos y CFT estatales y privados.
+                  -->
+                  <span class="tt-rangos" *ngIf="c.rangos.length">
+                    <span
+                      class="tt-rango"
+                      *ngFor="let r of c.rangos"
+                      [attr.data-clase]="r.clase"
+                      [attr.title]="r.sedes + (r.sedes === 1 ? ' sede' : ' sedes')">
+                      {{ r.etiqueta }} <b>{{ rangoCorto(r) }}</b>
+                    </span>
+                  </span>
+                </span>
+
+                <span class="tt-total">
+                  <small class="tt-aprox">aprox.</small>
+                  <b>{{ millones(c.costoTotal) }}</b>
+                  <small>carrera completa · {{ anios(c.anios) }}</small>
                 </span>
               </li>
             </ul>
@@ -233,9 +265,18 @@
 
           <!-- Que el costo no cierre la puerta: Gratuidad, becas y créditos. -->
           <app-como-financiar modo="completo"></app-como-financiar>
+
           <p class="nota-fuente">
-            No incluye el costo de titulación ni matrícula, y supone que
-            la carrera se termina en el tiempo formal.
+            Valores aproximados: el precio exacto depende de la institución,
+            la sede y la jornada. Cálculo sede por sede con el arancel y la
+            duración de cada una, promediado según los alumnos de primer año;
+            los rangos muestran el más barato y el más caro de cada tipo.
+            Estatales: las 18 universidades del Estado y los 15 CFT regionales;
+            los institutos profesionales (IP) son todos privados. Los nombres
+            equivalentes se cuentan como una sola carrera (por ejemplo,
+            "Técnico de Nivel Superior en Enfermería" y "Técnico en Enfermería"). No incluye la
+            matrícula anual y supone que la carrera se termina en el tiempo
+            formal. Fuente: Buscador de Carreras de mifuturo.cl (SIES, Mineduc).
           </p>
         </section>
 
