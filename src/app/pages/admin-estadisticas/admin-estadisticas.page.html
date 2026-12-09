@@ -150,6 +150,13 @@
             <b>Mensual</b>
             <small>Un mes completo, con la actividad día a día</small>
           </button>
+          <button type="button" role="radio" class="reporte-opcion"
+                  [class.activa]="tipoReporte === 'general'"
+                  [attr.aria-checked]="tipoReporte === 'general'"
+                  (click)="elegirTipoReporte('general')">
+            <b>General</b>
+            <small>Todas las cuentas, con los colegios comparados</small>
+          </button>
         </div>
 
         <label class="reporte-campo" *ngIf="tipoReporte === 'diario'">
@@ -164,7 +171,27 @@
                  (change)="cambiarFecha($any($event.target).value, true)" />
         </label>
 
-        <p class="reporte-aviso" *ngIf="registrosDelPeriodo !== null && !errorReporte">
+        <div class="reporte-campo campo-ancho" *ngIf="tipoReporte === 'general'">
+          <span>Qué período abarca</span>
+          <div class="ventanas">
+            <button
+              type="button"
+              class="ventana"
+              *ngFor="let v of ventanasGenerales"
+              [class.activa]="ventanaGeneral === v.dias"
+              (click)="elegirVentanaGeneral(v.dias)">
+              {{ v.texto }}
+            </button>
+          </div>
+        </div>
+
+        <p class="reporte-aviso" *ngIf="tipoReporte === 'general' && !errorReporte">
+          Incluye el interés de <b>todas</b> las cuentas de estudiante, estén o no
+          vinculadas a un colegio. No es el mismo archivo que baja un orientador:
+          ese habla solo de sus alumnos.
+        </p>
+
+        <p class="reporte-aviso" *ngIf="tipoReporte !== 'general' && registrosDelPeriodo !== null && !errorReporte">
           <ng-container *ngIf="registrosDelPeriodo > 0">
             Se incluirán <b>{{ registrosDelPeriodo }}</b>
             {{ registrosDelPeriodo === 1 ? 'registro' : 'registros' }} de {{ textoPeriodoReporte }}.
@@ -177,7 +204,7 @@
 
         <div class="reporte-acciones">
           <button type="button" class="btn-excel descargar"
-                  [disabled]="generandoReporte || registrosDelPeriodo === 0"
+                  [disabled]="generandoReporte || (tipoReporte !== 'general' && registrosDelPeriodo === 0)"
                   (click)="descargarReporte()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                  stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -190,9 +217,16 @@
           </button>
         </div>
 
-        <p class="reporte-nota">
+        <p class="reporte-nota" *ngIf="tipoReporte !== 'general'">
           El archivo trae dos hojas: un resumen con cifras y rankings, y el detalle
           de cada registro con filtros. Sin datos personales.
+        </p>
+
+        <p class="reporte-nota" *ngIf="tipoReporte === 'general'">
+          Siete hojas: el resumen, los colegios comparados uno al lado del otro, la
+          evolución mes a mes, y un ranking por carreras, áreas, instituciones y
+          búsquedas. Solo cifras del conjunto: ningún nombre, RUT ni correo de
+          estudiante.
         </p>
       </div>
 

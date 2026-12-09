@@ -20,6 +20,21 @@ import {
   textoPeriodo,
   descargarReporteExcel,
 } from 'src/app/services/reporte-interes';
+import { InteresGeneralService } from 'src/app/services/interes-general.service';
+import { descargarInteresGeneralExcel } from 'src/app/services/reporte-interes-general';
+
+/**
+ * Los tres reportes que se pueden bajar.
+ *
+ * 'diario' y 'mensual' son el registro de eventos de un día o de un
+ * mes. 'general' es otra cosa: el interés acumulado de TODAS las
+ * cuentas, con la comparación entre colegios y la evolución mes a mes,
+ * que ningún colegio puede ver.
+ *
+ * Van en el mismo panel porque quien llega ahí busca lo mismo: el
+ * Excel. Cuál de los tres, lo decide después.
+ */
+type ModoReporte = TipoReporte | 'general';
 
 /**
  * Estadísticas de uso.
@@ -173,7 +188,7 @@ export class AdminEstadisticasPage implements OnInit {
 
   // ---------------- Reporte en Excel (diario o mensual) ----------------
   reporteAbierto = false;
-  tipoReporte: TipoReporte = 'diario';
+  tipoReporte: ModoReporte = 'diario';
   /** "AAAA-MM-DD" y "AAAA-MM": el formato de los campos de fecha y mes. */
   fechaReporte = AdminEstadisticasPage.hoyISO();
   mesReporte = AdminEstadisticasPage.hoyISO().slice(0, 7);
@@ -191,7 +206,29 @@ export class AdminEstadisticasPage implements OnInit {
   readonly hoy = AdminEstadisticasPage.hoyISO();
   readonly mesActual = AdminEstadisticasPage.hoyISO().slice(0, 7);
 
+  // ---------------- Interés general (todas las cuentas) ----------------
+  private interesGeneral = inject(InteresGeneralService);
+
+  /** Días hacia atrás del informe general. 0 = todo el tiempo. */
+  ventanaGeneral = 0;
+
+  readonly ventanasGenerales: { dias: number; texto: string }[] = [
+    { dias: 0, texto: 'Todo el tiempo' },
+    { dias: 365, texto: 'Último año' },
+    { dias: 90, texto: 'Últimos 90 días' },
+    { dias: 30, texto: 'Últimos 30 días' },
+  ];
+
+  elegirVentanaGeneral(dias: number): void {
+    this.ventanaGeneral = dias;
+    this.errorReporte = '';
+  }
+
   get periodoReporte(): PeriodoReporte | null {
+    // El general no se arma con un día ni con un mes: lo resuelve la
+    // base a partir de una ventana en días.
+    if (this.tipoReporte === 'general') return null;
+
     if (this.tipoReporte === 'diario') {
       return /^\d{4}-\d{2}-\d{2}$/.test(this.fechaReporte) ? periodoDiario(this.fechaReporte) : null;
     }
@@ -210,6 +247,13 @@ export class AdminEstadisticasPage implements OnInit {
    * el panel y al cambiar la fecha, no en cada repintado.
    */
   async contarDelPeriodo(): Promise<void> {
+    // El general no muestra "se incluirán N registros": no baja filas
+    // sueltas, baja cifras ya sumadas.
+    if (this.tipoReporte === 'general') {
+      this.registrosDelPeriodo = null;
+      return;
+    }
+
     const p = this.periodoReporte;
     if (!p) {
       this.registrosDelPeriodo = null;
@@ -231,7 +275,7 @@ export class AdminEstadisticasPage implements OnInit {
     if (this.reporteAbierto) await this.contarDelPeriodo();
   }
 
-  async elegirTipoReporte(tipo: TipoReporte): Promise<void> {
+  async elegirTipoReporte(tipo: ModoReporte): Promise<void> {
     this.tipoReporte = tipo;
     this.errorReporte = '';
     await this.contarDelPeriodo();
@@ -244,7 +288,39 @@ export class AdminEstadisticasPage implements OnInit {
     await this.contarDelPeriodo();
   }
 
+  /**
+   * El informe general: todas las cuentas, no un día ni un colegio.
+   *
+   * Las cifras las suma la base, así que aquí no se baja ni una fila
+   * de evento: llega el resumen hecho y se dibuja el Excel.
+   */
+  async descargarGeneral(): Promise<void> {
+    this.errorReporte = '';
+    this.generandoReporte = true;
+
+    try {
+      const datos = await this.interesGeneral.obtener(this.ventanaGeneral);
+
+      if (!datos || datos.estudiantes === 0) {
+        this.errorReporte = 'Todavía no hay cuentas de estudiante registradas.';
+        return;
+      }
+
+      await descargarInteresGeneralExcel(datos);
+    } catch (err) {
+      console.error('No se pudo generar el informe general:', err);
+      this.errorReporte = 'No pudimos generar el archivo. Intenta nuevamente.';
+    } finally {
+      this.generandoReporte = false;
+    }
+  }
+
   async descargarReporte(): Promise<void> {
+    if (this.tipoReporte === 'general') {
+      await this.descargarGeneral();
+      return;
+    }
+
     const p = this.periodoReporte;
     if (!p) {
       this.errorReporte = this.tipoReporte === 'diario' ? 'Elige un día.' : 'Elige un mes.';
